@@ -1,0 +1,402 @@
+/* ---------- Restaurants Hero ---------- */
+.rest-hero {
+  background-color: var(--color-darkest);
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-14);
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+.rest-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+.rest-hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 540px;
+}
+
+.rest-hero__content h1 {
+  color: var(--color-white);
+}
+
+.rest-hero__desc {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-text-on-dark);
+}
+
+.rest-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.rest-hero__visual {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .rest-hero {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-20);
+  }
+
+  .rest-hero__grid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: var(--space-12);
+  }
+}
+
+/* ---------- 4-Step Overview ---------- */
+.rest-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: var(--space-10);
+}
+
+@media (min-width: 640px) {
+  .rest-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .rest-steps-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}
+
+.rest-step-card {
+  padding: var(--space-6);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rest-step-num {
+  font-size: 1.35rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+.rest-step-card h3 {
+  font-size: 1.025rem;
+  color: var(--color-text);
+  line-height: 1.35;
+}
+
+.rest-step-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Split Sections ---------- */
+.rest-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .rest-split {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--space-14);
+  }
+
+  .rest-split--reverse {
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+}
+
+@media (max-width: 959px) {
+  .rest-split--reverse .rest-copy {
+    order: -1;
+  }
+}
+
+.rest-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rest-lead {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.rest-visual-center {
+  display: flex;
+  justify-content: center;
+}
+
+.rest-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.rest-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.rest-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--color-pale-teal);
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ---------- Floor State Legend Card ---------- */
+.rest-legend-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+}
+
+.rest-legend-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.rest-legend-card__head h3 {
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+.rest-tag {
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-semibold);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.rest-legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rest-legend-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rest-state-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1.5px solid var(--color-border);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.rest-state-dot--free { background-color: var(--color-bg); }
+.rest-state-dot--running { background-color: var(--color-pale-teal); border-color: var(--color-soft-teal); }
+.rest-state-dot--ready { background-color: #E2F1EF; border-color: var(--color-primary); }
+.rest-state-dot--printed { background-color: var(--color-primary); border-color: var(--color-primary); }
+.rest-state-dot--help { background-color: #F4EFE3; border-color: #D7C89E; }
+.rest-state-dot--reserved { background-color: var(--color-bg-alt); border-style: dashed; border-color: var(--color-text-secondary); }
+
+.rest-legend-list strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.rest-legend-list span {
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Kitchen Block ---------- */
+.rest-block {
+  margin-top: var(--space-10);
+}
+
+.rest-mini-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .rest-mini-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+.rest-mini-card {
+  padding: var(--space-6);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rest-mini-card svg {
+  color: var(--color-primary);
+}
+
+.rest-mini-card h3 {
+  font-size: 1.025rem;
+  color: var(--color-text);
+}
+
+.rest-mini-card p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Numbered QR Guest Journey ---------- */
+.rest-numbered-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.rest-numbered-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.rest-num-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ---------- Billing Grid & Note ---------- */
+.rest-billing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: var(--space-10);
+}
+
+@media (min-width: 640px) {
+  .rest-billing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .rest-billing-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}
+
+.rest-billing-card {
+  padding: var(--space-6);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rest-billing-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--color-pale-teal);
+  color: var(--color-primary);
+}
+
+.rest-billing-card h3 {
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.rest-billing-card p {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.rest-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: var(--space-8);
+  padding: 14px 18px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text-secondary);
+}
+
+.rest-note svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.rest-note p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}

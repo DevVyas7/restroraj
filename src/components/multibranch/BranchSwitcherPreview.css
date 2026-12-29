@@ -1,0 +1,121 @@
+.mb-prev-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background-color: var(--color-bg);
+}
+
+.mb-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mb-switcher button {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.mb-switcher button.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.mb-summary-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mb-summary-head strong {
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.mb-summary-head span {
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+}
+
+.mb-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mb-kpi {
+  padding: 10px;
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mb-kpi span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.66rem;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.mb-kpi strong {
+  font-size: 0.98rem;
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (max-width: 420px) {
+  .mb-kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mb-branch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mb-branch-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.mb-branch-list strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--color-text);
+}
+
+.mb-branch-list span {
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+}
+
+.mb-amt {
+  font-size: 0.86rem !important;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary) !important;
+  white-space: nowrap;
+}

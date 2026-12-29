@@ -1,0 +1,83 @@
+/* RestroRaj Design Tokens — Strict Brand System */
+
+:root {
+  /* Brand Teal Palette */
+  --color-primary: #0F5C5C;
+  --color-primary-hover: #157272;
+  --color-deep: #0B4A4A;
+  --color-darkest: #0A4343;
+  --color-mint: #9ADBD5;
+  --color-soft-teal: #5FB3AD;
+  --color-pale-teal: #D5E6E5;
+
+  /* Neutrals & Surfaces */
+  --color-bg: #F1F4F4;
+  --color-surface: #FBFCFC;
+  --color-bg-alt: #E6EBEB;
+  --color-border: #CBD5D5;
+  --color-border-dark: #1E6D6D;
+  --color-border-subtle: #DBE2E2;
+
+  /* Typography Colors */
+  --color-text: #101A1A;
+  --color-text-secondary: #4F5E5E;
+  --color-text-on-dark: #B9D3D2;
+  --color-white: #FFFFFF;
+
+  /* Semantic Status (muted, harmonious with teal system) */
+  --color-status-ok-bg: #E2F1EF;
+  --color-status-ok-text: #0F5C5C;
+  --color-status-warn-bg: #F4EFE3;
+  --color-status-warn-text: #6B5320;
+  --color-status-muted-bg: #E6EBEB;
+  --color-status-muted-text: #4F5E5E;
+
+  /* Typography */
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-padding: 20px;
+  --header-height: 72px;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-button: 8px;
+  --radius-card: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Minimal Shadows (strictly restrained) */
+  --shadow-xs: 0 1px 2px rgba(16, 26, 26, 0.04);
+  --shadow-sm: 0 2px 6px rgba(16, 26, 26, 0.05);
+  --shadow-md: 0 6px 20px rgba(10, 67, 67, 0.08);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-padding: 32px;
+  }
+}
