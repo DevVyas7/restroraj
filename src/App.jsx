@@ -16,6 +16,7 @@ import { MultiBranch } from './pages/MultiBranch';
 import { Terms } from './pages/Terms';
 import { Refunds } from './pages/Refunds';
 import { PendingReview } from './pages/PendingReview';
+import './styles/mobile-side-by-side.css';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();

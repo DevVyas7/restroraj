@@ -57,14 +57,14 @@
 /* ---------- Fast Ordering Grid ---------- */
 .cafes-card-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   margin-top: var(--space-10);
 }
 
 @media (min-width: 640px) {
   .cafes-card-grid {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
   }
 }
 
@@ -209,13 +209,13 @@
 
 .cafes-tag-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
 @media (min-width: 480px) {
   .cafes-tag-grid {
-    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
   }
 }
 
@@ -321,14 +321,22 @@
 
 .cafes-perf-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   margin-top: var(--space-8);
+}
+
+.cafes-perf-grid > *:nth-child(3) {
+  grid-column: span 2;
 }
 
 @media (min-width: 768px) {
   .cafes-perf-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+  }
+
+  .cafes-perf-grid > *:nth-child(3) {
+    grid-column: auto;
   }
 }

@@ -1,0 +1,582 @@
+/* ==========================================================================
+   Compact Desktop-Style Side-by-Side Layout for Mobile & Tablet (< 960px)
+   Strictly scoped inside @media (max-width: 959px) so desktop (>= 960px)
+   is completely untouched.
+   ========================================================================== */
+
+@media (max-width: 959px) {
+  /* Comfortable tight outer gutter for two-column mobile framing */
+  .container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  /* ----------------------------------------------------------------------
+     1. Preserve Side-by-Side Two-Column Grids Across All Routes
+     ---------------------------------------------------------------------- */
+  .hero__grid,
+  .split-feature,
+  .feat-split,
+  .rest-hero__grid,
+  .rest-split,
+  .cafes-hero__grid,
+  .cafes-split,
+  .qsr-hero__grid,
+  .qsr-split,
+  .qsr-kitchen-layout,
+  .tiffin-hero__grid,
+  .tiffin-split,
+  .mb-hero__grid,
+  .mb-split {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 14px;
+    align-items: center;
+  }
+
+  /* Preserve alternating desktop visual-left / text-right rhythm */
+  .split-feature--reverse,
+  .feat-split--reverse,
+  .rest-split--reverse,
+  .cafes-split--reverse,
+  .qsr-split--reverse,
+  .tiffin-split--reverse {
+    grid-template-columns: 1.04fr 0.96fr;
+  }
+
+  .split-feature--reverse .split-feature__content,
+  .feat-split--reverse .feat-copy,
+  .rest-split--reverse .rest-copy,
+  .cafes-split--reverse .cafes-copy,
+  .qsr-split--reverse .qsr-copy,
+  .tiffin-split--reverse .tiffin-copy {
+    order: 0;
+  }
+
+  /* How It Works sticky scrollytelling: step rail left + live stage right */
+  .journey-grid {
+    grid-template-columns: 0.84fr 1.16fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .journey-stage-wrap {
+    position: sticky;
+    top: calc(var(--header-height) + 12px);
+  }
+
+  /* Prevent child intrinsic min-widths from overflowing page */
+  .hero__content,
+  .hero__visual,
+  .split-feature__content,
+  .split-feature__visual,
+  .feat-copy,
+  .feat-visual,
+  .rest-hero__content,
+  .rest-hero__visual,
+  .rest-copy,
+  .rest-legend-card,
+  .cafes-hero__content,
+  .cafes-hero__visual,
+  .cafes-copy,
+  .cafes-visual,
+  .cafes-meta-card,
+  .qsr-hero__content,
+  .qsr-hero__visual,
+  .qsr-copy,
+  .qsr-token-card,
+  .qsr-compare-card,
+  .qsr-kitchen-grid,
+  .qsr-cooklist-card,
+  .tiffin-hero__content,
+  .tiffin-hero__visual,
+  .tiffin-copy,
+  .tiffin-visual,
+  .tiffin-record-card,
+  .tiffin-charge-grid,
+  .mb-hero__content,
+  .mb-hero__visual,
+  .mb-copy,
+  .mb-role-card,
+  .journey-steps,
+  .journey-stage-wrap {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* ----------------------------------------------------------------------
+     2. Scale Rich UI Previews Cleanly Inside Side-by-Side Columns
+        Using CSS zoom preserves desktop proportions, real click hit-areas,
+        and shrinks layout height proportionally with zero blank gaps.
+     ---------------------------------------------------------------------- */
+  .hero__visual > *,
+  .split-feature__visual > *,
+  .feat-visual > *,
+  .rest-hero__visual > *,
+  .rest-visual-center > *,
+  .cafes-hero__visual > *,
+  .cafes-visual > *,
+  .qsr-hero__visual > *,
+  .qsr-visual-center > *,
+  .tiffin-hero__visual > *,
+  .tiffin-visual > *,
+  .mb-hero__visual > *,
+  .journey-stage-wrap > .journey-stage,
+  .rest-legend-card,
+  .cafes-meta-card,
+  .qsr-token-card,
+  .qsr-compare-card,
+  .qsr-cooklist-card,
+  .tiffin-record-card,
+  .mb-role-card {
+    zoom: 0.78;
+  }
+
+  .qr-showcase {
+    zoom: 0.84;
+  }
+
+  /* Keep hero POS sidebar rail & staff shift timeline styled like desktop */
+  .hero-pos {
+    grid-template-columns: 96px 1fr;
+  }
+
+  .hero-pos__rail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 7px;
+    background-color: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+  }
+
+  .hero-pos__nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+  }
+
+  .hero-pos__nav.is-active {
+    background-color: var(--color-pale-teal);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .hero-pos__grid {
+    grid-template-columns: 1.05fr 1fr;
+  }
+
+  .bill-layout {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .j-kot-grid {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+
+  /* Tighter typography & buttons on tablet side-by-side */
+  .hero__content h1,
+  .rest-hero__content h1,
+  .cafes-hero__content h1,
+  .qsr-hero__content h1,
+  .tiffin-hero__content h1,
+  .mb-hero__content h1 {
+    font-size: clamp(1.32rem, 4.4vw, 2.3rem);
+    line-height: 1.1;
+  }
+
+  .split-feature__content h2,
+  .feat-copy h2,
+  .rest-copy h2,
+  .cafes-copy h2,
+  .qsr-copy h2,
+  .tiffin-copy h2,
+  .mb-copy h2 {
+    font-size: clamp(1.05rem, 3.3vw, 1.65rem);
+    line-height: 1.16;
+  }
+}
+
+/* ---------- Large Phones (480px – 639px) ---------- */
+@media (max-width: 639px) {
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .hero__grid,
+  .split-feature,
+  .feat-split,
+  .rest-hero__grid,
+  .rest-split,
+  .cafes-hero__grid,
+  .cafes-split,
+  .qsr-hero__grid,
+  .qsr-split,
+  .qsr-kitchen-layout,
+  .tiffin-hero__grid,
+  .tiffin-split,
+  .mb-hero__grid,
+  .mb-split {
+    gap: 10px;
+  }
+
+  .hero__visual > *,
+  .split-feature__visual > *,
+  .feat-visual > *,
+  .rest-hero__visual > *,
+  .cafes-hero__visual > *,
+  .cafes-visual > *,
+  .qsr-hero__visual > *,
+  .tiffin-hero__visual > *,
+  .tiffin-visual > *,
+  .mb-hero__visual > *,
+  .journey-stage-wrap > .journey-stage,
+  .rest-legend-card,
+  .cafes-meta-card,
+  .qsr-token-card,
+  .qsr-compare-card,
+  .qsr-cooklist-card,
+  .tiffin-record-card,
+  .mb-role-card {
+    zoom: 0.56;
+  }
+
+  .qr-showcase {
+    zoom: 0.64;
+  }
+
+  /* Compact readable text inside half-width phone columns */
+  .hero__eyebrow,
+  .eyebrow {
+    font-size: 0.58rem;
+    letter-spacing: 0.03em;
+    gap: 5px;
+    padding: 4px 8px;
+  }
+
+  .hero__content,
+  .rest-hero__content,
+  .cafes-hero__content,
+  .qsr-hero__content,
+  .tiffin-hero__content,
+  .mb-hero__content,
+  .split-feature__content,
+  .feat-copy,
+  .rest-copy,
+  .cafes-copy,
+  .qsr-copy,
+  .tiffin-copy,
+  .mb-copy {
+    gap: 9px;
+  }
+
+  .hero__desc,
+  .rest-hero__desc,
+  .cafes-hero__desc,
+  .qsr-hero__desc,
+  .tiffin-hero__desc,
+  .mb-hero__desc,
+  .split-feature__lead,
+  .feat-lead,
+  .rest-lead,
+  .cafes-lead,
+  .qsr-lead,
+  .tiffin-lead,
+  .mb-lead {
+    font-size: 0.74rem;
+    line-height: 1.42;
+  }
+
+  .hero__actions,
+  .rest-hero__actions,
+  .cafes-hero__actions,
+  .qsr-hero__actions,
+  .tiffin-hero__actions,
+  .mb-hero__actions {
+    gap: 6px;
+    padding-top: 2px;
+  }
+
+  .hero__actions .btn,
+  .rest-hero__actions .btn,
+  .cafes-hero__actions .btn,
+  .qsr-hero__actions .btn,
+  .tiffin-hero__actions .btn,
+  .mb-hero__actions .btn,
+  .split-feature__cta .btn,
+  .cafes-cta-inline .btn {
+    height: auto;
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 0.68rem;
+    line-height: 1.25;
+    gap: 5px;
+    white-space: normal;
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .hero__highlights,
+  .qsr-hero__chips,
+  .tiffin-hero__facts,
+  .mb-hero__facts {
+    gap: 4px 8px;
+    font-size: 0.65rem;
+    padding-top: 2px;
+  }
+
+  .hero__highlights li,
+  .qsr-hero__chips li,
+  .tiffin-hero__facts li,
+  .mb-hero__facts li {
+    font-size: 0.65rem;
+  }
+
+  .feat-points,
+  .rest-checklist,
+  .cafes-checklist,
+  .qsr-checklist,
+  .tiffin-checklist,
+  .mb-checklist,
+  .rest-numbered-list,
+  .cafes-loyalty-list {
+    gap: 7px;
+  }
+
+  .feat-point,
+  .rest-checklist li,
+  .cafes-checklist li,
+  .qsr-checklist li,
+  .tiffin-checklist li,
+  .mb-checklist li,
+  .rest-numbered-list li {
+    gap: 6px;
+    font-size: 0.7rem;
+    line-height: 1.38;
+  }
+
+  .feat-point__head strong,
+  .cafes-loyalty-item h3 {
+    font-size: 0.74rem;
+  }
+
+  .feat-point p,
+  .cafes-loyalty-item p {
+    font-size: 0.66rem;
+    line-height: 1.35;
+  }
+
+  .feat-point__icon,
+  .rest-check,
+  .cafes-check,
+  .qsr-check,
+  .tiffin-check,
+  .mb-check {
+    width: 16px;
+    height: 16px;
+  }
+
+  .feat-point__icon svg,
+  .rest-check svg,
+  .cafes-check svg,
+  .qsr-check svg,
+  .tiffin-check svg,
+  .mb-check svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* Compact step cards inside side-by-side WorkflowJourney */
+  .journey-steps {
+    padding-left: 18px;
+  }
+
+  .journey-rail {
+    left: 7px;
+  }
+
+  .journey-list {
+    gap: 8px;
+  }
+
+  .journey-step {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .journey-step__marker {
+    left: -18px;
+    top: 12px;
+    width: 16px;
+    height: 16px;
+    font-size: 0.52rem;
+  }
+
+  .journey-step__title-row {
+    font-size: 0.74rem;
+    gap: 4px;
+  }
+
+  .journey-step__title-row svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .journey-step__desc {
+    font-size: 0.64rem;
+    line-height: 1.35;
+  }
+
+  /* Tighter delivery charge cards & QSR kitchen grid when side-by-side */
+  .tiffin-charge-card,
+  .qsr-kitchen-card {
+    padding: 10px;
+    gap: 5px;
+  }
+
+  .tiffin-charge-card h3,
+  .qsr-kitchen-card h3 {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .tiffin-charge-card p,
+  .qsr-kitchen-card p {
+    font-size: 0.62rem;
+    line-height: 1.32;
+  }
+
+  .tiffin-plan-icon,
+  .qsr-kitchen-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+  }
+
+  .feat-chip-row,
+  .feat-rule-strip {
+    gap: 4px;
+  }
+
+  .feat-chip {
+    font-size: 0.6rem;
+    padding: 3px 7px;
+  }
+
+  .feat-rule-strip {
+    font-size: 0.62rem;
+    padding: 6px 8px;
+  }
+
+  .feat-spec-table {
+    font-size: 0.64rem;
+  }
+
+  .feat-spec-table th,
+  .feat-spec-table td {
+    padding: 6px 7px;
+  }
+}
+
+/* ---------- Standard & Compact Phones (375px – 479px) ---------- */
+@media (max-width: 479px) {
+  .hero__visual > *,
+  .split-feature__visual > *,
+  .feat-visual > *,
+  .rest-hero__visual > *,
+  .cafes-hero__visual > *,
+  .cafes-visual > *,
+  .qsr-hero__visual > *,
+  .tiffin-hero__visual > *,
+  .tiffin-visual > *,
+  .mb-hero__visual > *,
+  .journey-stage-wrap > .journey-stage,
+  .rest-legend-card,
+  .cafes-meta-card,
+  .qsr-token-card,
+  .qsr-compare-card,
+  .qsr-cooklist-card,
+  .tiffin-record-card,
+  .mb-role-card {
+    zoom: 0.45;
+  }
+
+  /* Narrow QR phone gets larger scale so it remains crisp & prominent */
+  .qr-showcase {
+    zoom: 0.56;
+  }
+
+  /* Slightly crisper ratio on 375px–430px */
+  .hero__content h1,
+  .rest-hero__content h1,
+  .cafes-hero__content h1,
+  .qsr-hero__content h1,
+  .tiffin-hero__content h1,
+  .mb-hero__content h1 {
+    font-size: 1.24rem;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .split-feature__content h2,
+  .feat-copy h2,
+  .rest-copy h2,
+  .cafes-copy h2,
+  .qsr-copy h2,
+  .tiffin-copy h2,
+  .mb-copy h2 {
+    font-size: 1.02rem;
+    line-height: 1.15;
+  }
+
+  /* Give HeroLivePOS full desktop virtual width so table/KDS labels never collide */
+  .hero__visual > .sc-shell--hero {
+    zoom: 0.36;
+  }
+
+  .hero-pos {
+    grid-template-columns: 82px 1fr;
+  }
+
+  .pos-kds-pill {
+    min-width: 0;
+    padding: 6px 3px;
+  }
+
+  .pos-tile span {
+    font-size: 0.56rem;
+  }
+}
+
+/* ---------- Extra breathing room at 430px (Pro Max / Plus phones) ---------- */
+@media (min-width: 415px) and (max-width: 479px) {
+  .hero__visual > *,
+  .split-feature__visual > *,
+  .feat-visual > *,
+  .rest-hero__visual > *,
+  .cafes-hero__visual > *,
+  .cafes-visual > *,
+  .qsr-hero__visual > *,
+  .tiffin-hero__visual > *,
+  .tiffin-visual > *,
+  .mb-hero__visual > *,
+  .journey-stage-wrap > .journey-stage,
+  .rest-legend-card,
+  .cafes-meta-card,
+  .qsr-token-card,
+  .qsr-compare-card,
+  .qsr-cooklist-card,
+  .tiffin-record-card,
+  .mb-role-card {
+    zoom: 0.50;
+  }
+
+  .qr-showcase {
+    zoom: 0.60;
+  }
+}

@@ -57,14 +57,14 @@
 /* ---------- 4-Step Overview ---------- */
 .rest-steps-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   margin-top: var(--space-10);
 }
 
 @media (min-width: 640px) {
   .rest-steps-grid {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
   }
 }
 
@@ -255,15 +255,23 @@
 
 .rest-mini-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   margin-top: var(--space-8);
+}
+
+.rest-mini-grid > *:nth-child(3) {
+  grid-column: span 2;
 }
 
 @media (min-width: 768px) {
   .rest-mini-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+  }
+
+  .rest-mini-grid > *:nth-child(3) {
+    grid-column: auto;
   }
 }
 
@@ -327,14 +335,14 @@
 /* ---------- Billing Grid & Note ---------- */
 .rest-billing-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   margin-top: var(--space-10);
 }
 
 @media (min-width: 640px) {
   .rest-billing-grid {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
   }
 }
 

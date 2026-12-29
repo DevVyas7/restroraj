@@ -39,14 +39,18 @@
 /* ---------- Platform Grid (Balanced 3 + 2 on Desktop) ---------- */
 .platforms-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   margin-top: var(--space-10);
+}
+
+.platforms-grid > *:nth-child(5) {
+  grid-column: span 2;
 }
 
 @media (min-width: 640px) {
   .platforms-grid {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
   }
 }
 
@@ -69,12 +73,20 @@
 .platform-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: var(--space-6);
+  gap: 10px;
+  padding: 14px;
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   height: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .platform-card {
+    gap: 12px;
+    padding: var(--space-6);
+  }
 }
 
 .platform-card__top {
@@ -82,46 +94,75 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 4px;
+  gap: 8px;
+  margin-bottom: 2px;
 }
 
 .platform-card__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
   background-color: var(--color-pale-teal);
   color: var(--color-primary);
   flex-shrink: 0;
 }
 
+@media (min-width: 640px) {
+  .platform-card__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+}
+
 .platform-status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
+  gap: 4px;
+  padding: 3px 8px;
   border-radius: var(--radius-pill);
   background-color: var(--color-status-warn-bg);
   border: 1px solid #DFD2AE;
   color: var(--color-status-warn-text);
-  font-size: 0.72rem;
+  font-size: 0.62rem;
+  line-height: 1.25;
   font-weight: var(--font-weight-semibold);
-  white-space: nowrap;
+  white-space: normal;
+}
+
+@media (min-width: 640px) {
+  .platform-status-badge {
+    gap: 5px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
 }
 
 .platform-card h3 {
-  font-size: 1.2rem;
+  font-size: 1rem;
   font-weight: var(--font-weight-semibold);
   color: var(--color-text);
 }
 
 .platform-card p {
-  font-size: 0.92rem;
-  line-height: 1.6;
+  font-size: 0.8rem;
+  line-height: 1.5;
   color: var(--color-text-secondary);
+}
+
+@media (min-width: 640px) {
+  .platform-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .platform-card p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
 }
 
 /* ---------- Info Note Strip ---------- */

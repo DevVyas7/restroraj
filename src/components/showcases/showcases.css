@@ -939,28 +939,37 @@
 
 .offline-timeline {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
 }
 
 @media (min-width: 560px) {
   .offline-timeline {
-    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
   }
 }
 
 .offline-dot-step {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 9px;
+  gap: 5px;
+  padding: 6px 6px;
   border-radius: 7px;
   background-color: var(--color-bg);
   border: 1px solid var(--color-border-subtle);
-  font-size: 0.7rem;
+  font-size: 0.62rem;
+  line-height: 1.2;
   color: var(--color-text-secondary);
   text-align: left;
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+@media (min-width: 560px) {
+  .offline-dot-step {
+    gap: 7px;
+    padding: 7px 9px;
+    font-size: 0.7rem;
+  }
 }
 
 .offline-dot-step span:first-child {
@@ -1601,17 +1610,26 @@
 /* ==========================================================
    5. Kitchen Display Board (KDS)
    ========================================================== */
+/* ---------- 5. Kitchen Display Board (KDS) ---------- */
 .kds-board {
-  padding: 16px;
+  padding: 14px;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(228px, 82%);
+  gap: 10px;
   background-color: var(--color-bg);
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 @media (min-width: 720px) {
   .kds-board {
+    padding: 16px;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
     grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    overflow-x: visible;
   }
 }
 
@@ -2001,44 +2019,42 @@
    8. Staff Scheduling Matrix
    ========================================================== */
 .staff-body {
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .staff-hours {
-  display: none;
+  display: grid;
+  grid-template-columns: 140px 1fr 78px;
+  gap: 10px;
+  min-width: 490px;
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  padding: 0 8px 6px;
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
-@media (min-width: 640px) {
-  .staff-hours {
-    display: grid;
-    grid-template-columns: 165px 1fr 84px;
-    gap: 12px;
-    font-size: 0.68rem;
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-secondary);
-    padding: 0 8px 6px;
-    border-bottom: 1px solid var(--color-border-subtle);
-  }
-
-  .staff-hours__axis {
-    display: flex;
-    justify-content: space-between;
-  }
+.staff-hours__axis {
+  display: flex;
+  justify-content: space-between;
 }
 
 .staff-rows {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 490px;
 }
 
 .staff-row {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px 12px;
+  grid-template-columns: 140px 1fr 78px;
+  gap: 10px;
   align-items: center;
   padding: 10px 12px;
   background-color: var(--color-bg);
@@ -2047,8 +2063,20 @@
 }
 
 @media (min-width: 640px) {
+  .staff-body {
+    padding: 18px;
+    overflow-x: visible;
+  }
+
+  .staff-hours,
+  .staff-rows {
+    min-width: 0;
+  }
+
+  .staff-hours,
   .staff-row {
     grid-template-columns: 165px 1fr 84px;
+    gap: 12px;
   }
 }
 
@@ -2068,14 +2096,8 @@
   height: 12px;
   background-color: var(--color-bg-alt);
   border-radius: var(--radius-pill);
-  display: none;
+  display: flex;
   align-items: center;
-}
-
-@media (min-width: 640px) {
-  .staff-track {
-    display: flex;
-  }
 }
 
 .staff-bar {

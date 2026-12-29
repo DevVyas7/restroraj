@@ -29,25 +29,33 @@
 .cafe-items-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
 }
 
-@media (max-width: 420px) {
+@media (min-width: 480px) {
   .cafe-items-strip {
-    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }
 
 .cafe-item-pill {
   text-align: left;
-  padding: 10px 10px;
+  padding: 8px 7px;
   border-radius: 8px;
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
+  min-width: 0;
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+@media (min-width: 480px) {
+  .cafe-item-pill {
+    padding: 10px;
+    gap: 4px;
+  }
 }
 
 .cafe-item-pill.is-active {
@@ -72,9 +80,17 @@
 }
 
 .cafe-item-pill strong {
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   color: var(--color-text);
-  line-height: 1.25;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 480px) {
+  .cafe-item-pill strong {
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
 }
 
 .cafe-price {

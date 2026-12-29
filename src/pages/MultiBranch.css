@@ -77,15 +77,23 @@
 /* ---------- Separate Operations Grid ---------- */
 .mb-ops-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   margin-top: var(--space-10);
+}
+
+.mb-ops-grid > *:nth-child(3) {
+  grid-column: span 2;
 }
 
 @media (min-width: 768px) {
   .mb-ops-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+  }
+
+  .mb-ops-grid > *:nth-child(3) {
+    grid-column: auto;
   }
 }
 
