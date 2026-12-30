@@ -128,13 +128,56 @@
   color: var(--color-text-secondary);
 }
 
-.swif-tabs-hint {
-  font-size: 0.72rem;
-  font-weight: var(--font-weight-semibold);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #64748b;
-  margin-top: 6px;
+.swif-static-features {
+  list-style: none;
+  padding: 4px 0 0;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.swif-static-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.swif-static-feature__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background-color: #e6f2f1;
+  color: #0f5c58;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.swif-static-feature__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.swif-static-feature__copy strong {
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+.swif-static-feature__copy span {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.swif-zone--summary {
+  background-color: #f2f8f7;
+  border-color: #cfe3e1;
 }
 
 .swif-feature-tabs {
@@ -310,6 +353,71 @@
 
 .swif-pos-stage {
   padding: 24px;
+}
+
+.swif-unified-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.swif-zone-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .swif-zone-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.swif-zone {
+  background-color: #f7f9f9;
+  border: 1px solid #e6eded;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.swif-zone.is-focused-module {
+  border-color: #0f5c58;
+  background-color: #f2f8f7;
+  box-shadow: 0 0 0 1px rgba(15, 92, 88, 0.14);
+}
+
+.swif-zone > .swif-floor-grid,
+.swif-zone > .swif-size-grid,
+.swif-zone > .swif-addon-list,
+.swif-zone > .swif-search-input,
+.swif-zone > .swif-split-row,
+.swif-zone > .swif-zone__head {
+  width: 100%;
+}
+
+.swif-zone__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.swif-zone__head strong {
+  font-size: 0.84rem;
+  color: var(--color-text);
+}
+
+.swif-mod-line {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
 }
 
 .swif-workflow {

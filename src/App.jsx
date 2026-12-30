@@ -19,9 +19,12 @@ import { PreviewMenuOptions } from './pages/PreviewMenuOptions';
 import { PreviewFeaturesStory } from './pages/PreviewFeaturesStory';
 import { PreviewBusinessOptions } from './pages/PreviewBusinessOptions';
 import { PreviewHybridDesigns } from './pages/PreviewHybridDesigns';
+import { PreviewOneApp } from './pages/PreviewOneApp';
 import { PreviewWhoItsFor } from './pages/PreviewWhoItsFor';
 import { PreviewWhoItsForV2 } from './pages/PreviewWhoItsForV2';
 import { StandaloneWhoItsForDemo } from './pages/StandaloneWhoItsForDemo';
+import { StandaloneOneAppDemo } from './pages/StandaloneOneAppDemo';
+import { StandaloneBriefDemo } from './pages/StandaloneBriefDemo';
 import './styles/mobile-side-by-side.css';
 
 function ScrollToTop() {
@@ -61,9 +64,18 @@ export default function App() {
 }
 
 function AppShell() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
+  if (pathname.length > 1 && pathname.endsWith('/')) {
+    return <Navigate to={`${pathname.replace(/\/+$/, '')}${search}${hash}`} replace />;
+  }
   if (pathname === '/demo-who-its-for') {
     return <StandaloneWhoItsForDemo />;
+  }
+  if (pathname === '/demo-one-app') {
+    return <StandaloneOneAppDemo />;
+  }
+  if (pathname === '/demo-brief') {
+    return <StandaloneBriefDemo />;
   }
 
   return (
@@ -92,6 +104,7 @@ function AppShell() {
           <Route path="/preview-features-story" element={<PreviewFeaturesStory />} />
           <Route path="/preview-business-options" element={<PreviewBusinessOptions />} />
           <Route path="/preview-hybrid-designs" element={<PreviewHybridDesigns />} />
+          <Route path="/preview-oneapp" element={<PreviewOneApp />} />
           <Route path="/preview-who-its-for" element={<PreviewWhoItsFor />} />
           <Route path="/preview-who-its-for-v2" element={<PreviewWhoItsForV2 />} />
           <Route path="*" element={<PendingReview title="Page Not Found" />} />

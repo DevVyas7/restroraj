@@ -87,7 +87,7 @@ export function Home() {
             <div className="v3-hero__top">
               <span className="eyebrow">Restaurant billing software</span>
               <h1>Run your restaurant like a king.</h1>
-              <p>Take orders, send slips to the kitchen, print bills, and track stock, staff and khata—even when the internet is off.</p>
+              <p>Take orders, send slips to the kitchen, print bills, and track stock, staff and khata, even when the internet is off.</p>
               <div className="v3-hero__actions">
                 <Button to="/demo" variant="mint" size="lg">
                   Book a free demo
@@ -145,7 +145,9 @@ export function Home() {
           <div className="v3-split__text">
             <h2>No internet? Keep billing.</h2>
             <p>
-              Wi-Fi goes down? Keep taking orders and printing bills at the counter. Everything syncs when you&apos;re back online.
+              Wi-Fi goes down? Keep taking orders and printing bills at the counter. Your data is
+              stored locally for up to 5 hours. Connect to Wi-Fi once within 5 hours to sync it to
+              the cloud.
             </p>
           </div>
           <div className="v3-split__visual">

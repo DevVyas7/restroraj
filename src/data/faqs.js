@@ -48,7 +48,8 @@ export const homeFaqs = [
   {
     id: 'home-guest-app',
     question: 'Do guests need an app to order?',
-    answer: "No. They scan the QR code and the menu opens in the phone's browser.",
+    answer:
+      "No. They scan the QR code and the menu opens in the phone's browser. They can browse and order right away without having to log in.",
   },
   {
     id: 'home-printers',
@@ -71,6 +72,11 @@ export const homeFaqs = [
     id: 'home-start',
     question: 'How do I start?',
     answer:
-      'Book a demo. We create your account and give you an activation key. There is no public sign-up.',
+      'Book a demo. We create your account and give you an activation key. There is no public sign up.',
+  },
+  {
+    id: 'home-bulk-orders',
+    question: 'Can I handle bulk orders?',
+    answer: 'Yes. Bulk orders can be handled in the app, including party and event orders.',
   },
 ];

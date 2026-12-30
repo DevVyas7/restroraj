@@ -177,6 +177,7 @@ export function HeroTablesVisual() {
 
   const [phase, setPhase] = useState(() => (reducedMotion ? 'accepted' : 'incoming'));
   const [userStoppedLoop, setUserStoppedLoop] = useState(false);
+  const [kitchenReady, setKitchenReady] = useState(false);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -203,6 +204,7 @@ export function HeroTablesVisual() {
       setPhase((prev) => {
         if (prev === 'incoming') return 'waiting';
         if (prev === 'waiting') return 'accepted';
+        setKitchenReady(false);
         return 'incoming';
       });
     }, delay);
@@ -214,22 +216,37 @@ export function HeroTablesVisual() {
     setAssignedHelper(helperName);
     setSelectedTableId('T4');
     setUserStoppedLoop(true);
+    setKitchenReady(false);
     setPhase('waiting');
   };
 
   const handleAcceptOrder = () => {
     setPhase('accepted');
+    setKitchenReady(false);
+    setUserStoppedLoop(true);
+  };
+
+  const handleMarkKitchenReady = () => {
+    setKitchenReady((prev) => !prev);
     setUserStoppedLoop(true);
   };
 
   const t4State =
-    phase === 'accepted' ? 'accepted' : phase === 'waiting' ? 'waiting' : 'incoming';
+    kitchenReady
+      ? 'ready'
+      : phase === 'accepted'
+        ? 'accepted'
+        : phase === 'waiting'
+          ? 'waiting'
+          : 'incoming';
   const t4Label =
-    phase === 'accepted'
-      ? `${assignedHelper} accepted`
-      : phase === 'waiting'
-        ? `Waiting for ${assignedHelper}`
-        : 'New order';
+    kitchenReady
+      ? 'Food ready'
+      : phase === 'accepted'
+        ? `${assignedHelper} accepted`
+        : phase === 'waiting'
+          ? `Waiting for ${assignedHelper}`
+          : 'New order';
 
   const selectedTable =
     INITIAL_TABLES.find((t) => t.id === selectedTableId) || INITIAL_TABLES[3];
@@ -550,53 +567,110 @@ export function HeroTablesVisual() {
           </div>
         </div>
 
-        {/* RIGHT: Helper Phone (below on phones) */}
-        <div className="htv-phone" aria-label={`${assignedHelper} phone screen`}>
-          <div className="htv-phone__bar">
-            <Smartphone size={14} aria-hidden="true" />
-            <span>{assignedHelper} · Phone</span>
+        {/* RIGHT: Helper Phone + Kitchen Display */}
+        <div className="htv-right-col">
+          <div className="htv-phone" aria-label={`${assignedHelper} phone screen`}>
+            <div className="htv-phone__bar">
+              <Smartphone size={14} aria-hidden="true" />
+              <span>{assignedHelper} · Phone</span>
+            </div>
+
+            <div className="htv-phone__body">
+              <div
+                className={`htv-phone__status htv-phone__status--${
+                  phase === 'accepted' ? 'accepted' : 'new'
+                }`}
+                role="status"
+                aria-live="polite"
+              >
+                <i
+                  className={`htv-dot htv-dot--${
+                    phase === 'accepted' ? 'accepted' : 'waiting'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>{phase === 'accepted' ? 'Accepted' : 'New order'}</span>
+              </div>
+
+              <div className="htv-phone__order">
+                <div className="htv-phone__table">Table 4</div>
+                <ul className="htv-phone__items">
+                  <li>2 × Paneer Tikka</li>
+                  <li>4 × Butter Naan</li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                className={`htv-accept-btn${phase === 'accepted' ? ' is-accepted' : ''}`}
+                onClick={handleAcceptOrder}
+                disabled={phase === 'accepted'}
+              >
+                {phase === 'accepted' ? (
+                  <>
+                    <Check size={16} aria-hidden="true" />
+                    <span>Accepted</span>
+                  </>
+                ) : (
+                  <span>Accept order</span>
+                )}
+              </button>
+            </div>
           </div>
 
-          <div className="htv-phone__body">
-            <div
-              className={`htv-phone__status htv-phone__status--${
-                phase === 'accepted' ? 'accepted' : 'new'
-              }`}
-              role="status"
-              aria-live="polite"
-            >
-              <i
-                className={`htv-dot htv-dot--${
-                  phase === 'accepted' ? 'accepted' : 'waiting'
-                }`}
-                aria-hidden="true"
-              />
-              <span>{phase === 'accepted' ? 'Accepted' : 'New order'}</span>
+          <div className="htv-kitchen-panel" aria-label="Kitchen display receiving orders">
+            <div className="htv-phone__bar">
+              <UtensilsCrossed size={14} aria-hidden="true" />
+              <span>Kitchen · Display</span>
             </div>
 
-            <div className="htv-phone__order">
-              <div className="htv-phone__table">Table 4</div>
-              <ul className="htv-phone__items">
-                <li>2 × Paneer Tikka</li>
-                <li>4 × Butter Naan</li>
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              className={`htv-accept-btn${phase === 'accepted' ? ' is-accepted' : ''}`}
-              onClick={handleAcceptOrder}
-              disabled={phase === 'accepted'}
-            >
+            <div className="htv-kitchen-panel__body">
               {phase === 'accepted' ? (
-                <>
-                  <Check size={16} aria-hidden="true" />
-                  <span>Accepted</span>
-                </>
+                <div
+                  className={`htv-kitchen-ticket ${
+                    kitchenReady ? 'is-ready' : 'is-received'
+                  }`}
+                  role="status"
+                  aria-live="polite"
+                >
+                  <div className="htv-kitchen-ticket__top">
+                    <strong>Table 4 · KOT #18</strong>
+                    <span className="htv-kitchen-ticket__badge">
+                      {kitchenReady ? 'Food ready' : 'Order received'}
+                    </span>
+                  </div>
+                  <p className="htv-kitchen-ticket__items">
+                    2 × Paneer Tikka, 4 × Butter Naan
+                  </p>
+                  <div className="htv-kitchen-ticket__foot">
+                    <span>From {assignedHelper}</span>
+                    <button
+                      type="button"
+                      className="htv-kitchen-ready-btn"
+                      onClick={handleMarkKitchenReady}
+                    >
+                      {kitchenReady ? 'Cooking' : 'Mark ready'}
+                    </button>
+                  </div>
+                </div>
               ) : (
-                <span>Accept order</span>
+                <div className="htv-kitchen-waiting" role="status" aria-live="polite">
+                  <Clock size={14} aria-hidden="true" />
+                  <span>Waiting for {assignedHelper} to accept Table 4…</span>
+                </div>
               )}
-            </button>
+
+              <div className="htv-kitchen-queue">
+                <div className="htv-kitchen-queue__row">
+                  <span>T2 · 1 × Dal Makhani, 2 × Roti</span>
+                  <span className="htv-wait-pill htv-wait-pill--orange">11m</span>
+                </div>
+                <div className="htv-kitchen-queue__row">
+                  <span>T8 · 2 × Chole Bhature</span>
+                  <span className="htv-wait-pill htv-wait-pill--red">18m</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

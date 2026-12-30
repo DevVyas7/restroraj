@@ -45,7 +45,9 @@ export function OfflineVisualDemo() {
       <div className="ov-scene-stage">
         <div className="ov-scene-head">
           <span className="ov-scene-status">
-            {offline ? 'Internet Cut · Printer Keeps Rolling Out Bills' : 'Internet Back · Saved Bills Synced'}
+            {offline
+              ? 'Internet Cut · Stored Locally (Sync to Cloud within 5 hrs)'
+              : 'Wi-Fi Connected · Synced to Cloud'}
           </span>
         </div>
 
@@ -92,7 +94,7 @@ export function OfflineVisualDemo() {
           {/* RIGHT: Saved Bills Tray on Desk -> Syncs to Backup */}
           <rect x="574" y="90" width="188" height="94" rx="10" fill="#F1F4F4" stroke="#0F5C5C" strokeWidth="1.8" />
           <text x="668" y="110" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0F5C5C">
-            {offline ? 'SAVED ON COUNTER (3)' : 'BACKUP SYNCED'}
+            {offline ? 'LOCAL STORAGE (5 HR WINDOW)' : 'SYNCED TO CLOUD'}
           </text>
           <rect x="590" y="122" width="48" height="44" rx="5" fill={offline ? '#FBFCFC' : '#D5E6E5'} stroke="#CBD5D5" strokeWidth="1.2" />
           <text x="614" y="148" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0F5C5C">₹840</text>
@@ -156,7 +158,7 @@ export function OfflineVisualDemo() {
           {/* BOTTOM: Saved Bills Tray */}
           <rect x="24" y="200" width="312" height="106" rx="12" fill="#F1F4F4" stroke="#0F5C5C" strokeWidth="1.8" />
           <text x="180" y="224" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#0F5C5C">
-            {offline ? 'SAVED ON COUNTER (3)' : 'BACKUP SYNCED'}
+            {offline ? 'LOCAL STORAGE (5 HR WINDOW)' : 'SYNCED TO CLOUD'}
           </text>
           <rect x="44" y="238" width="82" height="52" rx="7" fill={offline ? '#FBFCFC' : '#D5E6E5'} stroke="#CBD5D5" strokeWidth="1.4" />
           <text x="85" y="269" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#0F5C5C">₹840</text>

@@ -188,8 +188,171 @@
 .pm-card__diag {
   background-color: transparent;
   border: none;
-  padding: 4px 0;
+  padding: 2px 0;
   overflow: hidden;
+}
+
+/* Self-explanatory Mini UI Visuals inside Feature Cards */
+.fv-scene {
+  width: 100%;
+}
+
+.fv-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fv-paper {
+  background-color: var(--color-bg);
+  border: 1px dashed var(--color-border);
+  border-radius: 9px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fv-paper-line {
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+  border-bottom: 1px dotted var(--color-border);
+  padding-bottom: 3px;
+}
+
+.fv-box {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fv-box--teal {
+  background-color: var(--color-pale-teal);
+  border-color: var(--color-primary);
+}
+
+.fv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--color-text);
+}
+
+.fv-row--head {
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.fv-inline-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fv-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-semibold);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.fv-tag--muted {
+  background-color: var(--color-bg-alt);
+  color: var(--color-text-secondary);
+}
+
+.fv-tag--teal {
+  background-color: var(--color-pale-teal);
+  color: var(--color-primary);
+}
+
+.fv-tag--ok {
+  background-color: #dcfce7;
+  color: var(--color-preview-green);
+}
+
+.fv-tag--warn {
+  background-color: #ffedd5;
+  color: var(--color-preview-orange);
+}
+
+.fv-tag--red {
+  background-color: #fee2e2;
+  color: var(--color-preview-red);
+}
+
+.fv-dot-tag {
+  font-size: 0.66rem;
+  font-weight: var(--font-weight-bold);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.fv-dot-tag--green {
+  background-color: #dcfce7;
+  color: var(--color-preview-green);
+}
+
+.fv-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.fv-tile {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.fv-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.fv-flow-step {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 9px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  color: var(--color-primary);
+}
+
+.fv-flow-step--active {
+  background-color: var(--color-pale-teal);
+  border-color: var(--color-primary);
+}
+
+.fv-flow-step strong {
+  font-size: 0.74rem;
+  color: var(--color-text);
+}
+
+.fv-flow-step span {
+  font-size: 0.68rem;
+  color: var(--color-text-secondary);
 }
 
 .pm-diag-svg {
@@ -222,6 +385,24 @@
 
 .pm-check-pulse {
   animation: pmCheckPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pmClockSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.pm-clock-hour,
+.pm-clock-min {
+  transform-origin: 48px 56px;
+}
+
+.pm-clock-min {
+  animation: pmClockSpin 4s linear infinite;
+}
+
+.pm-clock-hour {
+  animation: pmClockSpin 24s linear infinite;
 }
 
 .pm-card__body {
@@ -376,7 +557,9 @@
   }
 
   .pm-flow,
-  .pm-check-pulse {
+  .pm-check-pulse,
+  .pm-clock-min,
+  .pm-clock-hour {
     animation: none !important;
   }
 }

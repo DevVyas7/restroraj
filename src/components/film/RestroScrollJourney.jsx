@@ -120,11 +120,10 @@ export function RestroScrollJourney() {
     <div ref={sectionRef} className="rsj-grid" aria-label="Scroll-linked 6-step restaurant journey">
       {/* Left: Scrollable numbered steps with growing vertical progress rail */}
       <div className="rsj-rail-col">
-        <div className="rsj-rail-line" aria-hidden="true">
-          <div className="rsj-rail-fill" style={{ height: `${pct}%` }} />
-        </div>
-
         <ol className="rsj-steps">
+          <div className="rsj-rail-line" aria-hidden="true">
+            <div className="rsj-rail-fill" style={{ height: `${pct}%` }} />
+          </div>
           {JOURNEY_STEPS.map((s, idx) => (
             <li
               key={s.key}

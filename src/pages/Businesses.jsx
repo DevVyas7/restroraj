@@ -82,7 +82,7 @@ const INITIAL_BRANCHES = {
   },
 };
 
-function RestaurantsPreview({ activeStep }) {
+function RestaurantsPreview() {
   const [selectedTable, setSelectedTable] = useState('T4');
   const [tableStatuses, setTableStatuses] = useState({
     T1: 'Free',
@@ -118,7 +118,7 @@ function RestaurantsPreview({ activeStep }) {
 
   const getDotClass = (status) => {
     if (status === 'Ready') return 'swif-dot--emerald';
-    if (status === 'Dining') return 'swif-dot--teal';
+    if (status === 'Dining' || status === 'Merged') return 'swif-dot--teal';
     if (status === 'Needs Help') return 'swif-dot--amber';
     return 'swif-dot--slate';
   };
@@ -140,205 +140,118 @@ function RestaurantsPreview({ activeStep }) {
         <span className="swif-pos-bar__shift">Main Floor · Dinner Service</span>
       </div>
 
-      <div className="swif-pos-stage">
-        <div key={activeStep} className="swif-pos-enter">
-        {activeStep === 0 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>6-Table Floor Map · Active: {selectedTable}</strong>
-              <span className="swif-hint">Click any table to select &amp; update status</span>
-            </div>
-            <div className="swif-floor-grid">
-              {['T1', 'T2', 'T3', 'T4', 'T5', 'T6'].map((id) => {
-                const status = tableStatuses[id];
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    className={`swif-floor-tile ${selectedTable === id ? 'is-active-tile' : ''}`}
-                    onClick={() => handleTableClick(id)}
-                  >
-                    <div className="swif-floor-tile__top">
-                      <strong className="tabular-nums">{id}</strong>
-                      <span>{guestCounts[id]}</span>
-                    </div>
-                    <div className="swif-status-line">
-                      <span className={`swif-dot ${getDotClass(status)}`} aria-hidden="true" />
-                      <span>{status}</span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+      <div className="swif-unified-body">
+        <div className="swif-zone">
+          <div className="swif-zone__head">
+            <strong>Floor Map · Active: {selectedTable}</strong>
+            <span className="swif-hint">Tap any table to select &amp; cycle status</span>
           </div>
-        )}
-
-        {activeStep === 1 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>Incoming QR Order · {selectedTable}</strong>
-              <span className="swif-status-line">
-                <span
-                  className={`swif-dot ${qrConfirmed ? 'swif-dot--emerald' : 'swif-dot--amber'}`}
-                  aria-hidden="true"
-                />
-                <span>{qrConfirmed ? 'Sent to Kitchen' : 'Awaiting Waiter'}</span>
-              </span>
-            </div>
-            <div className="swif-focus-card">
-              <div className="swif-ticket-items">
-                <div className="swif-ticket-row">
-                  <span>2× Paneer Tikka</span>
-                  <span className="tabular-nums">₹520</span>
-                </div>
-                <div className="swif-ticket-row">
-                  <span>4× Butter Naan</span>
-                  <span className="tabular-nums">₹240</span>
-                </div>
-              </div>
-              <div className="swif-focus-actions">
+          <div className="swif-floor-grid">
+            {['T1', 'T2', 'T3', 'T4', 'T5', 'T6'].map((id) => {
+              const isMergedPartner = merged && (id === selectedTable || id === partnerTable);
+              const status = isMergedPartner ? 'Merged' : tableStatuses[id];
+              return (
                 <button
+                  key={id}
                   type="button"
-                  className={`swif-btn-primary ${qrConfirmed ? 'is-done' : ''}`}
-                  onClick={() => {
-                    setQrConfirmed((v) => !v);
-                    setTableStatuses((ts) => ({ ...ts, [selectedTable]: 'Dining' }));
-                  }}
+                  className={`swif-floor-tile ${selectedTable === id ? 'is-active-tile' : ''}`}
+                  onClick={() => handleTableClick(id)}
                 >
-                  {qrConfirmed ? (
-                    <>
-                      <Check size={14} aria-hidden="true" /> Sent for {selectedTable} (KOT #18)
-                    </>
-                  ) : (
-                    `Confirm ${selectedTable} & Send KOT`
-                  )}
+                  <div className="swif-floor-tile__top">
+                    <strong className="tabular-nums">{id}</strong>
+                    <span>{guestCounts[id]}</span>
+                  </div>
+                  <div className="swif-status-line">
+                    <span className={`swif-dot ${getDotClass(status)}`} aria-hidden="true" />
+                    <span>{status}</span>
+                  </div>
                 </button>
-              </div>
-            </div>
+              );
+            })}
           </div>
-        )}
+        </div>
 
-        {activeStep === 2 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>Group Seating · {selectedTable}</strong>
-              {merged && (
-                <button type="button" className="swif-link-btn" onClick={() => setMerged(false)}>
-                  <Undo2 size={13} aria-hidden="true" /> Undo
-                </button>
-              )}
-            </div>
-            <div className="swif-focus-card">
-              {merged ? (
-                <div className="swif-merged-block">
-                  <strong className="tabular-nums">
-                    {selectedTable} + {partnerTable} · Merged Table (8 seats)
-                  </strong>
-                  <span>
-                    {qrConfirmed
-                      ? 'QR order (₹760) & table bills combined into one'
-                      : 'Orders and final bill combined into one'}
-                  </span>
-                </div>
+        {/* Unified Action Bar for Selected Table */}
+        <div className="swif-zone swif-zone--summary">
+          <div className="swif-zone__head">
+            <strong className="tabular-nums">
+              {merged ? `${selectedTable} + ${partnerTable} (Merged)` : selectedTable} · Bill ₹
+              {billTotal.toLocaleString('en-IN')}
+            </strong>
+            <span className="swif-hint tabular-nums">
+              {splitLabel} · T6 {bookingSeated ? 'Seated' : '8:30 PM'}
+            </span>
+          </div>
+
+          <div className="swif-pill-group">
+            <button
+              type="button"
+              className={`swif-btn-primary ${qrConfirmed ? 'is-done' : ''}`}
+              onClick={() => {
+                setQrConfirmed((v) => !v);
+                setTableStatuses((ts) => ({ ...ts, [selectedTable]: 'Dining' }));
+              }}
+            >
+              {qrConfirmed ? (
+                <>
+                  <Check size={13} aria-hidden="true" /> QR KOT Sent
+                </>
               ) : (
-                <div className="swif-pair-grid">
-                  <div className="swif-pair-box">
-                    <strong className="tabular-nums">{selectedTable}</strong>
-                    <span>
-                      {guestCounts[selectedTable]} · {tableStatuses[selectedTable]}
-                    </span>
-                  </div>
-                  <div className="swif-pair-box">
-                    <strong className="tabular-nums">{partnerTable}</strong>
-                    <span>
-                      {guestCounts[partnerTable]} · {tableStatuses[partnerTable]}
-                    </span>
-                  </div>
-                </div>
+                'Confirm QR → KOT'
               )}
-              {!merged && (
-                <div className="swif-focus-actions">
-                  <button
-                    type="button"
-                    className="swif-btn-primary"
-                    onClick={() => setMerged(true)}
-                  >
-                    <GitMerge size={14} aria-hidden="true" /> Merge {selectedTable} + {partnerTable}
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
+            </button>
 
-        {activeStep === 3 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>
-                Reservation &amp; Bill Split · {merged ? `${selectedTable}+${partnerTable}` : selectedTable}
-              </strong>
-              <span className="swif-hint">Table 6 · 8:30 PM (4 guests)</span>
-            </div>
-            <div className="swif-focus-card">
-              <div className="swif-split-row">
-                <div>
-                  <strong>Table 6 Booking</strong>
-                  <span>{bookingSeated ? 'Guests seated now' : 'Reserved for 8:30 PM'}</span>
-                </div>
-                <button
-                  type="button"
-                  className="swif-btn-soft"
-                  onClick={() => {
-                    setBookingSeated((v) => !v);
-                    setTableStatuses((ts) => ({
-                      ...ts,
-                      T6: !bookingSeated ? 'Dining' : 'Free',
-                    }));
-                  }}
-                >
-                  {bookingSeated ? 'Reset Booking' : 'Check In Guests'}
-                </button>
-              </div>
-              <div className="swif-divider" />
-              <div className="swif-split-row">
-                <div>
-                  <strong className="tabular-nums">
-                    Split Bill ({merged ? `${selectedTable}+${partnerTable}` : selectedTable}) · ₹
-                    {billTotal.toLocaleString('en-IN')}
-                  </strong>
-                  <span className="tabular-nums">
-                    {splitLabel} {qrConfirmed ? '· includes QR KOT' : ''}
-                  </span>
-                </div>
-                <div className="swif-pill-group">
-                  <button
-                    type="button"
-                    className={`swif-toggle-pill ${splitMode === 'upi-cash' ? 'is-active' : ''}`}
-                    onClick={() => setSplitMode('upi-cash')}
-                  >
-                    UPI + Cash
-                  </button>
-                  <button
-                    type="button"
-                    className={`swif-toggle-pill ${splitMode === 'card-cash' ? 'is-active' : ''}`}
-                    onClick={() => setSplitMode('card-cash')}
-                  >
-                    Card + Cash
-                  </button>
-                </div>
-              </div>
-            </div>
+            <button
+              type="button"
+              className="swif-btn-soft"
+              onClick={() => setMerged((v) => !v)}
+            >
+              {merged ? (
+                <>
+                  <Undo2 size={13} aria-hidden="true" /> Undo Merge
+                </>
+              ) : (
+                <>
+                  <GitMerge size={13} aria-hidden="true" /> Merge {selectedTable}+{partnerTable}
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              className={`swif-toggle-pill ${splitMode === 'upi-cash' ? 'is-active' : ''}`}
+              onClick={() => setSplitMode('upi-cash')}
+            >
+              UPI + Cash
+            </button>
+            <button
+              type="button"
+              className={`swif-toggle-pill ${splitMode === 'card-cash' ? 'is-active' : ''}`}
+              onClick={() => setSplitMode('card-cash')}
+            >
+              Card + Cash
+            </button>
+            <button
+              type="button"
+              className="swif-btn-soft"
+              onClick={() => {
+                setBookingSeated((v) => !v);
+                setTableStatuses((ts) => ({
+                  ...ts,
+                  T6: !bookingSeated ? 'Dining' : 'Free',
+                }));
+              }}
+            >
+              {bookingSeated ? 'Reset T6' : 'Seat T6'}
+            </button>
           </div>
-        )}
         </div>
       </div>
-
-      <div className="swif-pos-foot">Live Demo · Try clicking inside</div>
     </div>
   );
 }
 
-function CafesPreview({ activeStep }) {
+function CafesPreview() {
   const [size, setSize] = useState('M');
   const [addons, setAddons] = useState(['shot']);
   const [points, setPoints] = useState(240);
@@ -370,153 +283,81 @@ function CafesPreview({ activeStep }) {
         <span className="swif-pos-bar__shift">Counter 1 · Afternoon Shift</span>
       </div>
 
-      <div className="swif-pos-stage">
-        <div key={activeStep} className="swif-pos-enter">
-        {activeStep === 0 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>Cold Coffee · Select Size</strong>
-              <strong className="tabular-nums">
-                {sizeMeta[size].label} · ₹{sizeMeta[size].price}
-              </strong>
-            </div>
-            <div className="swif-focus-card">
-              <div className="swif-size-grid">
-                {[
-                  { id: 'S', label: 'Small', vol: '250 ml', price: '₹140' },
-                  { id: 'M', label: 'Medium', vol: '350 ml', price: '₹170' },
-                  { id: 'L', label: 'Large', vol: '450 ml', price: '₹200' },
-                ].map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    className={`swif-size-card ${size === s.id ? 'is-active' : ''}`}
-                    onClick={() => setSize(s.id)}
-                  >
-                    <strong>{s.label}</strong>
-                    <span>{s.vol}</span>
-                    <strong className="tabular-nums">{s.price}</strong>
-                  </button>
-                ))}
-              </div>
-            </div>
+      <div className="swif-unified-body">
+        <div className="swif-zone">
+          <div className="swif-zone__head">
+            <strong>Cold Coffee · Size &amp; Add-ons</strong>
+            <strong className="tabular-nums">
+              {sizeMeta[size].label} · ₹{subtotal}
+            </strong>
           </div>
-        )}
+          <div className="swif-size-grid">
+            {[
+              { id: 'S', label: 'Small', vol: '250 ml', price: '₹140' },
+              { id: 'M', label: 'Medium', vol: '350 ml', price: '₹170' },
+              { id: 'L', label: 'Large', vol: '450 ml', price: '₹200' },
+            ].map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className={`swif-size-card ${size === s.id ? 'is-active' : ''}`}
+                onClick={() => setSize(s.id)}
+              >
+                <strong>{s.label}</strong>
+                <span>{s.vol}</span>
+                <strong className="tabular-nums">{s.price}</strong>
+              </button>
+            ))}
+          </div>
+          <div className="swif-pill-group">
+            {[
+              { id: 'shot', label: '+ Extra Shot ₹30' },
+              { id: 'oat', label: '+ Oat Milk ₹40' },
+              { id: 'syrup', label: '+ Vanilla Syrup ₹25' },
+            ].map((a) => (
+              <button
+                key={a.id}
+                type="button"
+                className={`swif-toggle-pill ${addons.includes(a.id) ? 'is-active' : ''}`}
+                onClick={() => toggleAddon(a.id)}
+              >
+                {a.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
-        {activeStep === 1 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>
-                Customise {sizeMeta[size].label} Cold Coffee (₹{sizeMeta[size].price})
-              </strong>
-              <strong className="tabular-nums">Cup Total: ₹{subtotal}</strong>
-            </div>
-            <div className="swif-focus-card">
-              <div className="swif-addon-list">
-                {[
-                  { id: 'shot', label: 'Extra Espresso Shot', price: '+₹30' },
-                  { id: 'oat', label: 'Oat Milk Swap', price: '+₹40' },
-                  { id: 'syrup', label: 'Vanilla Syrup', price: '+₹25' },
-                ].map((a) => {
-                  const on = addons.includes(a.id);
-                  return (
-                    <button
-                      key={a.id}
-                      type="button"
-                      className={`swif-addon-row ${on ? 'is-active' : ''}`}
-                      onClick={() => toggleAddon(a.id)}
-                    >
-                      <span>{a.label}</span>
-                      <span className="tabular-nums">{on ? `Added (${a.price})` : a.price}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+        <div className="swif-zone swif-zone--summary">
+          <div className="swif-zone__head">
+            <strong>Riya Patel ({points} pts) · Offers</strong>
+            <strong className="tabular-nums">Final Bill: ₹{finalTotal}</strong>
           </div>
-        )}
-
-        {activeStep === 2 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>Regular Guest · Riya Patel</strong>
-              <span className="swif-status-line">
-                <span className="swif-dot swif-dot--emerald" aria-hidden="true" />
-                <span className="tabular-nums">{points} pts</span>
-              </span>
-            </div>
-            <div className="swif-focus-card">
-              <div className="swif-split-row">
-                <div>
-                  <strong className="tabular-nums">
-                    {sizeMeta[size].label} Cold Coffee ({addons.length} add-ons) · ₹{afterBirthday}
-                  </strong>
-                  <span>
-                    {birthdayApplied
-                      ? '₹50 birthday offer applied to this cup'
-                      : 'Eligible for ₹50 birthday week off'}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className="swif-btn-soft"
-                  onClick={() => setPoints((p) => p + 10)}
-                >
-                  +10 Visit Pts
-                </button>
-              </div>
-              <div className="swif-focus-actions">
-                <button
-                  type="button"
-                  className={`swif-btn-primary ${birthdayApplied ? 'is-done' : ''}`}
-                  onClick={() => setBirthdayApplied((v) => !v)}
-                >
-                  {birthdayApplied ? 'Birthday Offer Applied (-₹50)' : 'Apply Birthday -₹50'}
-                </button>
-              </div>
-            </div>
+          <div className="swif-pill-group">
+            <button type="button" className="swif-btn-soft" onClick={() => setPoints((p) => p + 10)}>
+              +10 Visit Pts
+            </button>
+            <button
+              type="button"
+              className={`swif-toggle-pill ${birthdayApplied ? 'is-active' : ''}`}
+              onClick={() => setBirthdayApplied((v) => !v)}
+            >
+              {birthdayApplied ? 'Birthday -₹50 ✓' : 'Birthday -₹50'}
+            </button>
+            <button
+              type="button"
+              className={`swif-btn-primary ${happyHour ? 'is-done' : ''}`}
+              onClick={() => setHappyHour((v) => !v)}
+            >
+              {happyHour ? '20% Happy Hour Active' : 'Apply Happy Hour (-20%)'}
+            </button>
           </div>
-        )}
-
-        {activeStep === 3 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>Happy Hour · 4:00 PM – 7:00 PM</strong>
-              <strong className="tabular-nums">Final Bill: ₹{finalTotal}</strong>
-            </div>
-            <div className="swif-focus-card">
-              <div className="swif-split-row">
-                <div>
-                  <strong className="tabular-nums">
-                    {sizeMeta[size].label} Cold Coffee + {addons.length} add-ons
-                    {birthdayApplied ? ' − ₹50 Birthday' : ''}
-                  </strong>
-                  <span>
-                    {happyHour ? '20% Happy Hour applied to your cup' : 'Standard menu pricing'}
-                  </span>
-                </div>
-              </div>
-              <div className="swif-focus-actions">
-                <button
-                  type="button"
-                  className={`swif-btn-primary ${happyHour ? 'is-done' : ''}`}
-                  onClick={() => setHappyHour((v) => !v)}
-                >
-                  {happyHour ? '20% Discount Applied' : 'Apply Happy Hour (-20%)'}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
         </div>
       </div>
-
-      <div className="swif-pos-foot">Live Demo · Try clicking inside</div>
     </div>
   );
 }
 
-function QsrPreview({ activeStep }) {
+function QsrPreview() {
   const [tokens, setTokens] = useState([
     { num: 101, item: '2× Paneer Roll', price: 320, queue: 'Dine-in', status: 'Ready' },
     { num: 102, item: '1× Pav Bhaji', price: 130, queue: 'Takeaway', status: 'Preparing' },
@@ -526,7 +367,6 @@ function QsrPreview({ activeStep }) {
   const [queue, setQueue] = useState('All');
   const [feeMode, setFeeMode] = useState('flat');
   const [km, setKm] = useState(4);
-  const [addedDish, setAddedDish] = useState(null);
 
   const matches = QSR_MENU.filter(
     (m) =>
@@ -565,191 +405,133 @@ function QsrPreview({ activeStep }) {
         <span className="swif-pos-bar__shift">Express Lane · Peak Rush</span>
       </div>
 
-      <div className="swif-pos-stage">
-        <div key={activeStep} className="swif-pos-enter">
-        {activeStep === 0 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>Live Token Board</strong>
-              <span className="swif-hint">Tap any token to mark Ready</span>
-            </div>
-            <div className="swif-focus-card">
-              <div className="swif-addon-list">
-                {tokens.map((t) => (
-                  <button
-                    key={t.num}
-                    type="button"
-                    className="swif-addon-row"
-                    onClick={() => toggleTokenStatus(t.num)}
-                  >
-                    <span className="tabular-nums">
-                      <strong>#{t.num}</strong> · {t.item} ({t.queue})
-                    </span>
-                    <span className="swif-status-line">
-                      <span
-                        className={`swif-dot ${
-                          t.status === 'Ready' ? 'swif-dot--emerald' : 'swif-dot--amber'
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span>{t.status}</span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-              <div className="swif-focus-actions">
-                <button type="button" className="swif-btn-primary" onClick={() => issueToken()}>
-                  <Plus size={14} aria-hidden="true" /> Issue Next Token
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {activeStep === 1 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
+      <div className="swif-unified-body">
+        <div className="swif-zone-grid">
+          <div className="swif-zone">
+            <div className="swif-zone__head">
               <strong>2-Letter Dish Search</strong>
-              <span className="swif-hint">{matches.length} dishes found</span>
+              <span className="swif-hint">{matches.length} found</span>
             </div>
-            <div className="swif-focus-card">
-              <div className="swif-search-input">
-                <Search size={14} aria-hidden="true" />
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Type 2 letters (pa, dt, bn)..."
-                  aria-label="Search QSR dishes"
-                />
-              </div>
-              <div className="swif-addon-list">
-                {matches.slice(0, 2).map((m) => (
-                  <div key={m.name} className="swif-ticket-row">
-                    <span>
-                      {m.name} · <strong className="tabular-nums">{m.price}</strong>
-                    </span>
-                    <button
-                      type="button"
-                      className="swif-btn-soft"
-                      onClick={() => {
-                        const numPrice = Number(m.price.replace(/[^0-9]/g, '')) || 150;
-                        issueToken(`1× ${m.name}`, numPrice);
-                        setAddedDish(m.name);
-                      }}
-                    >
-                      {addedDish === m.name ? 'Token Issued ✓' : '+ Add to Queue'}
-                    </button>
-                  </div>
-                ))}
-              </div>
+            <div className="swif-search-input">
+              <Search size={13} aria-hidden="true" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Type 2 letters (pa, dt)..."
+                aria-label="Search QSR dishes"
+              />
             </div>
-          </div>
-        )}
-
-        {activeStep === 2 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>Counter Queues</strong>
-              <span className="swif-hint">{visibleTokens.length} active orders</span>
-            </div>
-            <div className="swif-focus-card">
-              <div className="swif-pill-group">
-                {['All', 'Dine-in', 'Takeaway', 'Delivery'].map((q) => (
+            <div className="swif-addon-list">
+              {matches.slice(0, 2).map((m) => (
+                <div key={m.name} className="swif-ticket-row">
+                  <span>
+                    {m.name} · <strong className="tabular-nums">{m.price}</strong>
+                  </span>
                   <button
-                    key={q}
                     type="button"
-                    className={`swif-toggle-pill ${queue === q ? 'is-active' : ''}`}
-                    onClick={() => setQueue(q)}
+                    className="swif-btn-soft"
+                    onClick={() => {
+                      const numPrice = Number(m.price.replace(/[^0-9]/g, '')) || 150;
+                      issueToken(`1× ${m.name}`, numPrice);
+                    }}
                   >
-                    {q}
+                    + Add
                   </button>
-                ))}
-              </div>
-              <div className="swif-addon-list">
-                {visibleTokens.map((t) => (
-                  <div key={t.num} className="swif-ticket-row">
-                    <span className="tabular-nums">
-                      <strong>#{t.num}</strong> · {t.item}
-                    </span>
-                    <span>{t.queue}</span>
-                  </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           </div>
-        )}
 
-        {activeStep === 3 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>
-                Delivery Total · #{activeOrder.num} ({activeOrder.item})
-              </strong>
-              <strong className="tabular-nums">
-                ₹{activeOrder.price + deliveryFee}
-              </strong>
+          <div className="swif-zone">
+            <div className="swif-zone__head">
+              <strong>Tokens &amp; Queues</strong>
+              <button type="button" className="swif-btn-primary" onClick={() => issueToken()}>
+                <Plus size={12} aria-hidden="true" /> Token
+              </button>
             </div>
-            <div className="swif-focus-card">
-              <div className="swif-ticket-items">
-                <div className="swif-ticket-row">
-                  <span>Order ({activeOrder.item})</span>
-                  <span className="tabular-nums">₹{activeOrder.price}</span>
-                </div>
-                <div className="swif-ticket-row">
-                  <span>Delivery Fee ({feeMode === 'flat' ? 'Fixed' : `${km} km`})</span>
-                  <span className="tabular-nums">₹{deliveryFee}</span>
-                </div>
-              </div>
-              <div className="swif-pill-group">
+            <div className="swif-pill-group">
+              {['All', 'Dine-in', 'Takeaway', 'Delivery'].map((q) => (
                 <button
+                  key={q}
                   type="button"
-                  className={`swif-toggle-pill ${feeMode === 'flat' ? 'is-active' : ''}`}
-                  onClick={() => setFeeMode('flat')}
+                  className={`swif-toggle-pill ${queue === q ? 'is-active' : ''}`}
+                  onClick={() => setQueue(q)}
                 >
-                  Fixed ₹30
+                  {q}
                 </button>
+              ))}
+            </div>
+            <div className="swif-addon-list">
+              {visibleTokens.map((t) => (
                 <button
+                  key={t.num}
                   type="button"
-                  className={`swif-toggle-pill ${feeMode === 'km' ? 'is-active' : ''}`}
-                  onClick={() => setFeeMode('km')}
+                  className="swif-addon-row"
+                  onClick={() => toggleTokenStatus(t.num)}
                 >
-                  Per-km (₹10/km)
+                  <span className="tabular-nums">
+                    <strong>#{t.num}</strong> · {t.item}
+                  </span>
+                  <span className="swif-status-line">
+                    <span
+                      className={`swif-dot ${
+                        t.status === 'Ready' ? 'swif-dot--emerald' : 'swif-dot--amber'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span>{t.status}</span>
+                  </span>
                 </button>
-              </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="swif-zone swif-zone--summary">
+          <div className="swif-split-row">
+            <div>
+              <strong className="tabular-nums">
+                #{activeOrder.num} ({activeOrder.item}) · Total ₹{activeOrder.price + deliveryFee}
+              </strong>
+              <span className="tabular-nums">
+                Order ₹{activeOrder.price} + Delivery ₹{deliveryFee} (
+                {feeMode === 'flat' ? 'Fixed' : `${km} km`})
+              </span>
+            </div>
+            <div className="swif-pill-group">
+              <button
+                type="button"
+                className={`swif-toggle-pill ${feeMode === 'flat' ? 'is-active' : ''}`}
+                onClick={() => setFeeMode('flat')}
+              >
+                Fixed ₹30
+              </button>
+              <button
+                type="button"
+                className={`swif-toggle-pill ${feeMode === 'km' ? 'is-active' : ''}`}
+                onClick={() => setFeeMode('km')}
+              >
+                ₹10/km
+              </button>
               {feeMode === 'km' && (
-                <div className="swif-split-row">
-                  <span className="tabular-nums">Distance: {km} km</span>
-                  <div className="swif-pill-group">
-                    <button
-                      type="button"
-                      className="swif-btn-soft"
-                      onClick={() => setKm((k) => Math.max(1, k - 1))}
-                    >
-                      −1 km
-                    </button>
-                    <button
-                      type="button"
-                      className="swif-btn-soft"
-                      onClick={() => setKm((k) => Math.min(15, k + 1))}
-                    >
-                      +1 km
-                    </button>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  className="swif-btn-soft"
+                  onClick={() => setKm((k) => (k >= 10 ? 1 : k + 1))}
+                >
+                  {km} km (+1)
+                </button>
               )}
             </div>
           </div>
-        )}
         </div>
       </div>
-
-      <div className="swif-pos-foot">Live Demo · Try clicking inside</div>
     </div>
   );
 }
 
-function TiffinPreview({ activeStep }) {
+function TiffinPreview() {
   const [batch, setBatch] = useState('lunch');
   const [renewed, setRenewed] = useState(false);
   const [advancePaid, setAdvancePaid] = useState(10000);
@@ -769,151 +551,101 @@ function TiffinPreview({ activeStep }) {
         <span className="swif-pos-bar__shift">Kitchen Dispatch · Daily Plans</span>
       </div>
 
-      <div className="swif-pos-stage">
-        <div key={activeStep} className="swif-pos-enter">
-        {activeStep === 0 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
+      <div className="swif-unified-body">
+        <div className="swif-zone-grid">
+          <div className="swif-zone">
+            <div className="swif-zone__head">
               <strong>Daily Kitchen Prep</strong>
-              <span className="swif-hint">
-                {batch === 'lunch' ? '11:30 AM dispatch' : '7:30 PM dispatch'}
-              </span>
+              <span className="swif-hint">{batch === 'lunch' ? '11:30 AM' : '7:30 PM'}</span>
             </div>
-            <div className="swif-focus-card">
-              <div className="swif-pill-group">
-                <button
-                  type="button"
-                  className={`swif-toggle-pill ${batch === 'lunch' ? 'is-active' : ''}`}
-                  onClick={() => setBatch('lunch')}
-                >
-                  <Sun size={13} aria-hidden="true" /> Lunch Batch (48)
-                </button>
-                <button
-                  type="button"
-                  className={`swif-toggle-pill ${batch === 'dinner' ? 'is-active' : ''}`}
-                  onClick={() => setBatch('dinner')}
-                >
-                  <Moon size={13} aria-hidden="true" /> Dinner Batch (52)
-                </button>
-              </div>
-              <div className="swif-ticket-items">
-                <div className="swif-ticket-row">
-                  <span>{batch === 'lunch' ? 'Regular Veg Tiffins' : 'Light Dinner Tiffins'}</span>
-                  <strong className="tabular-nums">
-                    {batch === 'lunch' ? '38 boxes' : '40 boxes'}
-                  </strong>
-                </div>
-                <div className="swif-ticket-row">
-                  <span>Special / No-Onion Notes</span>
-                  <strong className="tabular-nums">
-                    {batch === 'lunch' ? '10 boxes' : '12 boxes'}
-                  </strong>
-                </div>
-              </div>
+            <div className="swif-pill-group">
+              <button
+                type="button"
+                className={`swif-toggle-pill ${batch === 'lunch' ? 'is-active' : ''}`}
+                onClick={() => setBatch('lunch')}
+              >
+                <Sun size={12} aria-hidden="true" /> Lunch (48)
+              </button>
+              <button
+                type="button"
+                className={`swif-toggle-pill ${batch === 'dinner' ? 'is-active' : ''}`}
+                onClick={() => setBatch('dinner')}
+              >
+                <Moon size={12} aria-hidden="true" /> Dinner (52)
+              </button>
             </div>
+            <span className="swif-mod-line tabular-nums">
+              {batch === 'lunch' ? '38 Regular · 10 No-Onion' : '40 Light · 12 Special'}
+            </span>
           </div>
-        )}
 
-        {activeStep === 1 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>{batchLabel} Monthly Subscribers</strong>
-              <span className="swif-hint tabular-nums">
-                {renewed ? '39 active' : '38 active'}
-              </span>
+          <div className="swif-zone">
+            <div className="swif-zone__head">
+              <strong>{batchLabel} Subscribers</strong>
+              <span className="swif-hint tabular-nums">{renewed ? '39 active' : '38 active'}</span>
             </div>
-            <div className="swif-focus-card">
-              <div className="swif-split-row">
-                <div>
-                  <strong>Kiran Shah · {batchLabel} Plan</strong>
-                  <span>{renewed ? 'Renewed for next 30 days' : 'Expires in 3 days'}</span>
-                </div>
-                <button
-                  type="button"
-                  className={`swif-btn-primary ${renewed ? 'is-done' : ''}`}
-                  onClick={() => setRenewed((v) => !v)}
-                >
-                  {renewed ? 'Renewed ✓' : `Renew ${batchLabel} Plan`}
-                </button>
-              </div>
-            </div>
+            <span className="swif-mod-line">
+              Kiran Shah · {renewed ? 'Renewed (30d)' : 'Expires in 3 days'}
+            </span>
+            <button
+              type="button"
+              className={`swif-btn-primary ${renewed ? 'is-done' : ''}`}
+              onClick={() => setRenewed((v) => !v)}
+            >
+              {renewed ? 'Renewed ✓' : `Renew ${batchLabel} Plan`}
+            </button>
           </div>
-        )}
+        </div>
 
-        {activeStep === 2 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>
-                Sharma Family Event · 120 {batchLabel} Plates
-              </strong>
-              <strong className="tabular-nums">Total: ₹36,000</strong>
+        <div className="swif-zone-grid">
+          <div className="swif-zone">
+            <div className="swif-zone__head">
+              <strong>Sharma Event · 120 {batchLabel}</strong>
+              <strong className="tabular-nums">₹36,000</strong>
             </div>
-            <div className="swif-focus-card">
-              <div className="swif-ticket-items">
-                <div className="swif-ticket-row">
-                  <span>Advance Received</span>
-                  <strong className="tabular-nums">₹{advancePaid.toLocaleString('en-IN')}</strong>
-                </div>
-                <div className="swif-ticket-row">
-                  <span>Balance Remaining</span>
-                  <strong className="tabular-nums">₹{eventBalance.toLocaleString('en-IN')}</strong>
-                </div>
-              </div>
-              <div className="swif-focus-actions">
-                <button
-                  type="button"
-                  className="swif-btn-primary"
-                  onClick={() => setAdvancePaid((a) => (a >= 36000 ? 10000 : a + 5000))}
-                >
-                  {advancePaid >= 36000 ? 'Reset Advance' : 'Record ₹5,000 Advance'}
-                </button>
-              </div>
-            </div>
+            <span className="swif-mod-line tabular-nums">
+              Adv: ₹{advancePaid.toLocaleString('en-IN')} · Bal: ₹
+              {eventBalance.toLocaleString('en-IN')}
+            </span>
+            <button
+              type="button"
+              className="swif-btn-soft"
+              onClick={() => setAdvancePaid((a) => (a >= 36000 ? 10000 : a + 5000))}
+            >
+              {advancePaid >= 36000 ? 'Reset Advance' : '+ ₹5,000 Advance'}
+            </button>
           </div>
-        )}
 
-        {activeStep === 3 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>Monthly Khata · Anil Verma ({batchLabel})</strong>
-              <strong className="tabular-nums">{dueCleared ? '₹0 due' : '₹2,400 due'}</strong>
+          <div className="swif-zone">
+            <div className="swif-zone__head">
+              <strong>Khata · Anil Verma</strong>
+              <strong className="tabular-nums">{dueCleared ? '₹0 due' : '₹2,400'}</strong>
             </div>
-            <div className="swif-focus-card">
-              <div className="swif-split-row">
-                <div>
-                  <strong>{dueCleared ? 'Payment Settled' : '12 days overdue'}</strong>
-                  <span>{reminded ? 'WhatsApp reminder sent' : 'Send reminder or mark paid'}</span>
-                </div>
-                <button
-                  type="button"
-                  className="swif-btn-soft"
-                  onClick={() => setReminded((v) => !v)}
-                >
-                  <MessageCircle size={13} aria-hidden="true" />
-                  {reminded ? 'Sent ✓' : 'WhatsApp'}
-                </button>
-              </div>
-              <div className="swif-focus-actions">
-                <button
-                  type="button"
-                  className={`swif-btn-primary ${dueCleared ? 'is-done' : ''}`}
-                  onClick={() => setDueCleared((v) => !v)}
-                >
-                  {dueCleared ? 'Settled ✓' : 'Mark ₹2,400 Paid'}
-                </button>
-              </div>
+            <div className="swif-pill-group">
+              <button
+                type="button"
+                className={`swif-toggle-pill ${reminded ? 'is-active' : ''}`}
+                onClick={() => setReminded((v) => !v)}
+              >
+                <MessageCircle size={12} aria-hidden="true" />
+                {reminded ? 'Sent ✓' : 'WhatsApp'}
+              </button>
+              <button
+                type="button"
+                className={`swif-toggle-pill ${dueCleared ? 'is-active' : ''}`}
+                onClick={() => setDueCleared((v) => !v)}
+              >
+                {dueCleared ? 'Paid ✓' : 'Mark Paid'}
+              </button>
             </div>
           </div>
-        )}
         </div>
       </div>
-
-      <div className="swif-pos-foot">Live Demo · Try clicking inside</div>
     </div>
   );
 }
 
-function MultiBranchPreview({ activeStep }) {
+function MultiBranchPreview() {
   const [branches, setBranches] = useState(INITIAL_BRANCHES);
   const [selectedBranch, setSelectedBranch] = useState('navrangpura');
   const [hideHelperPrices, setHideHelperPrices] = useState(true);
@@ -955,124 +687,58 @@ function MultiBranchPreview({ activeStep }) {
         <span className="swif-pos-bar__shift">3 Connected Outlets · Live Sync</span>
       </div>
 
-      <div className="swif-pos-stage">
-        <div key={activeStep} className="swif-pos-enter">
-        {activeStep === 0 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>All Branches Combined</strong>
-              <strong className="tabular-nums">
-                ₹{totalSales.toLocaleString('en-IN')} ({totalOrders} orders)
-              </strong>
-            </div>
-            <div className="swif-focus-card">
-              <div className="swif-addon-list">
-                {Object.entries(branches).map(([key, b]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className={`swif-addon-row ${selectedBranch === key ? 'is-active' : ''}`}
-                    onClick={() => setSelectedBranch(key)}
-                  >
-                    <span>{b.name}</span>
-                    <strong className="tabular-nums">
-                      ₹{b.sales.toLocaleString('en-IN')} · {b.orders} orders
-                    </strong>
-                  </button>
-                ))}
-              </div>
-            </div>
+      <div className="swif-unified-body">
+        <div className="swif-zone">
+          <div className="swif-zone__head">
+            <strong>All Outlets Combined</strong>
+            <strong className="tabular-nums">
+              ₹{totalSales.toLocaleString('en-IN')} ({totalOrders} orders)
+            </strong>
           </div>
-        )}
+          <div className="swif-pill-group">
+            {Object.entries(branches).map(([key, b]) => (
+              <button
+                key={key}
+                type="button"
+                className={`swif-toggle-pill tabular-nums ${
+                  selectedBranch === key ? 'is-active' : ''
+                }`}
+                onClick={() => setSelectedBranch(key)}
+              >
+                {b.name} · ₹{b.sales.toLocaleString('en-IN')}
+              </button>
+            ))}
+          </div>
+        </div>
 
-        {activeStep === 1 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>Switch Outlet</strong>
-              <span className="swif-hint">Viewing {current.name}</span>
+        <div className="swif-zone-grid">
+          <div className="swif-zone">
+            <div className="swif-zone__head">
+              <strong>{current.name} · Stock &amp; Staff</strong>
+              <span className="swif-hint tabular-nums">{current.orders} orders</span>
             </div>
-            <div className="swif-focus-card">
-              <div className="swif-pill-group">
-                {Object.entries(branches).map(([key, b]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className={`swif-toggle-pill tabular-nums ${
-                      selectedBranch === key ? 'is-active' : ''
-                    }`}
-                    onClick={() => setSelectedBranch(key)}
-                  >
-                    {b.name} · ₹{b.sales.toLocaleString('en-IN')}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <span className="swif-mod-line">
+              {current.menuCount} · {current.stockNote} · {current.staff}
+            </span>
+            <button type="button" className="swif-btn-primary" onClick={addSampleOrder}>
+              + Record ₹350 Bill
+            </button>
           </div>
-        )}
 
-        {activeStep === 2 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>{current.name} · Setup &amp; Stock</strong>
-              <strong className="tabular-nums">{current.orders} orders</strong>
+          <div className="swif-zone">
+            <div className="swif-zone__head">
+              <strong>Permissions &amp; Log</strong>
+              <button type="button" className="swif-btn-soft" onClick={toggleHelperPrices}>
+                {hideHelperPrices ? 'Show Prices' : 'Hide Prices'}
+              </button>
             </div>
-            <div className="swif-focus-card">
-              <div className="swif-ticket-items">
-                <div className="swif-ticket-row">
-                  <span>Menu &amp; Stock</span>
-                  <span>
-                    {current.menuCount} · {current.stockNote}
-                  </span>
-                </div>
-                <div className="swif-ticket-row">
-                  <span>Staff on Shift</span>
-                  <span>{current.staff}</span>
-                </div>
-              </div>
-              <div className="swif-focus-actions">
-                <button type="button" className="swif-btn-primary" onClick={addSampleOrder}>
-                  + Record ₹350 Bill at {current.name}
-                </button>
-              </div>
-            </div>
+            <span className="swif-mod-line">
+              {hideHelperPrices ? 'Helpers: prices hidden' : 'Helpers: prices visible'}
+            </span>
+            <span className="swif-hint">{lastLog}</span>
           </div>
-        )}
-
-        {activeStep === 3 && (
-          <div className="swif-workflow">
-            <div className="swif-workflow__top">
-              <strong>Staff Permissions &amp; Log · {current.name}</strong>
-              <span className="swif-status-line">
-                <span className="swif-dot swif-dot--emerald" aria-hidden="true" />
-                <span>Synced</span>
-              </span>
-            </div>
-            <div className="swif-focus-card">
-              <div className="swif-split-row">
-                <div>
-                  <strong>Helper Price Visibility ({current.name})</strong>
-                  <span>
-                    {hideHelperPrices
-                      ? 'Helpers take orders without seeing prices'
-                      : 'Helpers can view bill prices'}
-                  </span>
-                </div>
-                <button type="button" className="swif-btn-soft" onClick={toggleHelperPrices}>
-                  {hideHelperPrices ? 'Show Prices' : 'Hide Prices'}
-                </button>
-              </div>
-              <div className="swif-divider" />
-              <div className="swif-ticket-row">
-                <span>Latest Activity</span>
-                <span>{lastLog}</span>
-              </div>
-            </div>
-          </div>
-        )}
         </div>
       </div>
-
-      <div className="swif-pos-foot">Live Demo · Try clicking inside</div>
     </div>
   );
 }
@@ -1236,44 +902,23 @@ export function Businesses() {
                 <p className="swif-biz-subtitle">{biz.headline}</p>
                 <p className="swif-story__intro">{biz.intro}</p>
 
-                <span className="swif-tabs-hint">Try a workflow live</span>
-                <div
-                  className="swif-feature-tabs"
-                  role="tablist"
-                  aria-label={`${biz.name} workflows`}
-                >
-                  {biz.features.map(({ Icon, label, desc }, idx) => {
-                    const isActive = activeStep === idx;
-                    const ArrowIcon = isReversed ? ChevronLeft : ChevronRight;
-                    return (
-                      <button
-                        key={label}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        className={`swif-feature-tab ${
-                          isReversed ? 'swif-feature-tab--reversed' : ''
-                        } ${isActive ? 'is-active' : ''}`}
-                        onClick={() => selectStep(biz.id, idx)}
-                      >
-                        <span className="swif-feature-tab__icon" aria-hidden="true">
-                          <Icon size={16} />
-                        </span>
-                        <span className="swif-feature-tab__copy">
-                          <strong>{label}</strong>
-                          <span>{desc}</span>
-                        </span>
-                        <span className="swif-feature-tab__arrow" aria-hidden="true">
-                          <ArrowIcon size={16} />
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                <ul className="swif-static-features">
+                  {biz.features.map(({ Icon, label, desc }) => (
+                    <li key={label} className="swif-static-feature">
+                      <span className="swif-static-feature__icon" aria-hidden="true">
+                        <Icon size={16} />
+                      </span>
+                      <div className="swif-static-feature__copy">
+                        <strong>{label}</strong>
+                        <span>{desc}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="swif-dash-col">
-                <PreviewComponent activeStep={activeStep} />
+                <PreviewComponent />
               </div>
             </div>
           </section>

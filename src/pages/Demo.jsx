@@ -129,7 +129,6 @@ export function Demo() {
       {/* Simple Demo Hero */}
       <section className="demo-hero section--dark">
         <div className="container demo-hero__inner">
-          <span className="eyebrow eyebrow--dark">Contact / Free Demo</span>
           <h1>See RestroRaj with your own menu.</h1>
           <p className="demo-hero__desc">
             Request a free walkthrough of RestroRaj tailored to your restaurant. Send your details
