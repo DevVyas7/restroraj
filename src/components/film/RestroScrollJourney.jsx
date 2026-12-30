@@ -319,10 +319,10 @@ export function RestroScrollJourney() {
                         stroke="#CBD5D5"
                         strokeWidth="1.4"
                       />
-                      <text x="245" y="42" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#0F5C5C">GST BILL</text>
-                      <text x="245" y="58" textAnchor="middle" fontSize="9.5" fill="#4F5E5E">CGST+SGST ₹40</text>
-                      <text x="245" y="79" textAnchor="middle" fontSize="15" fontWeight="700" fill="#101A1A">₹840</text>
-                      <text x="245" y="97" textAnchor="middle" fontSize="10" fontWeight="700" fill="#12752A">PAID</text>
+                      <text x="245" y="42" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#0F5C5C" className="rsj-bill-line l1">GST BILL</text>
+                      <text x="245" y="58" textAnchor="middle" fontSize="9.5" fill="#4F5E5E" className="rsj-bill-line l2">CGST+SGST ₹40</text>
+                      <text x="245" y="79" textAnchor="middle" fontSize="15" fontWeight="700" fill="#101A1A" className="rsj-bill-line l3">₹840</text>
+                      <text x="245" y="97" textAnchor="middle" fontSize="10" fontWeight="700" fill="#12752A" className="rsj-bill-line l4">PAID</text>
                     </g>
                   </g>
 

@@ -37,6 +37,8 @@ export function MenuPhotoVisual() {
   const [saved, setSaved] = useState(false);
 
   const current = LANGUAGE_MENUS[lang];
+  const langKeys = Object.keys(LANGUAGE_MENUS);
+  const langIdx = Math.max(0, langKeys.indexOf(lang));
 
   return (
     <figure
@@ -51,6 +53,11 @@ export function MenuPhotoVisual() {
           </span>
 
           <div className="s2-lang-tabs" role="tablist" aria-label="Menu language">
+            <span
+              className="s2-lang-slider"
+              style={{ transform: `translateX(${langIdx * 100}%)` }}
+              aria-hidden="true"
+            />
             {Object.entries(LANGUAGE_MENUS).map(([code, obj]) => (
               <button
                 key={code}

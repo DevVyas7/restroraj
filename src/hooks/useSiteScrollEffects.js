@@ -37,51 +37,43 @@ export function useSiteScrollEffects(containerRef, deps = []) {
           );
         }
 
-        // 2. Headlines & text blocks reveal softly one after another on scroll
+        // 2. Sections: heading -> text -> visual fade up 32px over 0.7s with 0.12s stagger, once only
         gsap.utils.toArray('[data-v3-reveal], [data-scroll-rise], .cta-section .container', root).forEach((el) => {
-          const children = el.querySelectorAll('h2, p, .v3-split__cta, .v3-split__visual');
-          const targets = children.length ? children : [el];
-          gsap.fromTo(
-            targets,
-            { y: 16, opacity: 0.15 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.5,
-              stagger: 0.07,
-              ease: 'power2.out',
-              immediateRender: false,
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: el,
-                start: 'top 90%',
-                once: true,
-              },
-            }
+          const children = el.querySelectorAll(
+            'h2, p, .v3-split__cta, .v3-split__visual, .htv-figure, .rsj-grid'
           );
+          const targets = children.length ? children : [el];
+          gsap.from(targets, {
+            y: 32,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.12,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 92%',
+              once: true,
+            },
+          });
         });
 
         // 3. Staggered card / step grid choreography
         gsap.utils.toArray('[data-scroll-stagger]', root).forEach((group) => {
           if (!group.children?.length) return;
-          gsap.fromTo(
-            group.children,
-            { y: 18, opacity: 0.15 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.48,
-              stagger: 0.07,
-              ease: 'power2.out',
-              immediateRender: false,
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: group,
-                start: 'top 90%',
-                once: true,
-              },
-            }
-          );
+          gsap.from(group.children, {
+            y: 32,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.12,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: group,
+              start: 'top 92%',
+              once: true,
+            },
+          });
         });
       }, root);
       return () => ctx.revert();

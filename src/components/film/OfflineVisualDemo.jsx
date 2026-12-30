@@ -19,6 +19,10 @@ export function OfflineVisualDemo() {
   return (
     <div className="ov-wrap" aria-label="Offline billing machine and receipt printer demonstration">
       <div className="ov-switch-row">
+        <span
+          className={`ov-switch-slider ${offline ? 'is-off' : ''}`}
+          aria-hidden="true"
+        />
         <button
           type="button"
           className={!offline ? 'is-active' : ''}

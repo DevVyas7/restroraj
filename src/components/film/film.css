@@ -795,17 +795,38 @@
 }
 
 .ov-switch-row {
+  position: relative;
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
   gap: 4px;
   padding: 4px;
   border-radius: 12px;
-  background-color: var(--color-bg);
+  background-color: #FBFCFC;
   border: 1px solid var(--color-border);
   align-self: center;
 }
 
+.ov-switch-slider {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  transform: translateX(0);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+  z-index: 0;
+}
+
+.ov-switch-slider.is-off {
+  background-color: var(--color-preview-orange);
+  transform: translateX(100%);
+}
+
 .ov-switch-row button {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -813,19 +834,25 @@
   height: 38px;
   padding: 0 18px;
   border-radius: 7px;
+  background-color: transparent;
   font-size: 0.875rem;
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-secondary);
+  transition: color 180ms ease;
 }
 
 .ov-switch-row button.is-active {
-  background-color: var(--color-primary);
   color: var(--color-white);
 }
 
 .ov-switch-row button.is-active.is-off {
-  background-color: var(--color-preview-orange);
   color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-switch-slider {
+    transition: none !important;
+  }
 }
 
 .ov-diagram {
@@ -1496,6 +1523,20 @@
   from { transform: scaleY(0.9); }
   to { transform: scaleY(1.12); }
 }
+
+@keyframes rsjBillPrintLine {
+  0%, 10% { opacity: 0; transform: translateY(4px); }
+  25%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+.rsj-bill-line {
+  animation: rsjBillPrintLine 1.8s ease-out both;
+}
+
+.rsj-bill-line.l1 { animation-delay: 0.1s; }
+.rsj-bill-line.l2 { animation-delay: 0.35s; }
+.rsj-bill-line.l3 { animation-delay: 0.6s; }
+.rsj-bill-line.l4 { animation-delay: 0.85s; }
 
 .rsj-mech-scan-line { animation: rsjScanLine 2.2s ease-in-out infinite; }
 .rsj-mech-dash-flow { animation: rsjDashFlow 0.9s linear infinite; }

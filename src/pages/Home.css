@@ -268,6 +268,8 @@
 }
 
 .v3-biz-tile {
+  position: relative;
+  overflow: hidden;
   padding: 20px 14px 18px;
   border-radius: 12px;
   border: 1px solid var(--color-border);
@@ -286,10 +288,17 @@
     transform var(--transition-fast);
 }
 
-.v3-biz-tile:hover {
-  border-color: var(--color-primary);
-  background-color: var(--color-pale-teal);
-  transform: translateY(-2px);
+.v3-biz-tile > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v3-biz-tile:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-pale-teal);
+    transform: translateY(-3px);
+  }
 }
 
 .v3-biz-tile:active {
