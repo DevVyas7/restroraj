@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   Clock,
   Receipt,
   LayoutGrid,
@@ -81,7 +80,6 @@ export function Pricing() {
           <div className="pricing-hero__actions">
             <Button to="/demo" variant="mint" size="lg">
               Book a Free Demo
-              <ArrowRight size={17} aria-hidden="true" />
             </Button>
             <Button to="/features" variant="outline-dark" size="lg">
               Explore all features
@@ -143,7 +141,6 @@ export function Pricing() {
             />
             <Link to="/features" className="pricing-text-link">
               View full feature breakdown
-              <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
 

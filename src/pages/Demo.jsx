@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import {
-  ArrowRight,
   MessageCircle,
   Mail,
   AlertCircle,
@@ -323,7 +322,6 @@ export function Demo() {
 
               <Button type="submit" variant="primary" size="lg" fullWidth>
                 Validate demo request preview
-                <ArrowRight size={17} aria-hidden="true" />
               </Button>
             </form>
           </div>

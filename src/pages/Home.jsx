@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  ArrowRight,
   MessageCircle,
   Utensils,
   Coffee,
@@ -121,7 +120,6 @@ export function Home() {
             <div className="v3-hero__actions">
               <Button to="/demo" variant="mint" size="lg">
                 Book a free demo
-                <ArrowRight size={17} aria-hidden="true" />
               </Button>
               <Button to="/demo#direct-contact" variant="outline-dark" size="lg">
                 <MessageCircle size={17} aria-hidden="true" />
@@ -175,7 +173,6 @@ export function Home() {
             <div className="v3-split__cta">
               <Button to="/features" variant="secondary">
                 See all features
-                <ArrowRight size={16} aria-hidden="true" />
               </Button>
             </div>
           </div>
@@ -199,7 +196,7 @@ export function Home() {
                   <strong>{b.name}</strong>
                   <span className="v3-biz-tag">{b.tag}</span>
                   <span className="v3-biz-cta">
-                    Explore <ArrowRight size={13} aria-hidden="true" />
+                    Explore
                   </span>
                 </Link>
               );

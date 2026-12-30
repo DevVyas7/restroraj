@@ -102,6 +102,26 @@
   flex-shrink: 0;
 }
 
+.site-header__actions .btn {
+  height: 38px;
+  padding: 0 18px;
+  font-weight: var(--font-weight-semibold);
+  border: 1.5px solid #0B4A4A;
+  border-bottom-width: 3px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.site-header__actions .btn:hover {
+  background-color: #0B4A4A;
+  border-color: #0A4343;
+}
+
+.site-header__actions .btn:active {
+  border-bottom-width: 1.5px;
+  transform: translateY(1px);
+}
+
 .site-header__toggle {
   display: inline-flex;
   align-items: center;

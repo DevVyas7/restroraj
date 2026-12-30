@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  ArrowRight,
   Check,
   Sun,
   Flame,
@@ -442,7 +441,6 @@ export function Features() {
           <div className="features-hero__actions">
             <Button to="/demo" variant="primary" size="md">
               Book a free demo
-              <ArrowRight size={16} aria-hidden="true" />
             </Button>
             <Button href="#offline-vs-online" variant="secondary" size="md">
               Offline vs internet

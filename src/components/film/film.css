@@ -1241,6 +1241,7 @@
 
 .rsj-step-btn {
   width: 100%;
+  min-height: 98px;
   text-align: left;
   display: flex;
   align-items: flex-start;

@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { Button } from '../Button';
 import { CTASection } from '../CTASection';
 import { HeroStoryLoop } from '../objects/SimpleStoryScenes';
@@ -49,7 +48,6 @@ export function BusinessStoryTemplate({
             <div className="bst-hero-actions">
               <Button to="/demo" variant="mint" size="lg">
                 Book a Free Demo
-                <ArrowRight size={17} aria-hidden="true" />
               </Button>
               <Button to="/features" variant="outline-dark" size="lg">
                 See All Features

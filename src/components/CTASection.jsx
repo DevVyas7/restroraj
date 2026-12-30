@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { Button } from './Button';
 import './CTASection.css';
 
@@ -24,7 +24,6 @@ export function CTASection({
           <div className="cta-box__actions">
             <Button to={primaryTo} variant="primary" size="lg">
               {primaryLabel}
-              <ArrowRight size={17} aria-hidden="true" />
             </Button>
             {secondaryLabel && (
               <Button to={secondaryTo} variant="secondary" size="lg">
