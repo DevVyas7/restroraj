@@ -164,49 +164,49 @@ export function RestroScrollJourney() {
                     </clipPath>
                   </defs>
 
-                  <rect x="34" y="54" width="112" height="148" rx="10" fill="#0F5C5C" stroke="#9ADBD5" strokeWidth="2" />
-                  <rect x="48" y="64" width="84" height="18" rx="4" fill="#0A4343" />
-                  <text x="90" y="76" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#9ADBD5">TABLE 4</text>
+                  <rect x="30" y="50" width="116" height="154" rx="10" fill="#0F5C5C" stroke="#9ADBD5" strokeWidth="2" />
+                  <rect x="44" y="60" width="88" height="20" rx="4" fill="#0A4343" />
+                  <text x="88" y="74" textAnchor="middle" fontSize="11" fontWeight="700" fill="#9ADBD5">TABLE 4</text>
 
-                  <rect x="46" y="90" width="88" height="88" rx="6" fill="#FBFCFC" />
-                  <rect x="54" y="98" width="22" height="22" rx="2" fill="none" stroke="#101A1A" strokeWidth="3.5" />
-                  <rect x="61" y="105" width="8" height="8" fill="#101A1A" />
-                  <rect x="104" y="98" width="22" height="22" rx="2" fill="none" stroke="#101A1A" strokeWidth="3.5" />
-                  <rect x="111" y="105" width="8" height="8" fill="#101A1A" />
-                  <rect x="54" y="148" width="22" height="22" rx="2" fill="none" stroke="#101A1A" strokeWidth="3.5" />
-                  <rect x="61" y="155" width="8" height="8" fill="#101A1A" />
-                  <rect x="84" y="102" width="10" height="10" fill="#0F5C5C" />
-                  <rect x="84" y="120" width="12" height="12" fill="#101A1A" />
-                  <rect x="104" y="128" width="16" height="10" fill="#101A1A" />
-                  <rect x="86" y="144" width="14" height="14" fill="#0F5C5C" />
-                  <rect x="108" y="148" width="14" height="18" fill="#101A1A" />
+                  <rect x="44" y="88" width="88" height="88" rx="6" fill="#FBFCFC" />
+                  <rect x="52" y="96" width="22" height="22" rx="2" fill="none" stroke="#101A1A" strokeWidth="3.5" />
+                  <rect x="59" y="103" width="8" height="8" fill="#101A1A" />
+                  <rect x="102" y="96" width="22" height="22" rx="2" fill="none" stroke="#101A1A" strokeWidth="3.5" />
+                  <rect x="109" y="103" width="8" height="8" fill="#101A1A" />
+                  <rect x="52" y="146" width="22" height="22" rx="2" fill="none" stroke="#101A1A" strokeWidth="3.5" />
+                  <rect x="59" y="153" width="8" height="8" fill="#101A1A" />
+                  <rect x="82" y="100" width="10" height="10" fill="#0F5C5C" />
+                  <rect x="82" y="118" width="12" height="12" fill="#101A1A" />
+                  <rect x="102" y="126" width="16" height="10" fill="#101A1A" />
+                  <rect x="84" y="142" width="14" height="14" fill="#0F5C5C" />
+                  <rect x="106" y="146" width="14" height="18" fill="#101A1A" />
 
                   <g clipPath="url(#rsj-qr-beam-clip)">
-                    <rect className="rsj-mech-scan-line" x="46" y="92" width="88" height="4" fill="#12752A" />
+                    <rect className="rsj-mech-scan-line" x="44" y="90" width="88" height="4" fill="#12752A" />
                   </g>
-                  <text x="90" y="193" textAnchor="middle" fontSize="7.5" fontWeight="600" fill="#D5E6E5">SCAN MENU (NO APP)</text>
+                  <text x="88" y="194" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#D5E6E5">SCAN TO ORDER</text>
 
-                  <path d="M154 128 H184" stroke="#9ADBD5" strokeWidth="2.5" strokeDasharray="4 4" className="rsj-mech-dash-flow" />
-                  <polygon points="184,123 194,128 184,133" fill="#9ADBD5" />
+                  <path d="M150 128 H174" stroke="#9ADBD5" strokeWidth="2.5" strokeDasharray="4 4" className="rsj-mech-dash-flow" />
+                  <polygon points="174,123 184,128 174,133" fill="#9ADBD5" />
 
-                  <rect x="202" y="34" width="124" height="186" rx="16" fill="#0A4343" stroke="#9ADBD5" strokeWidth="2.4" />
-                  <rect x="246" y="42" width="36" height="5" rx="2.5" fill="#0F5C5C" />
-                  <rect x="210" y="54" width="108" height="154" rx="10" fill="#FBFCFC" />
+                  <rect x="190" y="26" width="142" height="198" rx="16" fill="#0A4343" stroke="#9ADBD5" strokeWidth="2.4" />
+                  <rect x="242" y="34" width="38" height="5" rx="2.5" fill="#0F5C5C" />
+                  <rect x="198" y="46" width="126" height="168" rx="10" fill="#FBFCFC" />
 
-                  <rect x="216" y="62" width="96" height="18" rx="4" fill="#D5E6E5" />
-                  <text x="264" y="74" textAnchor="middle" fontSize="8" fontWeight="700" fill="#0F5C5C">Table 4 Menu</text>
+                  <rect x="204" y="54" width="114" height="22" rx="5" fill="#D5E6E5" />
+                  <text x="261" y="69" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0F5C5C">Table 4 Menu</text>
 
-                  <rect x="216" y="88" width="96" height="28" rx="5" fill="#F1F4F4" stroke="#CBD5D5" strokeWidth="1" />
-                  <text x="223" y="101" fontSize="8" fontWeight="700" fill="#101A1A">2× Paneer Tikka</text>
-                  <text x="223" y="112" fontSize="7" fill="#4F5E5E">₹560</text>
+                  <rect x="204" y="84" width="114" height="34" rx="5" fill="#F1F4F4" stroke="#CBD5D5" strokeWidth="1" />
+                  <text x="212" y="99" fontSize="10.5" fontWeight="700" fill="#101A1A">2× Paneer Tikka</text>
+                  <text x="212" y="113" fontSize="9.5" fontWeight="600" fill="#4F5E5E">₹560</text>
 
-                  <rect x="216" y="122" width="96" height="28" rx="5" fill="#F1F4F4" stroke="#CBD5D5" strokeWidth="1" />
-                  <text x="223" y="135" fontSize="8" fontWeight="700" fill="#101A1A">4× Butter Naan</text>
-                  <text x="223" y="146" fontSize="7" fill="#4F5E5E">₹240</text>
+                  <rect x="204" y="124" width="114" height="34" rx="5" fill="#F1F4F4" stroke="#CBD5D5" strokeWidth="1" />
+                  <text x="212" y="139" fontSize="10.5" fontWeight="700" fill="#101A1A">4× Butter Naan</text>
+                  <text x="212" y="153" fontSize="9.5" fontWeight="600" fill="#4F5E5E">₹240</text>
 
                   <g className="rsj-mech-tap-pulse">
-                    <rect x="216" y="164" width="96" height="30" rx="6" fill="#0F5C5C" />
-                    <text x="264" y="183" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#FBFCFC">Place Order · ₹800</text>
+                    <rect x="204" y="168" width="114" height="34" rx="6" fill="#0F5C5C" />
+                    <text x="261" y="189" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FBFCFC">Place Order · ₹800</text>
                   </g>
                 </svg>
                 <p className="rsj-cap rsj-cap--light">Guest scans the Table 4 QR in their phone browser (no app needed)</p>
@@ -216,30 +216,30 @@ export function RestroScrollJourney() {
             {currentKey === 'waiter' && (
               <div className="rsj-scene">
                 <svg viewBox="0 0 360 250" className="rsj-svg" aria-label="Waiter phone receiving Table 4 alert and tapping Approve">
-                  <rect x="44" y="34" width="146" height="186" rx="16" fill="#0A4343" stroke="#9ADBD5" strokeWidth="2.4" />
-                  <rect x="52" y="50" width="130" height="154" rx="10" fill="#FBFCFC" />
+                  <rect x="30" y="28" width="160" height="196" rx="16" fill="#0A4343" stroke="#9ADBD5" strokeWidth="2.4" />
+                  <rect x="38" y="44" width="144" height="164" rx="10" fill="#FBFCFC" />
 
-                  <rect x="60" y="58" width="114" height="24" rx="5" fill="#0F5C5C" />
-                  <text x="117" y="73" textAnchor="middle" fontSize="8" fontWeight="700" fill="#9ADBD5">WAITER ALERT · T4</text>
+                  <rect x="46" y="52" width="128" height="26" rx="5" fill="#0F5C5C" />
+                  <text x="110" y="69" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#9ADBD5">WAITER ALERT · T4</text>
 
-                  <rect x="60" y="90" width="114" height="58" rx="6" fill="#F1F4F4" stroke="#CBD5D5" strokeWidth="1.2" />
-                  <text x="68" y="106" fontSize="8.5" fontWeight="700" fill="#101A1A">Table 4 · QR Order</text>
-                  <text x="68" y="121" fontSize="7.5" fill="#4F5E5E">2× Paneer Tikka</text>
-                  <text x="68" y="134" fontSize="7.5" fill="#4F5E5E">4× Butter Naan</text>
+                  <rect x="46" y="86" width="128" height="66" rx="6" fill="#F1F4F4" stroke="#CBD5D5" strokeWidth="1.2" />
+                  <text x="54" y="104" fontSize="10.5" fontWeight="700" fill="#101A1A">Table 4 · QR Order</text>
+                  <text x="54" y="122" fontSize="10" fill="#4F5E5E">2× Paneer Tikka</text>
+                  <text x="54" y="138" fontSize="10" fill="#4F5E5E">4× Butter Naan</text>
 
                   <g className="rsj-mech-tap-pulse">
-                    <rect x="60" y="158" width="114" height="32" rx="6" fill="#12752A" />
-                    <text x="117" y="178" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">Tap OK · Approve ✓</text>
+                    <rect x="46" y="162" width="128" height="34" rx="6" fill="#12752A" />
+                    <text x="110" y="183" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FBFCFC">Tap OK · Approve ✓</text>
                   </g>
 
-                  <path d="M198 126 H244" stroke="#9ADBD5" strokeWidth="2.5" strokeDasharray="4 4" className="rsj-mech-dash-flow" />
-                  <polygon points="244,121 254,126 244,131" fill="#9ADBD5" />
+                  <path d="M196 126 H232" stroke="#9ADBD5" strokeWidth="2.5" strokeDasharray="4 4" className="rsj-mech-dash-flow" />
+                  <polygon points="232,121 242,126 232,131" fill="#9ADBD5" />
 
-                  <rect x="260" y="80" width="76" height="92" rx="10" fill="#0F5C5C" stroke="#9ADBD5" strokeWidth="2" />
-                  <circle cx="298" cy="112" r="14" fill="#12752A" stroke="#FBFCFC" strokeWidth="1.8" />
-                  <path d="M292 112 L296 116 L305 107" fill="none" stroke="#FBFCFC" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                  <text x="298" y="142" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FBFCFC">Approved</text>
-                  <text x="298" y="156" textAnchor="middle" fontSize="7" fill="#D5E6E5">Sent to Kitchen</text>
+                  <rect x="248" y="74" width="90" height="104" rx="10" fill="#0F5C5C" stroke="#9ADBD5" strokeWidth="2" />
+                  <circle cx="293" cy="108" r="15" fill="#12752A" stroke="#FBFCFC" strokeWidth="1.8" />
+                  <path d="M286 108 L291 113 L301 103" fill="none" stroke="#FBFCFC" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <text x="293" y="142" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FBFCFC">Approved</text>
+                  <text x="293" y="160" textAnchor="middle" fontSize="9.5" fill="#D5E6E5">To Kitchen</text>
                 </svg>
                 <p className="rsj-cap rsj-cap--light">Waiter taps OK before the order is sent to the kitchen</p>
               </div>
@@ -264,14 +264,14 @@ export function RestroScrollJourney() {
                   <g clipPath="url(#rsj-kot-slot-clip)">
                     <g className="rsj-mech-receipt-drop">
                       <path
-                        d="M140 30 H220 V94 L214 89 L208 94 L202 89 L196 94 L190 89 L184 94 L178 89 L172 94 L166 89 L160 94 L154 89 L148 94 L140 89 Z"
+                        d="M124 30 H236 V96 L228 91 L220 96 L212 91 L204 96 L196 91 L188 96 L180 91 L172 96 L164 91 L156 96 L148 91 L140 96 L132 91 L124 96 Z"
                         fill="#FBFCFC"
                         stroke="#CBD5D5"
                         strokeWidth="1.2"
                       />
-                      <text x="180" y="48" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#0F5C5C">KITCHEN SLIP #4</text>
-                      <text x="180" y="62" textAnchor="middle" fontSize="8" fontWeight="600" fill="#101A1A">2× Paneer Tikka</text>
-                      <text x="180" y="75" textAnchor="middle" fontSize="8" fontWeight="600" fill="#101A1A">4× Butter Naan</text>
+                      <text x="180" y="49" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#0F5C5C">KITCHEN SLIP #4</text>
+                      <text x="180" y="66" textAnchor="middle" fontSize="10" fontWeight="600" fill="#101A1A">2× Paneer Tikka</text>
+                      <text x="180" y="81" textAnchor="middle" fontSize="10" fontWeight="600" fill="#101A1A">4× Butter Naan</text>
                     </g>
                   </g>
 
@@ -314,21 +314,21 @@ export function RestroScrollJourney() {
                   <g clipPath="url(#rsj-bill-clip)">
                     <g className="rsj-mech-bill-rise">
                       <path
-                        d="M208 22 H282 V110 L276 105 L270 110 L264 105 L258 110 L252 105 L246 110 L240 105 L234 110 L228 105 L222 110 L216 105 L208 110 Z"
+                        d="M202 22 H288 V110 L282 105 L276 110 L270 105 L264 110 L258 105 L252 110 L246 105 L240 110 L234 105 L228 110 L222 105 L216 110 L208 105 L202 110 Z"
                         fill="#FBFCFC"
                         stroke="#CBD5D5"
                         strokeWidth="1.4"
                       />
-                      <text x="245" y="42" textAnchor="middle" fontSize="8" fontWeight="700" fill="#0F5C5C">GST BILL</text>
-                      <text x="245" y="56" textAnchor="middle" fontSize="7" fill="#4F5E5E">CGST+SGST ₹40</text>
-                      <text x="245" y="76" textAnchor="middle" fontSize="13" fontWeight="700" fill="#101A1A">₹840</text>
-                      <text x="245" y="94" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#12752A">PAID ✓</text>
+                      <text x="245" y="42" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#0F5C5C">GST BILL</text>
+                      <text x="245" y="58" textAnchor="middle" fontSize="9.5" fill="#4F5E5E">CGST+SGST ₹40</text>
+                      <text x="245" y="79" textAnchor="middle" fontSize="15" fontWeight="700" fill="#101A1A">₹840</text>
+                      <text x="245" y="97" textAnchor="middle" fontSize="10" fontWeight="700" fill="#12752A">PAID ✓</text>
                     </g>
                   </g>
 
                   <rect x="64" y="104" width="232" height="56" rx="8" fill="#0F5C5C" stroke="#9ADBD5" strokeWidth="2" />
                   <rect x="82" y="117" width="98" height="30" rx="4" fill="#0A4343" stroke="#9ADBD5" strokeWidth="1.2" />
-                  <text x="131" y="137" textAnchor="middle" fontSize="12" fontWeight="700" fill="#9ADBD5">₹840.00</text>
+                  <text x="131" y="138" textAnchor="middle" fontSize="14" fontWeight="700" fill="#9ADBD5">₹840.00</text>
                   <rect x="206" y="104" width="76" height="7" rx="3" fill="#0A4343" />
 
                   <rect x="44" y="158" width="252" height="68" rx="6" fill="#0B4A4A" stroke="#9ADBD5" strokeWidth="1.8" />
@@ -372,11 +372,11 @@ export function RestroScrollJourney() {
                     <g className="rsj-mech-wave-front" transform={`translate(46, ${soldDish ? 84 : 56})`}>
                       <path d="M0 4 Q 26 -4, 52 4 T 104 4 T 156 4 T 208 4 V 25 H 0 Z" fill="#FBFCFC" />
                     </g>
-                    <text x="98" y="132" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0F5C5C">
+                    <text x="98" y="132" textAnchor="middle" fontSize="15" fontWeight="700" fill="#0F5C5C">
                       {soldDish ? '1.8 kg' : '2.2 kg'}
                     </text>
                   </g>
-                  <text x="98" y="194" textAnchor="middle" fontSize="10" fontWeight="700" fill="#FBFCFC">Paneer Vat</text>
+                  <text x="98" y="195" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FBFCFC">Paneer Vat</text>
 
                   <line x1="170" y1="34" x2="170" y2="168" stroke="#9ADBD5" strokeWidth="1.5" />
                   {[44, 74, 104, 134, 164].map((y) => (
@@ -394,11 +394,11 @@ export function RestroScrollJourney() {
                       fill={soldDish ? '#A84300' : '#9ADBD5'}
                       className="rsj-mech-level-drop"
                     />
-                    <text x="248" y="154" textAnchor="middle" fontSize="12" fontWeight="700" fill={soldDish ? '#FBFCFC' : '#0B4A4A'}>
+                    <text x="248" y="155" textAnchor="middle" fontSize="13.5" fontWeight="700" fill={soldDish ? '#FBFCFC' : '#0B4A4A'}>
                       {soldDish ? '0.4 kg LOW!' : '0.6 kg'}
                     </text>
                   </g>
-                  <text x="248" y="194" textAnchor="middle" fontSize="10" fontWeight="700" fill={soldDish ? '#9ADBD5' : '#FBFCFC'}>
+                  <text x="248" y="195" textAnchor="middle" fontSize="11.5" fontWeight="700" fill={soldDish ? '#9ADBD5' : '#FBFCFC'}>
                     {soldDish ? 'Butter (Low Alert!)' : 'Butter Vat'}
                   </text>
                 </svg>
@@ -415,28 +415,28 @@ export function RestroScrollJourney() {
                     <rect key={y} x="38" y={y} width="16" height="6" rx="3" fill="#9ADBD5" />
                   ))}
 
-                  <rect x="68" y="34" width="228" height="26" rx="4" fill="#D5E6E5" />
-                  <text x="80" y="51" fontSize="9.5" fontWeight="700" fill="#0F5C5C">TODAY&apos;S INCOME SHEET</text>
-                  <text x="284" y="51" textAnchor="end" fontSize="8.5" fontWeight="700" fill="#0F5C5C">CASH + UPI</text>
+                  <rect x="68" y="34" width="228" height="28" rx="4" fill="#D5E6E5" />
+                  <text x="78" y="52" fontSize="11" fontWeight="700" fill="#0F5C5C">TODAY&apos;S INCOME SHEET</text>
+                  <text x="288" y="52" textAnchor="end" fontSize="10" fontWeight="700" fill="#0F5C5C">CASH + UPI</text>
 
-                  <line x1="68" y1="84" x2="296" y2="84" stroke="#E6EBEB" strokeWidth="1.2" />
-                  <text x="80" y="77" fontSize="8.5" fontWeight="600" fill="#4F5E5E">Table 1 · Paid (Cash)</text>
-                  <text x="284" y="77" textAnchor="end" fontSize="8.5" fontWeight="700" fill="#101A1A">₹620</text>
+                  <line x1="68" y1="86" x2="296" y2="86" stroke="#E6EBEB" strokeWidth="1.2" />
+                  <text x="78" y="79" fontSize="10.5" fontWeight="600" fill="#4F5E5E">Table 1 · Paid (Cash)</text>
+                  <text x="288" y="79" textAnchor="end" fontSize="10.5" fontWeight="700" fill="#101A1A">₹620</text>
 
-                  <line x1="68" y1="108" x2="296" y2="108" stroke="#E6EBEB" strokeWidth="1.2" />
-                  <text x="80" y="101" fontSize="8.5" fontWeight="600" fill="#4F5E5E">Table 2 · Paid (UPI)</text>
-                  <text x="284" y="101" textAnchor="end" fontSize="8.5" fontWeight="700" fill="#101A1A">₹940</text>
+                  <line x1="68" y1="112" x2="296" y2="112" stroke="#E6EBEB" strokeWidth="1.2" />
+                  <text x="78" y="105" fontSize="10.5" fontWeight="600" fill="#4F5E5E">Table 2 · Paid (UPI)</text>
+                  <text x="288" y="105" textAnchor="end" fontSize="10.5" fontWeight="700" fill="#101A1A">₹940</text>
 
                   <g>
-                    <rect x="68" y="116" width="228" height="28" rx="4" fill="#12752A" />
-                    <text x="80" y="134" fontSize="9" fontWeight="700" fill="#FBFCFC">Table 4 · Added ✓</text>
-                    <text x="284" y="134" textAnchor="end" fontSize="9.5" fontWeight="700" fill="#FBFCFC">+₹840</text>
+                    <rect x="68" y="120" width="228" height="30" rx="4" fill="#12752A" />
+                    <text x="78" y="139" fontSize="11" fontWeight="700" fill="#FBFCFC">Table 4 · Added ✓</text>
+                    <text x="288" y="139" textAnchor="end" fontSize="11.5" fontWeight="700" fill="#FBFCFC">+₹840</text>
                   </g>
 
-                  <rect x="68" y="166" width="228" height="44" rx="6" fill="#0B4A4A" />
-                  <text x="82" y="185" fontSize="8" fontWeight="600" fill="#D5E6E5">DAY TOTAL</text>
-                  <text x="82" y="200" fontSize="8" fill="#9ADBD5">Cash + UPI + Card</text>
-                  <text x="282" y="195" textAnchor="end" fontSize="16" fontWeight="700" fill="#FBFCFC">₹12,400</text>
+                  <rect x="68" y="164" width="228" height="46" rx="6" fill="#0B4A4A" />
+                  <text x="80" y="183" fontSize="10" fontWeight="600" fill="#D5E6E5">DAY TOTAL</text>
+                  <text x="80" y="200" fontSize="10" fill="#9ADBD5">Cash + UPI + Card</text>
+                  <text x="284" y="196" textAnchor="end" fontSize="17" fontWeight="700" fill="#FBFCFC">₹12,400</text>
                 </svg>
                 <p className="rsj-cap rsj-cap--light">₹840 is added to today&apos;s income sheet automatically</p>
               </div>

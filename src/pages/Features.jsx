@@ -43,11 +43,11 @@ const FEATURE_SHIFTS = [
             <rect x="32" y="38" width="44" height="4" rx="2" fill="#CBD5D5" />
             <rect x="32" y="48" width="38" height="4" rx="2" fill="#CBD5D5" />
             <rect x="32" y="60" width="32" height="11" rx="3" fill="#12752A" />
-            <text x="48" y="68" textAnchor="middle" fontSize="6.5" fontWeight="700" fill="#FBFCFC">PHOTO</text>
+            <text x="48" y="68" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#FBFCFC">PHOTO</text>
             <path d="M104 48 H144" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
-            <rect x="150" y="20" width="84" height="56" rx="8" fill="#0F5C5C" stroke="#0B4A4A" strokeWidth="1.5" />
-            <text x="192" y="44" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#FBFCFC">Menu Ready</text>
-            <text x="192" y="59" textAnchor="middle" fontSize="7.5" fill="#9ADBD5">Veg · Egg · Jain</text>
+            <rect x="148" y="18" width="88" height="60" rx="8" fill="#0F5C5C" stroke="#0B4A4A" strokeWidth="1.5" />
+            <text x="192" y="44" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FBFCFC">Menu Ready</text>
+            <text x="192" y="61" textAnchor="middle" fontSize="9.5" fill="#9ADBD5">Veg · Egg · Jain</text>
             <circle cx="230" cy="22" r="8" fill="#12752A" className="pm-check-pulse" />
             <path d="M226.5 22 L229 24.5 L234 19.5" fill="none" stroke="#FBFCFC" strokeWidth="1.6" strokeLinecap="round" />
           </svg>
@@ -74,9 +74,9 @@ const FEATURE_SHIFTS = [
             <rect x="148" y="20" width="88" height="14" rx="4" fill="#D5E6E5" stroke="#0F5C5C" strokeWidth="1.2" />
             <rect x="148" y="41" width="88" height="14" rx="4" fill="#F1F4F4" stroke="#A84300" strokeWidth="1.2" />
             <rect x="148" y="62" width="88" height="14" rx="4" fill="#12752A" />
-            <text x="192" y="30" textAnchor="middle" fontSize="7" fontWeight="700" fill="#0F5C5C">Paneer 1.8 kg</text>
-            <text x="192" y="51" textAnchor="middle" fontSize="7" fontWeight="700" fill="#A84300">Butter Alert</text>
-            <text x="192" y="72" textAnchor="middle" fontSize="7" fontWeight="700" fill="#FBFCFC">Bills Synced ✓</text>
+            <text x="192" y="30" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0F5C5C">Paneer 1.8 kg</text>
+            <text x="192" y="51" textAnchor="middle" fontSize="9" fontWeight="700" fill="#A84300">Butter Alert</text>
+            <text x="192" y="72" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">Bills Synced ✓</text>
           </svg>
         ),
       },
@@ -130,14 +130,14 @@ const FEATURE_SHIFTS = [
         diagram: (
           <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
             <rect x="26" y="22" width="58" height="52" rx="8" fill="#0F5C5C" stroke="#5FB3AD" strokeWidth="1.4" />
-            <text x="55" y="46" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">T1</text>
-            <text x="55" y="60" textAnchor="middle" fontSize="7" fill="#9ADBD5">Free</text>
+            <text x="55" y="46" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FBFCFC">T1</text>
+            <text x="55" y="62" textAnchor="middle" fontSize="9.5" fill="#9ADBD5">Free</text>
             <rect x="101" y="22" width="58" height="52" rx="8" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.6" />
-            <text x="130" y="46" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">T4</text>
-            <text x="130" y="60" textAnchor="middle" fontSize="7" fill="#9ADBD5">₹840</text>
+            <text x="130" y="46" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FBFCFC">T4</text>
+            <text x="130" y="62" textAnchor="middle" fontSize="9.5" fill="#9ADBD5">₹840</text>
             <rect x="176" y="22" width="58" height="52" rx="8" fill="#0F5C5C" stroke="#B5743C" strokeWidth="1.5" />
-            <text x="205" y="46" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">T5</text>
-            <text x="205" y="60" textAnchor="middle" fontSize="7" fill="#B5743C">Bill</text>
+            <text x="205" y="46" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FBFCFC">T5</text>
+            <text x="205" y="62" textAnchor="middle" fontSize="9.5" fill="#B5743C">Bill</text>
           </svg>
         ),
       },
@@ -159,8 +159,8 @@ const FEATURE_SHIFTS = [
             <rect x="38" y="48" width="14" height="14" fill="none" stroke="#101A1A" strokeWidth="2" />
             <path d="M94 48 H138" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
             <rect x="144" y="22" width="88" height="52" rx="8" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.6" className="pm-check-pulse" />
-            <text x="188" y="46" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">Staff OK ✓</text>
-            <text x="188" y="60" textAnchor="middle" fontSize="7" fill="#9ADBD5">To Kitchen</text>
+            <text x="188" y="46" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FBFCFC">Staff OK ✓</text>
+            <text x="188" y="62" textAnchor="middle" fontSize="9.5" fill="#9ADBD5">To Kitchen</text>
           </svg>
         ),
       },
@@ -177,14 +177,14 @@ const FEATURE_SHIFTS = [
         diagram: (
           <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
             <rect x="24" y="22" width="64" height="52" rx="6" fill="#F1F4F4" stroke="#12752A" strokeWidth="1.5" />
-            <text x="56" y="45" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#101A1A">T2 · 4m</text>
-            <text x="56" y="59" textAnchor="middle" fontSize="7" fontWeight="700" fill="#12752A">Fresh</text>
+            <text x="56" y="45" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#101A1A">T2 · 4m</text>
+            <text x="56" y="61" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#12752A">Fresh</text>
             <rect x="98" y="22" width="64" height="52" rx="6" fill="#F1F4F4" stroke="#B5743C" strokeWidth="1.5" />
-            <text x="130" y="45" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#101A1A">T4 · 11m</text>
-            <text x="130" y="59" textAnchor="middle" fontSize="7" fontWeight="700" fill="#A84300">Cooking</text>
+            <text x="130" y="45" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#101A1A">T4 · 11m</text>
+            <text x="130" y="61" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#A84300">Cooking</text>
             <rect x="172" y="22" width="64" height="52" rx="6" fill="#F1F4F4" stroke="#A51B1B" strokeWidth="1.5" />
-            <text x="204" y="45" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#101A1A">T7 · 18m</text>
-            <text x="204" y="59" textAnchor="middle" fontSize="7" fontWeight="700" fill="#A51B1B">Late!</text>
+            <text x="204" y="45" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#101A1A">T7 · 18m</text>
+            <text x="204" y="61" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#A51B1B">Late!</text>
           </svg>
         ),
       },
@@ -213,11 +213,11 @@ const FEATURE_SHIFTS = [
             <rect x="44" y="26" width="38" height="4" rx="2" fill="#0F5C5C" />
             <rect x="44" y="36" width="46" height="4" rx="2" fill="#CBD5D5" />
             <rect x="44" y="56" width="34" height="12" rx="3" fill="#12752A" />
-            <text x="61" y="65" textAnchor="middle" fontSize="7" fontWeight="700" fill="#FBFCFC">GST</text>
+            <text x="61" y="65" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">GST</text>
             <path d="M108 48 H148" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
             <rect x="154" y="24" width="76" height="48" rx="8" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.5" className="pm-check-pulse" />
-            <text x="192" y="48" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FBFCFC">₹840</text>
-            <text x="192" y="62" textAnchor="middle" fontSize="7" fill="#9ADBD5">Offline OK ✓</text>
+            <text x="192" y="48" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#FBFCFC">₹840</text>
+            <text x="192" y="64" textAnchor="middle" fontSize="9" fill="#9ADBD5">Offline OK ✓</text>
           </svg>
         ),
       },
@@ -234,12 +234,12 @@ const FEATURE_SHIFTS = [
         diagram: (
           <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
             <rect x="28" y="20" width="90" height="56" rx="6" fill="#F1F4F4" stroke="#B5743C" strokeWidth="1.5" />
-            <text x="73" y="44" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#101A1A">Khata Ledger</text>
-            <text x="73" y="59" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#A84300">Due: ₹600</text>
+            <text x="73" y="44" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#101A1A">Khata Ledger</text>
+            <text x="73" y="61" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#A84300">Due: ₹600</text>
             <path d="M124 48 H152" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
             <rect x="156" y="20" width="76" height="56" rx="6" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.5" className="pm-check-pulse" />
-            <text x="194" y="44" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#FBFCFC">Points +50</text>
-            <text x="194" y="59" textAnchor="middle" fontSize="7" fill="#9ADBD5">Reminder ✓</text>
+            <text x="194" y="44" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FBFCFC">Points +50</text>
+            <text x="194" y="61" textAnchor="middle" fontSize="9" fill="#9ADBD5">Reminder ✓</text>
           </svg>
         ),
       },
@@ -256,12 +256,12 @@ const FEATURE_SHIFTS = [
         diagram: (
           <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
             <rect x="28" y="22" width="94" height="22" rx="5" fill="#0F5C5C" stroke="#0B4A4A" strokeWidth="1.4" />
-            <text x="75" y="36" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FBFCFC">Lunch · 24</text>
+            <text x="75" y="36" textAnchor="middle" fontSize="10" fontWeight="700" fill="#FBFCFC">Lunch · 24</text>
             <rect x="28" y="52" width="94" height="22" rx="5" fill="#D5E6E5" stroke="#0F5C5C" strokeWidth="1.4" />
-            <text x="75" y="66" textAnchor="middle" fontSize="8" fontWeight="700" fill="#0F5C5C">Dinner · 18</text>
+            <text x="75" y="66" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0F5C5C">Dinner · 18</text>
             <rect x="142" y="22" width="90" height="52" rx="6" fill="#F1F4F4" stroke="#12752A" strokeWidth="1.5" />
-            <text x="187" y="45" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#101A1A">Party Quote</text>
-            <text x="187" y="60" textAnchor="middle" fontSize="7" fontWeight="700" fill="#12752A">Advance Paid ✓</text>
+            <text x="187" y="45" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#101A1A">Party Quote</text>
+            <text x="187" y="61" textAnchor="middle" fontSize="9" fontWeight="700" fill="#12752A">Advance Paid ✓</text>
           </svg>
         ),
       },
@@ -291,8 +291,8 @@ const FEATURE_SHIFTS = [
             <rect x="82" y="24" width="16" height="52" rx="3" fill="#B5743C" />
             <path d="M108 50 H142" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
             <rect x="146" y="22" width="84" height="52" rx="6" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.5" className="pm-check-pulse" />
-            <text x="188" y="46" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">19 Reports</text>
-            <text x="188" y="60" textAnchor="middle" fontSize="7.5" fill="#9ADBD5">PDF &amp; Excel ✓</text>
+            <text x="188" y="46" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FBFCFC">19 Reports</text>
+            <text x="188" y="62" textAnchor="middle" fontSize="9.5" fill="#9ADBD5">PDF &amp; Excel ✓</text>
           </svg>
         ),
       },
@@ -309,13 +309,13 @@ const FEATURE_SHIFTS = [
         diagram: (
           <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
             <rect x="28" y="20" width="60" height="24" rx="5" fill="#F1F4F4" stroke="#0F5C5C" strokeWidth="1.4" />
-            <text x="58" y="35" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#0F5C5C">Main</text>
+            <text x="58" y="36" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0F5C5C">Main</text>
             <rect x="28" y="52" width="60" height="24" rx="5" fill="#F1F4F4" stroke="#0F5C5C" strokeWidth="1.4" />
-            <text x="58" y="67" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#0F5C5C">City</text>
+            <text x="58" y="68" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0F5C5C">City</text>
             <path d="M88 32 L144 48 M88 64 L144 48" stroke="#0F5C5C" strokeWidth="1.4" strokeDasharray="3 3" className="pm-flow" />
             <rect x="146" y="24" width="86" height="48" rx="8" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.5" className="pm-check-pulse" />
-            <text x="189" y="47" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#FBFCFC">1 Owner Login</text>
-            <text x="189" y="60" textAnchor="middle" fontSize="7" fill="#9ADBD5">All Outlets ✓</text>
+            <text x="189" y="47" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FBFCFC">1 Owner Login</text>
+            <text x="189" y="62" textAnchor="middle" fontSize="9" fill="#9ADBD5">All Outlets ✓</text>
           </svg>
         ),
       },

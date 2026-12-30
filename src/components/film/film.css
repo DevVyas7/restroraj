@@ -1330,7 +1330,7 @@
   }
 
   .rsj-svg {
-    max-height: 132px;
+    max-height: 215px;
   }
 
   .rsj-cap {
@@ -1612,16 +1612,83 @@
   }
 }
 
+.ov-scene-svg--mobile {
+  display: block;
+}
+
+.ov-scene-svg--desktop {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .ov-scene-svg--mobile {
+    display: none;
+  }
+
+  .ov-scene-svg--desktop {
+    display: block;
+  }
+}
+
 /* ---------- 8. Restaurant Control Wheel (Blended with Background) ---------- */
 .wheel-stage {
   background-color: transparent;
   border: none;
   padding: 0;
   margin-top: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+@media (min-width: 680px) {
+  .wheel-stage {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 22px;
+  }
 }
 
 .wheel-svg {
   width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
   height: auto;
   display: block;
+}
+
+.wheel-preview-card {
+  background-color: #F1F4F4;
+  border: 1.5px solid var(--color-border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.wheel-preview-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: #12752A;
+  color: #FBFCFC;
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.03em;
+}
+
+.wheel-preview-card h3 {
+  font-size: 1.35rem;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.wheel-preview-card p {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin: 0;
 }

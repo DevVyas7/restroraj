@@ -45,7 +45,7 @@ export function OfflineVisualDemo() {
           </span>
         </div>
 
-        <svg viewBox="0 0 840 242" className="ov-scene-svg" aria-label="Wi-Fi router off while RestroRaj bill printer keeps printing into saved counter tray">
+        <svg viewBox="0 0 840 242" className="ov-scene-svg ov-scene-svg--desktop" aria-label="Wi-Fi router off while RestroRaj bill printer keeps printing into saved counter tray">
           <defs>
             <clipPath id="ov-bill-clip">
               <rect x="366" y="16" width="108" height="84" />
@@ -103,6 +103,66 @@ export function OfflineVisualDemo() {
 
           {/* Desk Surface */}
           <rect x="44" y="202" width="752" height="12" rx="6" fill="#0B4A4A" />
+        </svg>
+
+        {/* Compact Mobile Layout (larger legible text on phones) */}
+        <svg viewBox="0 0 360 332" className="ov-scene-svg ov-scene-svg--mobile" aria-label="Wi-Fi router off while RestroRaj bill printer keeps printing into saved counter tray">
+          <defs>
+            <clipPath id="ov-bill-clip-mob">
+              <rect x="192" y="10" width="124" height="72" />
+            </clipPath>
+          </defs>
+
+          {/* TOP LEFT: Wi-Fi Router */}
+          <line x1="56" y1="68" x2="48" y2="36" stroke="#0F5C5C" strokeWidth="4" strokeLinecap="round" />
+          <line x1="104" y1="68" x2="112" y2="36" stroke="#0F5C5C" strokeWidth="4" strokeLinecap="round" />
+          <rect x="24" y="68" width="112" height="46" rx="9" fill="#0F5C5C" stroke={offline ? '#A84300' : '#0B4A4A'} strokeWidth="2.2" />
+          <circle cx="46" cy="91" r="5.5" fill={offline ? '#A84300' : '#12752A'} />
+          <circle cx="66" cy="91" r="5.5" fill={offline ? '#A84300' : '#9ADBD5'} />
+          <text x="104" y="96" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FBFCFC">
+            {offline ? 'OFF' : 'ON'}
+          </text>
+          <rect x="24" y="124" width="112" height="28" rx="14" fill={offline ? '#A84300' : '#12752A'} />
+          <text x="80" y="142" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FBFCFC">
+            {offline ? 'No Internet' : 'Wi-Fi Active ✓'}
+          </text>
+
+          {/* TOP RIGHT: Thermal Bill Printer */}
+          <g clipPath="url(#ov-bill-clip-mob)">
+            <g className="ov-bill-rise">
+              <path
+                d="M206 16 H302 V78 L294 73 L286 78 L278 73 L270 78 L262 73 L254 78 L246 73 L238 78 L230 73 L222 78 L214 73 L206 78 Z"
+                fill="#FBFCFC"
+                stroke="#CBD5D5"
+                strokeWidth="1.5"
+              />
+              <text x="254" y="36" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#0F5C5C">GST BILL</text>
+              <text x="254" y="56" textAnchor="middle" fontSize="14" fontWeight="700" fill="#101A1A">₹840</text>
+            </g>
+          </g>
+          <rect x="172" y="80" width="164" height="72" rx="12" fill="#0F5C5C" stroke="#0B4A4A" strokeWidth="2.2" />
+          <rect x="206" y="80" width="96" height="8" rx="3" fill="#0A4343" />
+          <rect x="190" y="106" width="128" height="30" rx="7" fill="#12752A" />
+          <text x="254" y="126" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FBFCFC">BILLING ON ✓</text>
+
+          {/* Vertical dashed connector down to Tray */}
+          <path d="M254 156 V190" stroke="#0F5C5C" strokeWidth="2.5" strokeDasharray="5 5" className="ov-dash-flow" />
+          <polygon points="248,188 254,197 260,188" fill="#0F5C5C" />
+
+          {/* BOTTOM: Saved Bills Tray */}
+          <rect x="24" y="200" width="312" height="106" rx="12" fill="#F1F4F4" stroke="#0F5C5C" strokeWidth="1.8" />
+          <text x="180" y="224" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#0F5C5C">
+            {offline ? 'SAVED ON COUNTER (3)' : 'BACKUP SYNCED ✓'}
+          </text>
+          <rect x="44" y="238" width="82" height="52" rx="7" fill={offline ? '#FBFCFC' : '#D5E6E5'} stroke="#CBD5D5" strokeWidth="1.4" />
+          <text x="85" y="269" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#0F5C5C">₹840</text>
+          <rect x="139" y="238" width="82" height="52" rx="7" fill={offline ? '#FBFCFC' : '#D5E6E5'} stroke="#CBD5D5" strokeWidth="1.4" />
+          <text x="180" y="269" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#0F5C5C">₹520</text>
+          <rect x="234" y="238" width="82" height="52" rx="7" fill={offline ? '#FBFCFC' : '#D5E6E5'} stroke="#CBD5D5" strokeWidth="1.4" />
+          <text x="275" y="269" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#0F5C5C">₹1,140</text>
+
+          {/* Desk Surface */}
+          <rect x="16" y="316" width="328" height="10" rx="5" fill="#0B4A4A" />
         </svg>
       </div>
     </div>
