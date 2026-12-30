@@ -435,7 +435,6 @@ export function Features() {
       {/* Compact Hero */}
       <section className="section features-hero">
         <div className="container features-hero__inner">
-          <span className="eyebrow">All 11 Features by Shift</span>
           <h1>Built for every shift, from Morning to Closing.</h1>
           <p className="features-hero__desc">
             From opening in the morning to counting cash at night. Everything your staff needs, grouped by the four parts of your restaurant day.
