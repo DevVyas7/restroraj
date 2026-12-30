@@ -1750,71 +1750,205 @@
   margin: 0;
 }
 
-/* ---------- 9. Hero Steel Thali Visual ---------- */
-.ht-wrap {
-  margin: 0;
+/* ---------- 9. Hero Living Bill Visual ---------- */
+.lb-wrap {
   width: 100%;
-  max-width: 680px;
+  max-width: 440px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
+  align-items: center;
+}
+
+.lb-printer {
+  width: 100%;
+  background-color: #0B4A4A;
+  border: 1px solid #0B4A4A;
+  border-radius: 14px 14px 8px 8px;
+  padding: 12px 16px 10px;
+  box-shadow: 0 8px 20px rgba(16, 26, 26, 0.08);
+  position: relative;
+  z-index: 3;
+}
+
+.lb-printer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.lb-printer-brand {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #F1F4F4;
+}
+
+.lb-printer-led {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #B9D3D2;
+}
+
+.lb-printer-led i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #9ADBD5;
+  display: inline-block;
+}
+
+.lb-printer-led.is-printing {
+  color: #F1F4F4;
+}
+
+.lb-printer-led.is-printing i {
+  background-color: #D5E6E5;
+}
+
+.lb-printer-slot {
+  height: 8px;
+  margin: 0 10px;
+  border-radius: 4px;
+  background-color: #101A1A;
+  border-bottom: 1px solid #157272;
+}
+
+.lb-paper-clip {
+  width: calc(100% - 20px);
+  margin-top: -12px;
+  padding: 0 6px 18px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.lb-paper-stage {
+  width: 100%;
+  will-change: transform;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 10px 18px rgba(16, 26, 26, 0.09));
+}
+
+.lb-paper-stage.is-instant {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-paper-stage {
+    transition: none;
+  }
+}
+
+.lb-bill {
+  background-color: #FBFCFC;
+  border-left: 1px solid #CBD5D5;
+  border-right: 1px solid #CBD5D5;
+  padding: 14px 16px 10px;
+}
+
+.lb-bill-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  margin-bottom: 2px;
+  border-bottom: 1px dashed #CBD5D5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #4F5E5E;
+}
+
+.lb-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.lb-row {
+  display: flex;
   align-items: center;
   gap: 10px;
+  padding: 8px 2px;
+  border-bottom: 1px dashed #CBD5D5;
 }
 
-.ht-svg {
-  width: 100%;
-  height: auto;
-  display: block;
+.lb-row:last-child {
+  border-bottom: none;
 }
 
-.ht-katori {
-  cursor: pointer;
-}
-
-.ht-ticket {
-  opacity: 0;
-  transform: translateY(-16px);
-  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ht-ticket.is-dropped {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.ht-liquid {
-  transition: y 520ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ht-footer {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.ht-controls {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
+.lb-row-icon {
+  width: 22px;
+  height: 22px;
+  color: #0F5C5C;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  flex-shrink: 0;
 }
 
-.ht-info-pill {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: #F1F4F4;
-  border: 1px solid #CBD5D5;
+.lb-row-text {
+  font-size: 0.91rem;
+  line-height: 1.35;
   color: #101A1A;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  text-align: center;
 }
 
-.ht-pause-btn {
+.lb-row-text strong {
+  font-weight: 700;
+  color: #101A1A;
+}
+
+.lb-total-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #D5E6E5;
+  border-top: 1px dashed #0F5C5C;
+}
+
+.lb-row-icon--total {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: #0F5C5C;
+  color: #F1F4F4;
+}
+
+.lb-total-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0B4A4A;
+}
+
+.lb-zigzag {
+  display: block;
+  width: 100%;
+  height: 12px;
+}
+
+.lb-footer {
+  width: 100%;
+  margin-top: -2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lb-footer--center {
+  justify-content: center;
+}
+
+.lb-replay-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1824,24 +1958,26 @@
   border: 1px solid #0F5C5C;
   background-color: #FBFCFC;
   color: #0F5C5C;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-.ht-pause-btn:hover {
+.lb-replay-btn:hover {
   background-color: #D5E6E5;
 }
 
-.ht-caption {
-  font-size: 0.8125rem;
-  color: #4F5E5E;
-  text-align: center;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ht-ticket,
-  .ht-liquid {
-    transition: none !important;
+@media (max-width: 420px) {
+  .lb-paper-clip {
+    width: calc(100% - 8px);
+  }
+  .lb-bill {
+    padding: 12px 12px 8px;
+  }
+  .lb-row-text {
+    font-size: 0.85rem;
+  }
+  .lb-total-text {
+    font-size: 0.9rem;
   }
 }
