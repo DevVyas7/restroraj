@@ -13,6 +13,10 @@ import {
 import { Button } from '../components/Button';
 import { CTASection } from '../components/CTASection';
 import { HeroFilmCanvas } from '../components/film/HeroFilmCanvas';
+import { HeroTablesVisual } from '../components/home/HeroTablesVisual';
+import { MenuPhotoVisual } from '../components/home/MenuPhotoVisual';
+import { DaySummaryVisual } from '../components/home/DaySummaryVisual';
+import { KhataVisual } from '../components/home/KhataVisual';
 import { RestroScrollJourney } from '../components/film/RestroScrollJourney';
 import { OfflineVisualDemo } from '../components/film/OfflineVisualDemo';
 import { OneAppBento } from '../components/film/OneAppBento';
@@ -134,7 +138,30 @@ export function Home() {
         </div>
       </section>
 
-      {/* 2. How It Works — Sticky Scrollytelling Real-Object Journey */}
+      {/* 2. Printed menu to app */}
+      <section className="section v3-band" id="menu-photo">
+        <div className="container v3-split v3-split--reverse" data-v3-reveal>
+          <div className="v3-split__visual">
+            <MenuPhotoVisual />
+          </div>
+          <div className="v3-split__text">
+            <h2>Printed menu to app</h2>
+            <p>Take a photo of your menu in Gujarati, Hindi or English. Check the items, then save.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Every table, right in front of you */}
+      <section className="section v3-band" id="tables-screen">
+        <div className="container" data-v3-reveal>
+          <div className="v3-head v3-head--center">
+            <h2>Every table, right in front of you.</h2>
+          </div>
+          <HeroTablesVisual />
+        </div>
+      </section>
+
+      {/* 4. One order. Six real moments. */}
       <section className="section section--surface v3-band" id="how-it-works">
         <div className="container" data-v3-reveal>
           <div className="v3-head v3-head--center">
@@ -144,7 +171,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* 3. Works Without Internet (Text Left, Visual Right) */}
+      {/* 5. No internet? Keep billing. */}
       <section className="section section--alt v3-band" id="offline-billing">
         <div className="container v3-split" data-v3-reveal>
           <div className="v3-split__text">
@@ -155,6 +182,34 @@ export function Home() {
           </div>
           <div className="v3-split__visual">
             <OfflineVisualDemo />
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Never forget who owes you */}
+      <section className="section v3-band" id="khata-ledger">
+        <div className="container v3-split v3-split--reverse" data-v3-reveal>
+          <div className="v3-split__visual">
+            <KhataVisual />
+          </div>
+          <div className="v3-split__text">
+            <h2>Never forget who owes you</h2>
+            <p>Track who owes money, how many days it is pending, and send reminders cleanly.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Close the day with confidence */}
+      <section className="section section--surface v3-band" id="money-summary">
+        <div className="container v3-split" data-v3-reveal>
+          <div className="v3-split__text">
+            <h2>Close the day with confidence</h2>
+            <p>
+              Check today&apos;s total by cash, UPI, card and khata. At closing, count cash and stock blindly to catch any shortage right away.
+            </p>
+          </div>
+          <div className="v3-split__visual">
+            <DaySummaryVisual />
           </div>
         </div>
       </section>

@@ -424,6 +424,22 @@
   background-color: var(--color-primary);
 }
 
+@media (max-width: 599px) {
+  #tables-screen {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  #tables-screen .v3-head {
+    margin-bottom: 12px;
+  }
+
+  #tables-screen .v3-head h2 {
+    font-size: 1.45rem;
+    line-height: 1.15;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .v3-setup-item,
   .v3-setup-item__num {

@@ -1693,3 +1693,99 @@
   color: var(--color-text-secondary);
   margin: 0;
 }
+
+/* ---------- 9. Hero Steel Thali Visual ---------- */
+.ht-wrap {
+  margin: 0;
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ht-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ht-katori {
+  cursor: pointer;
+}
+
+.ht-ticket {
+  opacity: 0;
+  transform: translateY(-16px);
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ht-ticket.is-dropped {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ht-liquid {
+  transition: y 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ht-footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ht-controls {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ht-info-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #F1F4F4;
+  border: 1px solid #CBD5D5;
+  color: #101A1A;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.ht-pause-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #0F5C5C;
+  background-color: #FBFCFC;
+  color: #0F5C5C;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ht-pause-btn:hover {
+  background-color: #D5E6E5;
+}
+
+.ht-caption {
+  font-size: 0.8125rem;
+  color: #4F5E5E;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ht-ticket,
+  .ht-liquid {
+    transition: none !important;
+  }
+}
