@@ -16,6 +16,7 @@ const navLinks = [
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === '/';
   const isDarkHeader =
@@ -35,6 +36,7 @@ export function Header() {
       const scrollable = doc.scrollHeight - window.innerHeight;
       const next = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
       setScrollProgress(next);
+      setIsScrolled(window.scrollY > 12);
       rafId = null;
     };
 
@@ -85,7 +87,9 @@ export function Header() {
     location.pathname === '/preview-features-story';
 
   return (
-    <header className={`site-header ${themeClass}${isTimelinePage ? ' site-header--borderless' : ''}`}>
+    <header
+      className={`site-header ${themeClass}${isScrolled ? ' site-header--scrolled' : ''}${isTimelinePage ? ' site-header--borderless' : ''}`}
+    >
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

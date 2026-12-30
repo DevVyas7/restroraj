@@ -5,8 +5,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Unified, premium GSAP + ScrollTrigger choreography across all RestroRaj routes.
- * Respects prefers-reduced-motion: reduce automatically.
+ * Unified GSAP + ScrollTrigger choreography across RestroRaj routes.
+ * Uses immediateRender: false so content is NEVER hidden if an animation fails
+ * or when prefers-reduced-motion: reduce is active.
  */
 export function useSiteScrollEffects(containerRef, deps = []) {
   useEffect(() => {
@@ -16,91 +17,73 @@ export function useSiteScrollEffects(containerRef, deps = []) {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        // 1. Hero staggered entrance (eyebrow -> h1 -> subtitle -> buttons)
+        // 1. Hero copy soft stagger (no initial opacity: 0 lock)
         const heroCopyTargets = gsap.utils.toArray(
           '.bst-hero-copy > *, .features-hero__inner > *, .v3-hero__top > *',
           root
         );
         if (heroCopyTargets.length) {
-          gsap.from(heroCopyTargets, {
-            y: 18,
-            opacity: 0,
-            duration: 0.55,
-            stagger: 0.06,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-          });
+          gsap.fromTo(
+            heroCopyTargets,
+            { y: 14, opacity: 0.2 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.5,
+              stagger: 0.06,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+            }
+          );
         }
 
-        const heroVisualTargets = gsap.utils.toArray(
-          '.bst-hero-visual, .v3-hero__stage',
-          root
-        );
-        if (heroVisualTargets.length) {
-          gsap.from(heroVisualTargets, {
-            y: 20,
-            scale: 0.98,
-            opacity: 0,
-            duration: 0.65,
-            delay: 0.12,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-          });
-        }
-
-        // 2. Smooth section & CTA scroll reveals
-        gsap.utils.toArray('[data-scroll-rise], .cta-section .container', root).forEach((el) => {
-          gsap.from(el, {
-            y: 24,
-            opacity: 0,
-            duration: 0.6,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 88%',
-              once: true,
-            },
-          });
+        // 2. Headlines & text blocks reveal softly one after another on scroll
+        gsap.utils.toArray('[data-v3-reveal], [data-scroll-rise], .cta-section .container', root).forEach((el) => {
+          const children = el.querySelectorAll('h2, p, .v3-split__cta, .v3-split__visual');
+          const targets = children.length ? children : [el];
+          gsap.fromTo(
+            targets,
+            { y: 16, opacity: 0.15 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.5,
+              stagger: 0.07,
+              ease: 'power2.out',
+              immediateRender: false,
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 90%',
+                once: true,
+              },
+            }
+          );
         });
 
         // 3. Staggered card / step grid choreography
         gsap.utils.toArray('[data-scroll-stagger]', root).forEach((group) => {
           if (!group.children?.length) return;
-          gsap.from(group.children, {
-            y: 22,
-            scale: 0.98,
-            opacity: 0,
-            duration: 0.52,
-            stagger: 0.08,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: group,
-              start: 'top 86%',
-              once: true,
-            },
-          });
-        });
-
-        // 4. SVG line/connector draw on scroll
-        gsap.utils.toArray('[data-scroll-draw]', root).forEach((pathEl) => {
-          if (typeof pathEl.getTotalLength !== 'function') return;
-          const len = pathEl.getTotalLength();
-          gsap.set(pathEl, { strokeDasharray: len, strokeDashoffset: len });
-          gsap.to(pathEl, {
-            strokeDashoffset: 0,
-            duration: 0.95,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: pathEl,
-              start: 'top 88%',
-              once: true,
-            },
-          });
+          gsap.fromTo(
+            group.children,
+            { y: 18, opacity: 0.15 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.48,
+              stagger: 0.07,
+              ease: 'power2.out',
+              immediateRender: false,
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: group,
+                start: 'top 90%',
+                once: true,
+              },
+            }
+          );
         });
       }, root);
-
       return () => ctx.revert();
     });
 

@@ -14,6 +14,24 @@ export function DaySummaryVisual() {
   const wrapRef = useRef(null);
   const reducedMotion = usePrefersReducedMotion();
   const [grown, setGrown] = useState(reducedMotion);
+  const [shownTotal, setShownTotal] = useState(reducedMotion ? 12400 : 0);
+
+  useEffect(() => {
+    if (!grown || reducedMotion) {
+      if (reducedMotion) setShownTotal(12400);
+      return undefined;
+    }
+    let frameId;
+    const duration = 700;
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      setShownTotal(Math.round(12400 * p));
+      if (p < 1) frameId = window.requestAnimationFrame(step);
+    };
+    frameId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [grown, reducedMotion]);
 
   useEffect(() => {
     if (reducedMotion) {
@@ -50,7 +68,9 @@ export function DaySummaryVisual() {
             <Moon size={15} aria-hidden="true" />
             <span>Night Check</span>
           </span>
-          <span className="s2-khata-total tabular-nums">Day total: ₹12,400</span>
+          <span className="s2-khata-total tabular-nums">
+            Day total: ₹{shownTotal.toLocaleString('en-IN')}
+          </span>
         </div>
 
         <div className="s2-summary-body">

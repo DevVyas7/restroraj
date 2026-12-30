@@ -1247,8 +1247,8 @@
   align-items: flex-start;
   padding: 14px 16px;
   border-radius: 12px;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
+  border: 1px solid #CBD5D5;
+  background-color: #FBFCFC;
   transition: border-color 220ms ease, background-color 220ms ease;
 }
 
@@ -1308,7 +1308,7 @@
     position: sticky;
     bottom: 8px;
     z-index: 15;
-    background-color: #ffffff;
+    background-color: #E6EBEB;
     padding-top: 6px;
   }
 
@@ -1348,10 +1348,11 @@
 }
 
 .rsj-card {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
+  background-color: #FBFCFC;
+  border: 1px solid #CBD5D5;
+  border-radius: 12px;
   padding: 20px;
+  box-shadow: 0 4px 14px rgba(10, 67, 67, 0.05);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1388,12 +1389,24 @@
   border-color: var(--color-border-dark);
 }
 
+@keyframes rsjSceneIn {
+  from {
+    opacity: 0.4;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .rsj-scene {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  animation: rsjSceneIn 260ms ease-out;
 }
 
 .rsj-stage-controls {
@@ -1561,9 +1574,11 @@
 
 /* ---------- 7. OfflineVisualDemo (Blended Option 1: Router + Working Printer) ---------- */
 .ov-scene-stage {
-  background-color: transparent;
-  border: none;
-  padding: 0;
+  background-color: #FBFCFC;
+  border: 1px solid #CBD5D5;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 6px 20px rgba(10, 67, 67, 0.08);
   display: flex;
   flex-direction: column;
   gap: 10px;

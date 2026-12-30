@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MessageCircle } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import './Footer.css';
 
@@ -11,7 +10,7 @@ export function Footer() {
         <div className="site-footer__grid">
           <div className="site-footer__brand-col">
             <Link to="/" aria-label="RestroRaj home">
-              <BrandLogo variant="dark" showTagline />
+              <BrandLogo variant="light" showTagline />
             </Link>
             <p className="site-footer__tagline">
               Run your restaurant like a king. Orders, kitchen, GST bills, stock, staff and khata
@@ -56,15 +55,16 @@ export function Footer() {
           </div>
 
           <div className="site-footer__col">
-            <h3 className="site-footer__heading">Contact</h3>
-            <ul className="site-footer__list site-footer__contact">
+            <h3 className="site-footer__heading">Get Started</h3>
+            <ul className="site-footer__list">
               <li>
-                <MessageCircle size={15} aria-hidden="true" />
-                <span>[WhatsApp Number Placeholder]</span>
+                <Link to="/demo">Request a walkthrough</Link>
               </li>
               <li>
-                <Mail size={15} aria-hidden="true" />
-                <span>[Email Address Placeholder]</span>
+                <Link to="/businesses">Explore by business type</Link>
+              </li>
+              <li>
+                <Link to="/features">View all features</Link>
               </li>
             </ul>
           </div>

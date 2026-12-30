@@ -14,6 +14,26 @@ export function KhataVisual() {
   const reducedMotion = usePrefersReducedMotion();
   const [inView, setInView] = useState(false);
   const [showPopup, setShowPopup] = useState(reducedMotion);
+  const [shownDue, setShownDue] = useState(reducedMotion ? 4450 : 0);
+  const countedRef = useRef(reducedMotion);
+
+  useEffect(() => {
+    if (!inView || countedRef.current || reducedMotion) {
+      if (reducedMotion) setShownDue(4450);
+      return undefined;
+    }
+    countedRef.current = true;
+    let frameId;
+    const duration = 650;
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      setShownDue(Math.round(4450 * p));
+      if (p < 1) frameId = window.requestAnimationFrame(step);
+    };
+    frameId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [inView, reducedMotion]);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -50,7 +70,9 @@ export function KhataVisual() {
             <BookOpen size={15} aria-hidden="true" />
             <span>Khata Ledger</span>
           </span>
-          <span className="s2-khata-total tabular-nums">Total due: ₹4,450</span>
+          <span className="s2-khata-total tabular-nums">
+            Total due: ₹{shownDue.toLocaleString('en-IN')}
+          </span>
         </div>
 
         <div className="s2-khata-body">

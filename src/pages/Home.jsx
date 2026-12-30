@@ -74,43 +74,6 @@ export function Home() {
 
   useEffect(() => {
     document.title = 'RestroRaj | Restaurant billing software that works offline';
-
-    const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        gsap.from('.v3-hero__top > *', {
-          y: 16,
-          opacity: 0,
-          duration: 0.48,
-          stagger: 0.06,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-        });
-
-        gsap.from('.v3-hero__stage', {
-          y: 22,
-          opacity: 0,
-          duration: 0.6,
-          delay: 0.14,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-        });
-
-        gsap.utils.toArray('[data-v3-reveal]').forEach((el) => {
-          gsap.from(el, {
-            y: 20,
-            opacity: 0,
-            duration: 0.5,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-          });
-        });
-      }, pageRef);
-      return () => ctx.revert();
-    });
-
-    return () => mm.revert();
   }, []);
 
   return (
@@ -139,7 +102,7 @@ export function Home() {
       </section>
 
       {/* 2. Printed menu to app */}
-      <section className="section v3-band" id="menu-photo">
+      <section className="section section--alt v3-band" id="menu-photo">
         <div className="container v3-split v3-split--reverse" data-v3-reveal>
           <div className="v3-split__visual">
             <MenuPhotoVisual />
@@ -162,7 +125,7 @@ export function Home() {
       </section>
 
       {/* 4. One order. Six real moments. */}
-      <section className="section section--surface v3-band" id="how-it-works">
+      <section className="section section--alt v3-band" id="how-it-works">
         <div className="container" data-v3-reveal>
           <div className="v3-head v3-head--center">
             <h2>One order. Six real moments.</h2>
@@ -171,8 +134,8 @@ export function Home() {
         </div>
       </section>
 
-      {/* 5. No internet? Keep billing. */}
-      <section className="section section--alt v3-band" id="offline-billing">
+      {/* 5. No internet? Keep billing. (Deep Teal Section) */}
+      <section className="section v3-band v3-band--deep" id="offline-billing">
         <div className="container v3-split" data-v3-reveal>
           <div className="v3-split__text">
             <h2>No internet? Keep billing.</h2>
@@ -200,7 +163,7 @@ export function Home() {
       </section>
 
       {/* 7. Close the day with confidence */}
-      <section className="section section--surface v3-band" id="money-summary">
+      <section className="section section--alt v3-band" id="money-summary">
         <div className="container v3-split" data-v3-reveal>
           <div className="v3-split__text">
             <h2>Close the day with confidence</h2>
@@ -234,8 +197,8 @@ export function Home() {
         </div>
       </section>
 
-      {/* 5. Made for Different Businesses */}
-      <section className="section section--surface v3-band" id="who-its-for">
+      {/* 9. Made for Different Businesses (Deep Teal Section) */}
+      <section className="section v3-band v3-band--deep" id="who-its-for">
         <div className="container" data-v3-reveal>
           <div className="v3-head v3-head--center">
             <h2>Made for how you serve.</h2>
@@ -260,8 +223,8 @@ export function Home() {
         </div>
       </section>
 
-      {/* 6. Getting Started — 4 Linked Textual Setup Steps */}
-      <section className="section v3-band" id="setup-steps">
+      {/* 10. Getting Started — 4 Linked Textual Setup Steps */}
+      <section className="section section--alt v3-band" id="setup-steps">
         <div className="container" data-v3-reveal>
           <div className="v3-head v3-head--center">
             <h2>Start in 4 simple steps.</h2>

@@ -4,16 +4,23 @@
   z-index: 100;
   height: var(--header-height);
   border-bottom: 1px solid transparent;
-}
-
-.site-header--dark {
-  background-color: var(--color-bg);
-  border-bottom-color: var(--color-border);
+  transition:
+    height 220ms ease,
+    background-color 220ms ease,
+    border-bottom-color 220ms ease;
 }
 
 .site-header--light {
   background-color: var(--color-bg);
   border-bottom-color: var(--color-border);
+}
+
+.site-header--scrolled {
+  height: 60px;
+  background-color: rgba(241, 244, 244, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-color: rgba(203, 213, 213, 0.9);
 }
 
 .site-header--borderless {
