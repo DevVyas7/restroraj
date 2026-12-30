@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
@@ -7,11 +7,7 @@ import { Features } from './pages/Features';
 import { Demo } from './pages/Demo';
 import { Privacy } from './pages/Privacy';
 import { Pricing } from './pages/Pricing';
-import { Restaurants } from './pages/Restaurants';
-import { Cafes } from './pages/Cafes';
-import { QSR } from './pages/QSR';
-import { Tiffin } from './pages/Tiffin';
-import { MultiBranch } from './pages/MultiBranch';
+import { Businesses } from './pages/Businesses';
 import { PendingReview } from './pages/PendingReview';
 import { PreviewOptionB } from './pages/PreviewOptionB';
 import { PreviewOptionAC } from './pages/PreviewOptionAC';
@@ -21,6 +17,8 @@ import { PreviewTreeOptions } from './pages/PreviewTreeOptions';
 import { PreviewSetupOptions } from './pages/PreviewSetupOptions';
 import { PreviewMenuOptions } from './pages/PreviewMenuOptions';
 import { PreviewFeaturesStory } from './pages/PreviewFeaturesStory';
+import { PreviewBusinessOptions } from './pages/PreviewBusinessOptions';
+import { PreviewHybridDesigns } from './pages/PreviewHybridDesigns';
 import './styles/mobile-side-by-side.css';
 
 function ScrollToTop() {
@@ -62,12 +60,13 @@ export default function App() {
             <Route path="/features" element={<Features />} />
             <Route path="/demo" element={<Demo />} />
             <Route path="/privacy" element={<Privacy />} />
-            <Route path="/restaurants" element={<Restaurants />} />
-            <Route path="/cafes" element={<Cafes />} />
-            <Route path="/qsr" element={<QSR />} />
-            <Route path="/tiffin" element={<Tiffin />} />
-            <Route path="/multi-branch" element={<MultiBranch />} />
+            <Route path="/restaurants" element={<Navigate to="/businesses?type=restaurants" replace />} />
+            <Route path="/cafes" element={<Navigate to="/businesses?type=cafes" replace />} />
+            <Route path="/qsr" element={<Navigate to="/businesses?type=qsr" replace />} />
+            <Route path="/tiffin" element={<Navigate to="/businesses?type=tiffin" replace />} />
+            <Route path="/multi-branch" element={<Navigate to="/businesses?type=multi-branch" replace />} />
             <Route path="/pricing" element={<Pricing />} />
+            <Route path="/businesses" element={<Businesses />} />
             <Route path="/preview-option-b" element={<PreviewOptionB />} />
             <Route path="/preview-option-ac" element={<PreviewOptionAC />} />
             <Route path="/preview-hero-options" element={<PreviewHeroOptions />} />
@@ -76,6 +75,8 @@ export default function App() {
             <Route path="/preview-setup-options" element={<PreviewSetupOptions />} />
             <Route path="/preview-menu-options" element={<PreviewMenuOptions />} />
             <Route path="/preview-features-story" element={<PreviewFeaturesStory />} />
+            <Route path="/preview-business-options" element={<PreviewBusinessOptions />} />
+            <Route path="/preview-hybrid-designs" element={<PreviewHybridDesigns />} />
             <Route path="*" element={<PendingReview title="Page Not Found" />} />
           </Routes>
         </main>

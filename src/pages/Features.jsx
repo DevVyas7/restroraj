@@ -75,7 +75,7 @@ const FEATURE_SHIFTS = [
             <rect x="148" y="62" width="88" height="14" rx="4" fill="#12752A" />
             <text x="192" y="30" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0F5C5C">Paneer 1.8 kg</text>
             <text x="192" y="51" textAnchor="middle" fontSize="9" fontWeight="700" fill="#A84300">Butter Alert</text>
-            <text x="192" y="72" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">Bills Synced ✓</text>
+            <text x="192" y="72" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">Bills Synced</text>
           </svg>
         ),
       },
@@ -158,7 +158,7 @@ const FEATURE_SHIFTS = [
             <rect x="38" y="48" width="14" height="14" fill="none" stroke="#101A1A" strokeWidth="2" />
             <path d="M94 48 H138" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
             <rect x="144" y="22" width="88" height="52" rx="8" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.6" className="pm-check-pulse" />
-            <text x="188" y="46" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FBFCFC">Staff OK ✓</text>
+            <text x="188" y="46" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FBFCFC">Staff OK</text>
             <text x="188" y="62" textAnchor="middle" fontSize="9.5" fill="#9ADBD5">To Kitchen</text>
           </svg>
         ),
@@ -170,7 +170,7 @@ const FEATURE_SHIFTS = [
         bullets: [
           'Yellow/red wait-time colour cues',
           'One list of dishes left to cook',
-          'Thermal KOT slip printing',
+          'Print kitchen slips (KOT)',
           'Instant ready alert to waiters',
         ],
         diagram: (
@@ -216,7 +216,7 @@ const FEATURE_SHIFTS = [
             <path d="M108 48 H148" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
             <rect x="154" y="24" width="76" height="48" rx="8" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.5" className="pm-check-pulse" />
             <text x="192" y="48" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#FBFCFC">₹840</text>
-            <text x="192" y="64" textAnchor="middle" fontSize="9" fill="#9ADBD5">Offline OK ✓</text>
+            <text x="192" y="64" textAnchor="middle" fontSize="9" fill="#9ADBD5">Offline OK</text>
           </svg>
         ),
       },
@@ -225,7 +225,7 @@ const FEATURE_SHIFTS = [
         title: 'Khata, customers & loyalty',
         summary: 'Track customer credit, pending days, and repeat-visit offers in one place.',
         bullets: [
-          'Customer credit ledger & ageing',
+          'Customer Khata & pending days',
           'Payment reminders for dues',
           'Birthdays & anniversary offers',
           'Loyalty points, coupons & happy hours',
@@ -238,7 +238,7 @@ const FEATURE_SHIFTS = [
             <path d="M124 48 H152" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
             <rect x="156" y="20" width="76" height="56" rx="6" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.5" className="pm-check-pulse" />
             <text x="194" y="44" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FBFCFC">Points +50</text>
-            <text x="194" y="61" textAnchor="middle" fontSize="9" fill="#9ADBD5">Reminder ✓</text>
+            <text x="194" y="61" textAnchor="middle" fontSize="9" fill="#9ADBD5">Reminder</text>
           </svg>
         ),
       },
@@ -247,7 +247,7 @@ const FEATURE_SHIFTS = [
         title: 'Bulk orders & tiffin service',
         summary: 'Handle party quotations alongside daily tiffin subscriptions cleanly.',
         bullets: [
-          'Event & party quotations',
+          'Party & event quotes',
           'Advance payments & kitchen lists',
           'Tiffin customers & meal plans',
           'Separate Lunch & Dinner lists',
@@ -260,7 +260,7 @@ const FEATURE_SHIFTS = [
             <text x="75" y="66" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0F5C5C">Dinner · 18</text>
             <rect x="142" y="22" width="90" height="52" rx="6" fill="#F1F4F4" stroke="#12752A" strokeWidth="1.5" />
             <text x="187" y="45" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#101A1A">Party Quote</text>
-            <text x="187" y="61" textAnchor="middle" fontSize="9" fontWeight="700" fill="#12752A">Advance Paid ✓</text>
+            <text x="187" y="61" textAnchor="middle" fontSize="9" fontWeight="700" fill="#12752A">Advance Paid</text>
           </svg>
         ),
       },
@@ -280,7 +280,7 @@ const FEATURE_SHIFTS = [
         bullets: [
           '19 reports in PDF & Excel',
           'Day-close cash & stock counting',
-          'Role-based access & activity logs',
+          'Staff access limits & activity history',
           'Two-step login protection',
         ],
         diagram: (
@@ -291,7 +291,7 @@ const FEATURE_SHIFTS = [
             <path d="M108 50 H142" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
             <rect x="146" y="22" width="84" height="52" rx="6" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.5" className="pm-check-pulse" />
             <text x="188" y="46" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FBFCFC">19 Reports</text>
-            <text x="188" y="62" textAnchor="middle" fontSize="9.5" fill="#9ADBD5">PDF &amp; Excel ✓</text>
+            <text x="188" y="62" textAnchor="middle" fontSize="9.5" fill="#9ADBD5">PDF &amp; Excel</text>
           </svg>
         ),
       },
@@ -303,7 +303,7 @@ const FEATURE_SHIFTS = [
           'One login for all outlets',
           'Switch branches or view together',
           'Separate staff, stock & bills',
-          'Job-based staff permissions',
+          'Staff access limits by job',
         ],
         diagram: (
           <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
@@ -314,7 +314,7 @@ const FEATURE_SHIFTS = [
             <path d="M88 32 L144 48 M88 64 L144 48" stroke="#0F5C5C" strokeWidth="1.4" strokeDasharray="3 3" className="pm-flow" />
             <rect x="146" y="24" width="86" height="48" rx="8" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.5" className="pm-check-pulse" />
             <text x="189" y="47" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FBFCFC">1 Owner Login</text>
-            <text x="189" y="62" textAnchor="middle" fontSize="9" fill="#9ADBD5">All Outlets ✓</text>
+            <text x="189" y="62" textAnchor="middle" fontSize="9" fill="#9ADBD5">All Outlets</text>
           </svg>
         ),
       },

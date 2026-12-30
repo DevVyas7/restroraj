@@ -229,7 +229,7 @@ export function RestroScrollJourney() {
 
                   <g className="rsj-mech-tap-pulse">
                     <rect x="46" y="162" width="128" height="34" rx="6" fill="#12752A" />
-                    <text x="110" y="183" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FBFCFC">Tap OK · Approve ✓</text>
+                    <text x="110" y="183" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FBFCFC">Tap OK · Approve</text>
                   </g>
 
                   <path d="M196 126 H232" stroke="#9ADBD5" strokeWidth="2.5" strokeDasharray="4 4" className="rsj-mech-dash-flow" />
@@ -322,7 +322,7 @@ export function RestroScrollJourney() {
                       <text x="245" y="42" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#0F5C5C">GST BILL</text>
                       <text x="245" y="58" textAnchor="middle" fontSize="9.5" fill="#4F5E5E">CGST+SGST ₹40</text>
                       <text x="245" y="79" textAnchor="middle" fontSize="15" fontWeight="700" fill="#101A1A">₹840</text>
-                      <text x="245" y="97" textAnchor="middle" fontSize="10" fontWeight="700" fill="#12752A">PAID ✓</text>
+                      <text x="245" y="97" textAnchor="middle" fontSize="10" fontWeight="700" fill="#12752A">PAID</text>
                     </g>
                   </g>
 
@@ -402,7 +402,7 @@ export function RestroScrollJourney() {
                     {soldDish ? 'Butter (Low Alert!)' : 'Butter Vat'}
                   </text>
                 </svg>
-                <p className="rsj-cap rsj-cap--light">Cutaway ingredient tanks drop by recipe &amp; alert on low stock</p>
+                <p className="rsj-cap rsj-cap--light">Ingredients drop on their own when you sell a dish</p>
               </div>
             )}
 
@@ -429,7 +429,7 @@ export function RestroScrollJourney() {
 
                   <g>
                     <rect x="68" y="120" width="228" height="30" rx="4" fill="#12752A" />
-                    <text x="78" y="139" fontSize="11" fontWeight="700" fill="#FBFCFC">Table 4 · Added ✓</text>
+                    <text x="78" y="139" fontSize="11" fontWeight="700" fill="#FBFCFC">Table 4 · Added</text>
                     <text x="288" y="139" textAnchor="end" fontSize="11.5" fontWeight="700" fill="#FBFCFC">+₹840</text>
                   </g>
 

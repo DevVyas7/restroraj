@@ -321,7 +321,7 @@ export function Demo() {
               )}
 
               <Button type="submit" variant="primary" size="lg" fullWidth>
-                Validate demo request preview
+                Send demo request
               </Button>
             </form>
           </div>

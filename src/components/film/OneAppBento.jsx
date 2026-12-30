@@ -83,7 +83,7 @@ export function OneAppBento() {
 
       {/* Live Preview Card (crisp HTML text on both desktop & mobile) */}
       <div className="wheel-preview-card" aria-live="polite">
-        <span className="wheel-preview-badge">INCLUDED ✓</span>
+        <span className="wheel-preview-badge">INCLUDED</span>
         <h3>{activeFeature.label}</h3>
         <p>
           {activeFeature.line1} {activeFeature.line2}

@@ -38,19 +38,19 @@ export function Footer() {
             <h3 className="site-footer__heading">Who It&apos;s For</h3>
             <ul className="site-footer__list">
               <li>
-                <Link to="/restaurants">Restaurants</Link>
+                <Link to="/businesses?type=restaurants">Restaurants</Link>
               </li>
               <li>
-                <Link to="/cafes">Cafés</Link>
+                <Link to="/businesses?type=cafes">Cafés</Link>
               </li>
               <li>
-                <Link to="/qsr">QSR and Food Courts</Link>
+                <Link to="/businesses?type=qsr">QSR and Food Courts</Link>
               </li>
               <li>
-                <Link to="/tiffin">Tiffin Services</Link>
+                <Link to="/businesses?type=tiffin">Tiffin Services</Link>
               </li>
               <li>
-                <Link to="/multi-branch">Multi-Branch</Link>
+                <Link to="/businesses?type=multi-branch">Multi-Branch</Link>
               </li>
             </ul>
           </div>

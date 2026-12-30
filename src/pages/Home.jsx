@@ -22,17 +22,17 @@ import './Home.css';
 gsap.registerPlugin(ScrollTrigger);
 
 const businessTiles = [
-  { to: '/restaurants', icon: Utensils, name: 'Restaurants', tag: 'Tables · Slips' },
-  { to: '/cafes', icon: Coffee, name: 'Cafés', tag: 'Sizes · Points' },
-  { to: '/qsr', icon: Zap, name: 'QSR', tag: 'Tokens · Fast' },
-  { to: '/tiffin', icon: PackageCheck, name: 'Tiffin', tag: 'Lunch · Dinner' },
-  { to: '/multi-branch', icon: Building2, name: 'Multi-Branch', tag: 'One Login' },
+  { to: '/businesses?type=restaurants', icon: Utensils, name: 'Restaurants', tag: 'Tables · Slips' },
+  { to: '/businesses?type=cafes', icon: Coffee, name: 'Cafés', tag: 'Sizes · Points' },
+  { to: '/businesses?type=qsr', icon: Zap, name: 'QSR', tag: 'Tokens · Fast' },
+  { to: '/businesses?type=tiffin', icon: PackageCheck, name: 'Tiffin', tag: 'Lunch · Dinner' },
+  { to: '/businesses?type=multi-branch', icon: Building2, name: 'Multi-Branch', tag: 'One Login' },
 ];
 
 const setupSteps = [
   {
     num: '01',
-    title: 'Share your business type & scale',
+    title: 'Tell us your shop type & size',
     points: [
       'Pick Restaurant, Café, QSR, Tiffin, or Multi-Branch',
       'Share how many outlets you run',
@@ -43,7 +43,7 @@ const setupSteps = [
     title: 'We create your business account',
     points: [
       'Menu items and tables set up for you',
-      'Staff roles ready from day one',
+      'Staff logins ready from day one',
     ],
   },
   {

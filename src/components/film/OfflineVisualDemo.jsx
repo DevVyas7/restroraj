@@ -41,7 +41,7 @@ export function OfflineVisualDemo() {
       <div className="ov-scene-stage">
         <div className="ov-scene-head">
           <span className="ov-scene-status">
-            {offline ? 'Internet Cut · Printer Keeps Rolling Out Bills' : 'Internet Back · Saved Bills Synced ✓'}
+            {offline ? 'Internet Cut · Printer Keeps Rolling Out Bills' : 'Internet Back · Saved Bills Synced'}
           </span>
         </div>
 
@@ -63,7 +63,7 @@ export function OfflineVisualDemo() {
           </text>
           <rect x="86" y="142" width="104" height="24" rx="12" fill={offline ? '#A84300' : '#12752A'} />
           <text x="138" y="158" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#FBFCFC">
-            {offline ? 'No Internet' : 'Wi-Fi Active ✓'}
+            {offline ? 'No Internet' : 'Wi-Fi Active'}
           </text>
 
           {/* CENTER: Working Thermal Bill Printer */}
@@ -77,18 +77,18 @@ export function OfflineVisualDemo() {
               />
               <text x="420" y="46" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#0F5C5C">GST BILL</text>
               <text x="420" y="64" textAnchor="middle" fontSize="12" fontWeight="700" fill="#101A1A">₹840</text>
-              <text x="420" y="82" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#12752A">SAVED ✓</text>
+              <text x="420" y="82" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#12752A">SAVED</text>
             </g>
           </g>
           <rect x="336" y="98" width="168" height="72" rx="12" fill="#0F5C5C" stroke="#0B4A4A" strokeWidth="2.2" />
           <rect x="370" y="98" width="100" height="8" rx="3" fill="#0A4343" />
           <rect x="358" y="122" width="124" height="28" rx="6" fill="#12752A" />
-          <text x="420" y="140" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#FBFCFC">BILLING ON ✓</text>
+          <text x="420" y="140" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#FBFCFC">BILLING ON</text>
 
           {/* RIGHT: Saved Bills Tray on Desk -> Syncs to Backup */}
           <rect x="574" y="90" width="188" height="94" rx="10" fill="#F1F4F4" stroke="#0F5C5C" strokeWidth="1.8" />
           <text x="668" y="110" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0F5C5C">
-            {offline ? 'SAVED ON COUNTER (3)' : 'BACKUP SYNCED ✓'}
+            {offline ? 'SAVED ON COUNTER (3)' : 'BACKUP SYNCED'}
           </text>
           <rect x="590" y="122" width="48" height="44" rx="5" fill={offline ? '#FBFCFC' : '#D5E6E5'} stroke="#CBD5D5" strokeWidth="1.2" />
           <text x="614" y="148" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0F5C5C">₹840</text>
@@ -124,7 +124,7 @@ export function OfflineVisualDemo() {
           </text>
           <rect x="24" y="124" width="112" height="28" rx="14" fill={offline ? '#A84300' : '#12752A'} />
           <text x="80" y="142" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FBFCFC">
-            {offline ? 'No Internet' : 'Wi-Fi Active ✓'}
+            {offline ? 'No Internet' : 'Wi-Fi Active'}
           </text>
 
           {/* TOP RIGHT: Thermal Bill Printer */}
@@ -143,7 +143,7 @@ export function OfflineVisualDemo() {
           <rect x="172" y="80" width="164" height="72" rx="12" fill="#0F5C5C" stroke="#0B4A4A" strokeWidth="2.2" />
           <rect x="206" y="80" width="96" height="8" rx="3" fill="#0A4343" />
           <rect x="190" y="106" width="128" height="30" rx="7" fill="#12752A" />
-          <text x="254" y="126" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FBFCFC">BILLING ON ✓</text>
+          <text x="254" y="126" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FBFCFC">BILLING ON</text>
 
           {/* Vertical dashed connector down to Tray */}
           <path d="M254 156 V190" stroke="#0F5C5C" strokeWidth="2.5" strokeDasharray="5 5" className="ov-dash-flow" />
@@ -152,7 +152,7 @@ export function OfflineVisualDemo() {
           {/* BOTTOM: Saved Bills Tray */}
           <rect x="24" y="200" width="312" height="106" rx="12" fill="#F1F4F4" stroke="#0F5C5C" strokeWidth="1.8" />
           <text x="180" y="224" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#0F5C5C">
-            {offline ? 'SAVED ON COUNTER (3)' : 'BACKUP SYNCED ✓'}
+            {offline ? 'SAVED ON COUNTER (3)' : 'BACKUP SYNCED'}
           </text>
           <rect x="44" y="238" width="82" height="52" rx="7" fill={offline ? '#FBFCFC' : '#D5E6E5'} stroke="#CBD5D5" strokeWidth="1.4" />
           <text x="85" y="269" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#0F5C5C">₹840</text>

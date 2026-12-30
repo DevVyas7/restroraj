@@ -8,7 +8,7 @@ import './Header.css';
 const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Features', to: '/features' },
-  { label: "Who It's For", to: '/#who-its-for' },
+  { label: "Who It's For", to: '/businesses' },
   { label: 'Pricing', to: '/pricing' },
   { label: 'Contact', to: '/demo' },
 ];
@@ -22,12 +22,7 @@ export function Header() {
     isHome ||
     location.pathname === '/features' ||
     location.pathname === '/demo' ||
-    location.pathname === '/pricing' ||
-    location.pathname === '/restaurants' ||
-    location.pathname === '/cafes' ||
-    location.pathname === '/qsr' ||
-    location.pathname === '/tiffin' ||
-    location.pathname === '/multi-branch';
+    location.pathname === '/pricing';
 
   useEffect(() => {
     setMenuOpen(false);

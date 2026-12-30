@@ -1,0 +1,326 @@
+/* ==========================================================================
+   Businesses Page (/businesses) — Unified RestroRaj Workspace Builder
+   Exact README Section 3 Palette · Flat Colour · Thin Borders
+   ========================================================================== */
+
+.biz-hero {
+  background-color: #ffffff;
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-6);
+  border-bottom: none;
+}
+
+.biz-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 720px;
+}
+
+.biz-hero__inner h1 {
+  color: var(--color-text);
+}
+
+.biz-hero__desc {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  max-width: 620px;
+}
+
+.biz-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.biz-builder-band {
+  background-color: #ffffff;
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-12);
+}
+
+.biz-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .biz-wrap {
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 26px;
+  }
+}
+
+.biz-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.biz-presets {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.biz-label {
+  font-size: 0.74rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.biz-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.biz-preset-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-pale-teal);
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.biz-preset-btn:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.biz-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.biz-toggle {
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--color-border);
+  border-bottom-width: 3px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.biz-toggle:hover {
+  border-color: var(--color-primary);
+}
+
+.biz-toggle:active {
+  border-bottom-width: 1.5px;
+  transform: translateY(1px);
+}
+
+.biz-toggle.is-checked {
+  background-color: var(--color-pale-teal);
+  border-color: var(--color-primary);
+}
+
+.biz-toggle__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.biz-toggle.is-checked .biz-toggle__icon {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.biz-toggle__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.biz-toggle__text strong {
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+.biz-toggle__text small {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.biz-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--color-border);
+  background-color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.biz-toggle.is-checked .biz-check {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.biz-screen {
+  background-color: #ffffff;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.biz-topbar {
+  background-color: #0F5C5C;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.biz-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #FBFCFC;
+  font-size: 0.94rem;
+}
+
+.biz-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #12752A;
+  border: 1.5px solid #9ADBD5;
+}
+
+.biz-body {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.biz-module {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.biz-module__head {
+  display: flex;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.biz-module__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-primary);
+}
+
+.biz-module__title strong {
+  font-size: 0.98rem;
+  color: var(--color-text);
+}
+
+.biz-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.biz-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.biz-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #12752A;
+}
+
+.biz-foot {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.biz-foot > span {
+  font-size: 0.74rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.biz-foot-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.biz-foot-pills span {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
