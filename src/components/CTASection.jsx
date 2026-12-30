@@ -13,21 +13,21 @@ export function CTASection({
   secondaryTo = '/demo#whatsapp',
 }) {
   return (
-    <section className="cta-section section--dark">
+    <section className="cta-section">
       <div className="container">
         <div className="cta-box">
           <div className="cta-box__content">
-            {eyebrow && <span className="eyebrow eyebrow--dark">{eyebrow}</span>}
+            {eyebrow && <span className="eyebrow">{eyebrow}</span>}
             <h2 className="cta-box__title">{title}</h2>
             {description && <p className="cta-box__desc">{description}</p>}
           </div>
           <div className="cta-box__actions">
-            <Button to={primaryTo} variant="mint" size="lg">
+            <Button to={primaryTo} variant="primary" size="lg">
               {primaryLabel}
               <ArrowRight size={17} aria-hidden="true" />
             </Button>
             {secondaryLabel && (
-              <Button to={secondaryTo} variant="outline-dark" size="lg">
+              <Button to={secondaryTo} variant="secondary" size="lg">
                 <MessageCircle size={17} aria-hidden="true" />
                 {secondaryLabel}
               </Button>

@@ -19,7 +19,6 @@ export function MultiBranchHubShowcase() {
           <Building2 size={14} aria-hidden="true" />
           Centralized Owner Dashboard · 4 Connected Outlets
         </span>
-        <span className="sc-live-badge">Sample data</span>
       </div>
 
       <div className="hub-body">
@@ -59,7 +58,7 @@ export function MultiBranchHubShowcase() {
                     width="171"
                     height="48"
                     rx="10"
-                    fill={active ? '#E2F1EF' : '#FBFCFC'}
+                    fill={active ? '#D5E6E5' : '#FBFCFC'}
                     stroke={active ? '#0F5C5C' : '#CBD5D5'}
                     strokeWidth={active ? '1.8' : '1'}
                   />
@@ -74,11 +73,11 @@ export function MultiBranchHubShowcase() {
             })}
 
             {/* Center Owner Hub */}
-            <rect x="250" y="48" width="120" height="80" rx="12" fill="#0A4343" stroke="#0F5C5C" strokeWidth="1.5" />
+            <rect x="250" y="48" width="120" height="80" rx="12" fill="#0B4A4A" stroke="#0F5C5C" strokeWidth="1.5" />
             <text x="310" y="79" textAnchor="middle" fontSize="11" fontWeight="600" fill="#9ADBD5" fontFamily="Geist, sans-serif">
               RESTRORAJ HUB
             </text>
-            <text x="310" y="99" textAnchor="middle" fontSize="14" fontWeight="700" fill="#FFFFFF" fontFamily="Geist, sans-serif">
+            <text x="310" y="99" textAnchor="middle" fontSize="14" fontWeight="700" fill="#F1F4F4" fontFamily="Geist, sans-serif">
               ₹1,52,950
             </text>
             <text x="310" y="114" textAnchor="middle" fontSize="9.5" fill="#B9D3D2" fontFamily="Geist, sans-serif">
@@ -100,7 +99,7 @@ export function MultiBranchHubShowcase() {
                     width="171"
                     height="48"
                     rx="10"
-                    fill={active ? '#E2F1EF' : '#FBFCFC'}
+                    fill={active ? '#D5E6E5' : '#FBFCFC'}
                     stroke={active ? '#0F5C5C' : '#CBD5D5'}
                     strokeWidth={active ? '1.8' : '1'}
                   />

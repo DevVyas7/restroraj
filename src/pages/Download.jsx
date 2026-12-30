@@ -59,13 +59,13 @@ const platforms = [
 
 export function Download() {
   useEffect(() => {
-    document.title = 'Download — RestroRaj | Platform availability';
+    document.title = 'Download | RestroRaj: Platform availability';
     const metaDesc = document.querySelector('meta[name="description"]');
     const previousDesc = metaDesc?.getAttribute('content') || '';
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
-        'RestroRaj is built for Windows, Android, iOS, macOS and the web. Published download links are awaiting confirmation—book a free demo to explore RestroRaj today.'
+        'RestroRaj is built for Windows, Android, iOS, macOS and the web. Published download links are awaiting confirmation. Book a free demo to explore RestroRaj today.'
       );
     }
     return () => {

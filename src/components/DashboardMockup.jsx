@@ -97,7 +97,6 @@ function HeroDashboard() {
             <div className="hero-ui__tables">
               <div className="mockup-subhead">
                 <span>Floor View</span>
-                <span className="mockup-note">Sample data</span>
               </div>
               <div className="table-grid">
                 {tables.map((t) => (
@@ -195,7 +194,6 @@ function OfflineDashboard() {
         <div className="offline-ui__queue">
           <div className="mockup-subhead">
             <span>Local Sync Queue (3 pending)</span>
-            <span className="mockup-note">Sample data</span>
           </div>
           <div className="queue-list">
             {queue.map((row) => (

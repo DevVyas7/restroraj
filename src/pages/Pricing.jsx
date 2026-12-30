@@ -30,7 +30,7 @@ const overviewItems = [
   {
     icon: QrCode,
     title: 'QR guest ordering',
-    desc: 'Table and counter QR codes opening in the phone browser—no app or login—with staff confirmation before kitchen.',
+    desc: 'Table and counter QR codes opening in the phone browser (no app or login), with staff confirmation before kitchen.',
   },
   {
     icon: Package,
@@ -51,7 +51,7 @@ const overviewItems = [
 
 export function Pricing() {
   useEffect(() => {
-    document.title = 'Pricing — RestroRaj | Plans coming soon';
+    document.title = 'Pricing | RestroRaj: Plans coming soon';
     const metaDesc = document.querySelector('meta[name="description"]');
     const previousDesc = metaDesc?.getAttribute('content') || '';
     if (metaDesc) {

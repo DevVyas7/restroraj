@@ -1,6 +1,6 @@
 /* ---------- Restaurants Hero ---------- */
 .rest-hero {
-  background-color: var(--color-darkest);
+  background-color: var(--color-deep);
   padding-top: var(--space-12);
   padding-bottom: var(--space-14);
   border-bottom: 1px solid var(--color-border-dark);
@@ -232,9 +232,9 @@
 
 .rest-state-dot--free { background-color: var(--color-bg); }
 .rest-state-dot--running { background-color: var(--color-pale-teal); border-color: var(--color-soft-teal); }
-.rest-state-dot--ready { background-color: #E2F1EF; border-color: var(--color-primary); }
+.rest-state-dot--ready { background-color: var(--color-pale-teal); border-color: var(--color-primary); }
 .rest-state-dot--printed { background-color: var(--color-primary); border-color: var(--color-primary); }
-.rest-state-dot--help { background-color: #F4EFE3; border-color: #D7C89E; }
+.rest-state-dot--help { background-color: var(--color-bg-alt); border-color: var(--color-preview-orange); }
 .rest-state-dot--reserved { background-color: var(--color-bg-alt); border-style: dashed; border-color: var(--color-text-secondary); }
 
 .rest-legend-list strong {

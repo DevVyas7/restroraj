@@ -1,519 +1,577 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
   Check,
-  WifiOff,
-  LayoutGrid,
-  QrCode,
-  ChefHat,
+  Sun,
+  Flame,
   Receipt,
-  BookOpen,
-  Camera,
-  Package,
-  Users,
-  CalendarDays,
-  BarChart3,
-  Building2,
+  Moon,
+  WifiOff,
   Wifi,
-  Lock,
 } from 'lucide-react';
 import { Button } from '../components/Button';
-import { SectionHeading } from '../components/SectionHeading';
 import { CTASection } from '../components/CTASection';
-import { FeatureNav } from '../components/features/FeatureNav';
-import { FloorSearchPreview } from '../components/features/FloorSearchPreview';
-import { KhataLedgerPreview } from '../components/features/KhataLedgerPreview';
-import { MenuImportPreview } from '../components/features/MenuImportPreview';
-import { BulkTiffinPreview } from '../components/features/BulkTiffinPreview';
-import { QRPhoneShowcase } from '../components/showcases/QRPhoneShowcase';
-import { KitchenBoardShowcase } from '../components/showcases/KitchenBoardShowcase';
-import { BillingReceiptShowcase } from '../components/showcases/BillingReceiptShowcase';
-import { InventoryDeductionShowcase } from '../components/showcases/InventoryDeductionShowcase';
-import { StaffScheduleShowcase } from '../components/showcases/StaffScheduleShowcase';
-import { SalesReportsShowcase } from '../components/showcases/SalesReportsShowcase';
-import { MultiBranchHubShowcase } from '../components/showcases/MultiBranchHubShowcase';
-import {
-  tablesPoints,
-  qrPoints,
-  kitchenPoints,
-  billingPoints,
-  khataPoints,
-  menuPoints,
-  stockPoints,
-  staffPoints,
-  bulkTiffinPoints,
-  controlPoints,
-  branchPoints,
-} from '../data/featuresPage';
 import './Features.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function PointList({ items }) {
-  return (
-    <ul className="feat-points">
-      {items.map((pt) => (
-        <li key={pt.title} className="feat-point">
-          <span className="feat-point__icon" aria-hidden="true">
-            <Check size={14} />
-          </span>
-          <div>
-            <div className="feat-point__head">
-              <strong>{pt.title}</strong>
-              {pt.badge && <span className="feat-badge">{pt.badge}</span>}
-            </div>
-            <p>{pt.text}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function PointGrid({ items, cols = 3 }) {
-  return (
-    <div className={`feat-card-grid feat-card-grid--${cols}`} data-stagger>
-      {items.map((pt) => (
-        <article key={pt.title} className="feat-mini-card">
-          <div className="feat-point__head">
-            <h3>{pt.title}</h3>
-            {pt.badge && <span className="feat-badge">{pt.badge}</span>}
-          </div>
-          <p>{pt.text}</p>
-        </article>
-      ))}
-    </div>
-  );
-}
+const FEATURE_SHIFTS = [
+  {
+    id: 'morning-setup',
+    clock: '7:00 AM',
+    shift: '01 · Morning Setup',
+    icon: Sun,
+    heading: 'Before the doors open.',
+    cards: [
+      {
+        id: 'menu-management',
+        title: 'Menu photo import',
+        summary: 'Snap your printed menu once and review every dish before saving.',
+        bullets: [
+          'Reads Gujarati, Hindi & English photos',
+          'Veg, Non-Veg, Egg & Jain tags',
+          'Bulk price updates with Undo',
+          'Sizes, add-ons & item notes',
+        ],
+        diagram: (
+          <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
+            <rect x="22" y="18" width="76" height="60" rx="6" fill="#F1F4F4" stroke="#0F5C5C" strokeWidth="1.5" />
+            <rect x="32" y="28" width="24" height="4" rx="2" fill="#0F5C5C" />
+            <rect x="32" y="38" width="44" height="4" rx="2" fill="#CBD5D5" />
+            <rect x="32" y="48" width="38" height="4" rx="2" fill="#CBD5D5" />
+            <rect x="32" y="60" width="32" height="11" rx="3" fill="#12752A" />
+            <text x="48" y="68" textAnchor="middle" fontSize="6.5" fontWeight="700" fill="#FBFCFC">PHOTO</text>
+            <path d="M104 48 H144" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
+            <rect x="150" y="20" width="84" height="56" rx="8" fill="#0F5C5C" stroke="#0B4A4A" strokeWidth="1.5" />
+            <text x="192" y="44" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#FBFCFC">Menu Ready</text>
+            <text x="192" y="59" textAnchor="middle" fontSize="7.5" fill="#9ADBD5">Veg · Egg · Jain</text>
+            <circle cx="230" cy="22" r="8" fill="#12752A" className="pm-check-pulse" />
+            <path d="M226.5 22 L229 24.5 L234 19.5" fill="none" stroke="#FBFCFC" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        ),
+      },
+      {
+        id: 'stock-purchases',
+        title: 'Stock, recipes & purchases',
+        summary: 'Ingredients go down automatically by recipe while supplier bills stay tracked.',
+        bullets: [
+          'Recipe-based stock reduction',
+          'Low-stock ingredient alerts',
+          'Supplier bills, dues & returns',
+          'AI recipe ideas (paid add-on)',
+        ],
+        diagram: (
+          <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
+            <rect x="24" y="20" width="58" height="14" rx="4" fill="#F1F4F4" stroke="#B5743C" strokeWidth="1.4" />
+            <rect x="24" y="41" width="58" height="14" rx="4" fill="#F1F4F4" stroke="#B5743C" strokeWidth="1.4" />
+            <rect x="24" y="62" width="58" height="14" rx="4" fill="#F1F4F4" stroke="#B5743C" strokeWidth="1.4" />
+            <path d="M84 27 C112 27, 112 69, 146 69" fill="none" stroke="#B5743C" strokeWidth="1.4" strokeDasharray="4 3" className="pm-flow" />
+            <path d="M84 69 C112 69, 112 27, 146 27" fill="none" stroke="#B5743C" strokeWidth="1.4" strokeDasharray="4 3" className="pm-flow" />
+            <path d="M84 48 H146" fill="none" stroke="#B5743C" strokeWidth="1.4" strokeDasharray="4 3" className="pm-flow" />
+            <rect x="148" y="20" width="88" height="14" rx="4" fill="#D5E6E5" stroke="#0F5C5C" strokeWidth="1.2" />
+            <rect x="148" y="41" width="88" height="14" rx="4" fill="#F1F4F4" stroke="#A84300" strokeWidth="1.2" />
+            <rect x="148" y="62" width="88" height="14" rx="4" fill="#12752A" />
+            <text x="192" y="30" textAnchor="middle" fontSize="7" fontWeight="700" fill="#0F5C5C">Paneer 1.8 kg</text>
+            <text x="192" y="51" textAnchor="middle" fontSize="7" fontWeight="700" fill="#A84300">Butter Alert</text>
+            <text x="192" y="72" textAnchor="middle" fontSize="7" fontWeight="700" fill="#FBFCFC">Bills Synced ✓</text>
+          </svg>
+        ),
+      },
+      {
+        id: 'staff-management',
+        title: 'Staff, shifts & salary',
+        summary: 'Manage attendance, shift allocation, advances, and payslips without a separate tool.',
+        bullets: [
+          'Daily attendance & overtime',
+          'Shifts, swaps & time off',
+          'Salary, advances & payslips',
+          'Tasks & owner/staff meal logs',
+        ],
+        diagram: (
+          <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
+            {[42, 92, 142].map((cx) => (
+              <g key={cx}>
+                <circle cx={cx} cy="34" r="9" fill="#0F5C5C" />
+                <path d={`M${cx - 12} 54 C${cx - 12} 44 ${cx + 12} 44 ${cx + 12} 54 Z`} fill="#5FB3AD" />
+                <rect x={cx - 6} y="62" width="12" height="12" rx="3" fill="#F1F4F4" stroke="#B5743C" strokeWidth="1.4" />
+                <path d={`M${cx - 3} 68 L${cx - 1} 70 L${cx + 4} 65`} fill="none" stroke="#12752A" strokeWidth="1.5" />
+              </g>
+            ))}
+            <rect x="176" y="20" width="54" height="58" rx="6" fill="#F1F4F4" stroke="#CBD5D5" strokeWidth="1.4" />
+            <text x="203" y="42" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0F5C5C">₹</text>
+            <rect x="186" y="50" width="34" height="4" rx="2" fill="#CBD5D5" />
+            <rect x="186" y="58" width="26" height="4" rx="2" fill="#CBD5D5" />
+            <rect x="186" y="66" width="30" height="4" rx="2" fill="#12752A" />
+          </svg>
+        ),
+      },
+    ],
+  },
+  {
+    id: 'rush-hour',
+    clock: '1:00 PM',
+    shift: '02 · Busy Hours',
+    icon: Flame,
+    heading: 'When every table fills up.',
+    cards: [
+      {
+        id: 'tables-orders',
+        title: 'Tables & quick orders',
+        summary: 'See every table status clearly and punch dine-in, takeaway, or delivery orders fast.',
+        bullets: [
+          'Live free, eating & bill statuses',
+          'Merge & split tables with Undo',
+          'Reservations & QSR token numbers',
+          'Fixed or per-km delivery charge',
+        ],
+        diagram: (
+          <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
+            <rect x="26" y="22" width="58" height="52" rx="8" fill="#0F5C5C" stroke="#5FB3AD" strokeWidth="1.4" />
+            <text x="55" y="46" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">T1</text>
+            <text x="55" y="60" textAnchor="middle" fontSize="7" fill="#9ADBD5">Free</text>
+            <rect x="101" y="22" width="58" height="52" rx="8" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.6" />
+            <text x="130" y="46" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">T4</text>
+            <text x="130" y="60" textAnchor="middle" fontSize="7" fill="#9ADBD5">₹840</text>
+            <rect x="176" y="22" width="58" height="52" rx="8" fill="#0F5C5C" stroke="#B5743C" strokeWidth="1.5" />
+            <text x="205" y="46" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">T5</text>
+            <text x="205" y="60" textAnchor="middle" fontSize="7" fill="#B5743C">Bill</text>
+          </svg>
+        ),
+      },
+      {
+        id: 'qr-ordering',
+        title: 'Guest QR ordering',
+        summary: 'Guests scan a table QR in their browser while staff approve before kitchen.',
+        bullets: [
+          'Opens in phone browser (no app)',
+          'Order, call staff, or ask for bill',
+          'Alerts move to next helper if busy',
+          'Staff confirm before kitchen sees it',
+        ],
+        diagram: (
+          <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
+            <rect x="28" y="18" width="58" height="60" rx="6" fill="#F1F4F4" stroke="#0F5C5C" strokeWidth="1.6" />
+            <rect x="38" y="28" width="14" height="14" fill="none" stroke="#101A1A" strokeWidth="2" />
+            <rect x="58" y="28" width="14" height="14" fill="none" stroke="#101A1A" strokeWidth="2" />
+            <rect x="38" y="48" width="14" height="14" fill="none" stroke="#101A1A" strokeWidth="2" />
+            <path d="M94 48 H138" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
+            <rect x="144" y="22" width="88" height="52" rx="8" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.6" className="pm-check-pulse" />
+            <text x="188" y="46" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">Staff OK ✓</text>
+            <text x="188" y="60" textAnchor="middle" fontSize="7" fill="#9ADBD5">To Kitchen</text>
+          </svg>
+        ),
+      },
+      {
+        id: 'kitchen-management',
+        title: 'Kitchen screen & KOT slips',
+        summary: 'Show waiting times clearly on screen or print slips straight to the stove.',
+        bullets: [
+          'Yellow/red wait-time colour cues',
+          'One list of dishes left to cook',
+          'Thermal KOT slip printing',
+          'Instant ready alert to waiters',
+        ],
+        diagram: (
+          <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
+            <rect x="24" y="22" width="64" height="52" rx="6" fill="#F1F4F4" stroke="#12752A" strokeWidth="1.5" />
+            <text x="56" y="45" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#101A1A">T2 · 4m</text>
+            <text x="56" y="59" textAnchor="middle" fontSize="7" fontWeight="700" fill="#12752A">Fresh</text>
+            <rect x="98" y="22" width="64" height="52" rx="6" fill="#F1F4F4" stroke="#B5743C" strokeWidth="1.5" />
+            <text x="130" y="45" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#101A1A">T4 · 11m</text>
+            <text x="130" y="59" textAnchor="middle" fontSize="7" fontWeight="700" fill="#A84300">Cooking</text>
+            <rect x="172" y="22" width="64" height="52" rx="6" fill="#F1F4F4" stroke="#A51B1B" strokeWidth="1.5" />
+            <text x="204" y="45" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#101A1A">T7 · 18m</text>
+            <text x="204" y="59" textAnchor="middle" fontSize="7" fontWeight="700" fill="#A51B1B">Late!</text>
+          </svg>
+        ),
+      },
+    ],
+  },
+  {
+    id: 'billing-regulars',
+    clock: '7:00 PM',
+    shift: '03 · Bills & Regulars',
+    icon: Receipt,
+    heading: 'At the counter & with regulars.',
+    cards: [
+      {
+        id: 'gst-billing',
+        title: 'GST billing & payments',
+        summary: 'Generate GST bills with CGST & SGST and keep billing even without internet.',
+        bullets: [
+          'Cash, UPI & card recording',
+          'Split bills & part payments',
+          '80mm / 58mm thermal & A4 print',
+          'WhatsApp PDF (linked Windows PC)',
+        ],
+        diagram: (
+          <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
+            <rect x="34" y="16" width="68" height="64" rx="5" fill="#F1F4F4" stroke="#0F5C5C" strokeWidth="1.5" />
+            <rect x="44" y="26" width="38" height="4" rx="2" fill="#0F5C5C" />
+            <rect x="44" y="36" width="46" height="4" rx="2" fill="#CBD5D5" />
+            <rect x="44" y="56" width="34" height="12" rx="3" fill="#12752A" />
+            <text x="61" y="65" textAnchor="middle" fontSize="7" fontWeight="700" fill="#FBFCFC">GST</text>
+            <path d="M108 48 H148" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
+            <rect x="154" y="24" width="76" height="48" rx="8" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.5" className="pm-check-pulse" />
+            <text x="192" y="48" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FBFCFC">₹840</text>
+            <text x="192" y="62" textAnchor="middle" fontSize="7" fill="#9ADBD5">Offline OK ✓</text>
+          </svg>
+        ),
+      },
+      {
+        id: 'khata-loyalty',
+        title: 'Khata, customers & loyalty',
+        summary: 'Track customer credit, pending days, and repeat-visit offers in one place.',
+        bullets: [
+          'Customer credit ledger & ageing',
+          'Payment reminders for dues',
+          'Birthdays & anniversary offers',
+          'Loyalty points, coupons & happy hours',
+        ],
+        diagram: (
+          <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
+            <rect x="28" y="20" width="90" height="56" rx="6" fill="#F1F4F4" stroke="#B5743C" strokeWidth="1.5" />
+            <text x="73" y="44" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#101A1A">Khata Ledger</text>
+            <text x="73" y="59" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#A84300">Due: ₹600</text>
+            <path d="M124 48 H152" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
+            <rect x="156" y="20" width="76" height="56" rx="6" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.5" className="pm-check-pulse" />
+            <text x="194" y="44" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#FBFCFC">Points +50</text>
+            <text x="194" y="59" textAnchor="middle" fontSize="7" fill="#9ADBD5">Reminder ✓</text>
+          </svg>
+        ),
+      },
+      {
+        id: 'bulk-tiffin',
+        title: 'Bulk orders & tiffin service',
+        summary: 'Handle party quotations alongside daily tiffin subscriptions cleanly.',
+        bullets: [
+          'Event & party quotations',
+          'Advance payments & kitchen lists',
+          'Tiffin customers & meal plans',
+          'Separate Lunch & Dinner lists',
+        ],
+        diagram: (
+          <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
+            <rect x="28" y="22" width="94" height="22" rx="5" fill="#0F5C5C" stroke="#0B4A4A" strokeWidth="1.4" />
+            <text x="75" y="36" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FBFCFC">Lunch · 24</text>
+            <rect x="28" y="52" width="94" height="22" rx="5" fill="#D5E6E5" stroke="#0F5C5C" strokeWidth="1.4" />
+            <text x="75" y="66" textAnchor="middle" fontSize="8" fontWeight="700" fill="#0F5C5C">Dinner · 18</text>
+            <rect x="142" y="22" width="90" height="52" rx="6" fill="#F1F4F4" stroke="#12752A" strokeWidth="1.5" />
+            <text x="187" y="45" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#101A1A">Party Quote</text>
+            <text x="187" y="60" textAnchor="middle" fontSize="7" fontWeight="700" fill="#12752A">Advance Paid ✓</text>
+          </svg>
+        ),
+      },
+    ],
+  },
+  {
+    id: 'closing-time',
+    clock: '11:00 PM',
+    shift: '04 · Closing Time',
+    icon: Moon,
+    heading: 'Before locking up for the night.',
+    cards: [
+      {
+        id: 'reports-control',
+        title: 'Reports & business control',
+        summary: 'Review day-close cash, stock counts, and all 19 reports from one place.',
+        bullets: [
+          '19 reports in PDF & Excel',
+          'Day-close cash & stock counting',
+          'Role-based access & activity logs',
+          'Two-step login protection',
+        ],
+        diagram: (
+          <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
+            <rect x="34" y="48" width="16" height="28" rx="3" fill="#D5E6E5" />
+            <rect x="58" y="36" width="16" height="40" rx="3" fill="#0F5C5C" />
+            <rect x="82" y="24" width="16" height="52" rx="3" fill="#B5743C" />
+            <path d="M108 50 H142" stroke="#0F5C5C" strokeWidth="1.5" strokeDasharray="4 4" className="pm-flow" />
+            <rect x="146" y="22" width="84" height="52" rx="6" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.5" className="pm-check-pulse" />
+            <text x="188" y="46" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBFCFC">19 Reports</text>
+            <text x="188" y="60" textAnchor="middle" fontSize="7.5" fill="#9ADBD5">PDF &amp; Excel ✓</text>
+          </svg>
+        ),
+      },
+      {
+        id: 'multi-branch',
+        title: 'Multi-branch management',
+        summary: 'View all your outlets from one login while keeping each branch separate.',
+        bullets: [
+          'One login for all outlets',
+          'Switch branches or view together',
+          'Separate staff, stock & bills',
+          'Job-based staff permissions',
+        ],
+        diagram: (
+          <svg viewBox="0 0 260 96" className="pm-diag-svg" aria-hidden="true">
+            <rect x="28" y="20" width="60" height="24" rx="5" fill="#F1F4F4" stroke="#0F5C5C" strokeWidth="1.4" />
+            <text x="58" y="35" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#0F5C5C">Main</text>
+            <rect x="28" y="52" width="60" height="24" rx="5" fill="#F1F4F4" stroke="#0F5C5C" strokeWidth="1.4" />
+            <text x="58" y="67" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#0F5C5C">City</text>
+            <path d="M88 32 L144 48 M88 64 L144 48" stroke="#0F5C5C" strokeWidth="1.4" strokeDasharray="3 3" className="pm-flow" />
+            <rect x="146" y="24" width="86" height="48" rx="8" fill="#0F5C5C" stroke="#12752A" strokeWidth="1.5" className="pm-check-pulse" />
+            <text x="189" y="47" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#FBFCFC">1 Owner Login</text>
+            <text x="189" y="60" textAnchor="middle" fontSize="7" fill="#9ADBD5">All Outlets ✓</text>
+          </svg>
+        ),
+      },
+    ],
+  },
+];
 
 export function Features() {
+  const { hash } = useLocation();
   const pageRef = useRef(null);
+  const shiftsRef = useRef(null);
+  const timeFillRef = useRef(null);
+  const stopsRef = useRef(null);
+  const [activeShift, setActiveShift] = useState(0);
 
   useEffect(() => {
-    document.title = 'Features — RestroRaj | Restaurant billing & back-office software';
+    document.title = 'Features | RestroRaj: How RestroRaj helps all day';
     const metaDesc = document.querySelector('meta[name="description"]');
     const previousDesc = metaDesc?.getAttribute('content') || '';
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
-        'Explore RestroRaj features: tables and orders, QR menu ordering, kitchen KOT, GST bills with CGST and SGST, khata, stock, staff, bulk orders, tiffin, 19 reports and multi-branch control.'
+        'Simple guide to RestroRaj features from morning setup to night closing: photo menu import, tables, QR ordering, kitchen slips, GST bills, khata, stock, staff, tiffin, 19 reports, and multi-branch.'
       );
     }
-
-    const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        gsap.from('.features-hero__inner > *', {
-          y: 18,
-          opacity: 0,
-          duration: 0.5,
-          stagger: 0.08,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-        });
-
-        gsap.utils.toArray('[data-reveal]').forEach((el) => {
-          gsap.from(el, {
-            y: 22,
-            opacity: 0,
-            duration: 0.55,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: { trigger: el, start: 'top 86%', once: true },
-          });
-        });
-
-        gsap.utils.toArray('[data-stagger]').forEach((group) => {
-          gsap.from(group.children, {
-            y: 18,
-            opacity: 0,
-            duration: 0.45,
-            stagger: 0.06,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: { trigger: group, start: 'top 88%', once: true },
-          });
-        });
-      }, pageRef);
-      return () => ctx.revert();
-    });
-
     return () => {
-      mm.revert();
       if (metaDesc && previousDesc) {
         metaDesc.setAttribute('content', previousDesc);
       }
     };
   }, []);
 
+  useEffect(() => {
+    const key = hash.replace('#', '');
+    if (!key) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(key)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [hash]);
+
+  useEffect(() => {
+    const root = pageRef.current;
+    const shiftsWrap = shiftsRef.current;
+    const timeFill = timeFillRef.current;
+    if (!root || !shiftsWrap || !timeFill) return undefined;
+
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          timeFill,
+          { width: '8%' },
+          {
+            width: '100%',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: shiftsWrap,
+              start: 'top 32%',
+              end: 'bottom 80%',
+              scrub: 0.25,
+            },
+          }
+        );
+
+        FEATURE_SHIFTS.forEach((sh, idx) => {
+          const el = document.getElementById(sh.id);
+          if (!el) return;
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 46%',
+            end: 'bottom 46%',
+            onEnter: () => setActiveShift(idx),
+            onEnterBack: () => setActiveShift(idx),
+          });
+        });
+
+        gsap.utils.toArray('.pm-grid', root).forEach((grid) => {
+          const cards = grid.querySelectorAll('.pm-card');
+          gsap.from(cards, {
+            y: 22,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: grid,
+              start: 'top 86%',
+              once: true,
+            },
+          });
+        });
+      }, root);
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  useEffect(() => {
+    const container = stopsRef.current;
+    if (!container) return;
+    const activeEl = container.children[activeShift];
+    if (!activeEl) return;
+    const targetLeft =
+      activeEl.offsetLeft - container.clientWidth / 2 + activeEl.offsetWidth / 2;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    });
+  }, [activeShift]);
+
   return (
     <div ref={pageRef} className="features-page">
-      {/* Page Hero */}
-      <section className="features-hero section--dark">
+      {/* Compact Hero */}
+      <section className="section features-hero">
         <div className="container features-hero__inner">
-          <span className="eyebrow eyebrow--dark">Full Module Reference</span>
-          <h1>Every workflow RestroRaj handles, group by group.</h1>
+          <span className="eyebrow">All 11 Features by Shift</span>
+          <h1>Built for every shift, from Morning to Closing.</h1>
           <p className="features-hero__desc">
-            A detailed breakdown of all 11 operational areas—covering floor control, browser QR
-            ordering, KOT, billing and printer support, khata, Gujarati/Hindi/English menu photo
-            import, stock and supplier purchases, staff payroll records, bulk events, tiffin lists,
-            19 reports, and multi-branch permissions.
+            From opening in the morning to counting cash at night. Everything your staff needs, grouped by the four parts of your restaurant day.
           </p>
           <div className="features-hero__actions">
-            <Button to="/demo" variant="mint" size="lg">
+            <Button to="/demo" variant="primary" size="md">
               Book a free demo
-              <ArrowRight size={17} aria-hidden="true" />
+              <ArrowRight size={16} aria-hidden="true" />
             </Button>
-            <Button href="#offline-vs-online" variant="outline-dark" size="lg">
-              Offline vs online list
+            <Button href="#offline-vs-online" variant="secondary" size="md">
+              Offline vs internet
             </Button>
           </div>
-          <ul className="features-hero__facts">
-            <li>
-              <WifiOff size={14} aria-hidden="true" />
-              Daily billing works offline
-            </li>
-            <li>
-              <QrCode size={14} aria-hidden="true" />
-              No-app guest QR menu
-            </li>
-            <li>
-              <BarChart3 size={14} aria-hidden="true" />
-              19 business reports (PDF/Excel)
-            </li>
-            <li>
-              <Lock size={14} aria-hidden="true" />
-              Encrypted device storage
-            </li>
-          </ul>
         </div>
       </section>
 
-      {/* Sticky Category Jump Navigation */}
-      <FeatureNav />
-
-      {/* 1. Tables & Order Management (above-the-fold peek — visible immediately) */}
-      <section className="section section--surface feat-anchor" id="tables-orders">
-        <div className="container feat-split">
-          <div className="feat-copy">
-            <span className="eyebrow">
-              <LayoutGrid size={14} aria-hidden="true" />
-              01 · Tables &amp; Order Management
-            </span>
-            <h2>Every table, order type, and note under control.</h2>
-            <p className="feat-lead">
-              Built for full dining rooms, takeaway desks, delivery dispatch, and token-based QSR
-              counters—all using the same menu and order workflow.
-            </p>
-            <div className="feat-chip-row" aria-label="Supported order types">
-              <span className="feat-chip">Dine-in tables</span>
-              <span className="feat-chip">Takeaway</span>
-              <span className="feat-chip">Delivery (fixed / per-km)</span>
-              <span className="feat-chip">QSR tokens</span>
-            </div>
-            <PointList items={tablesPoints} />
+      {/* Borderless Sticky Day-Time Bar */}
+      <div className="pm-timebar" aria-label="Scroll-linked day timeline">
+        <div className="container pm-timebar__inner">
+          <div ref={stopsRef} className="pm-timebar__stops">
+            {FEATURE_SHIFTS.map((sh, idx) => {
+              const Icon = sh.icon;
+              return (
+                <a
+                  key={sh.id}
+                  href={`#${sh.id}`}
+                  className={`pm-timebar__stop ${idx === activeShift ? 'is-active' : idx < activeShift ? 'is-past' : ''}`}
+                >
+                  <Icon size={13} aria-hidden="true" />
+                  <strong>{sh.clock}</strong>
+                  <span>{sh.shift.split('·')[1].trim()}</span>
+                </a>
+              );
+            })}
           </div>
-          <div className="feat-visual">
-            <FloorSearchPreview />
-          </div>
-        </div>
-      </section>
-
-      {/* 2. QR Menu & Guest Ordering */}
-      <section className="section feat-anchor" id="qr-ordering">
-        <div className="container feat-split feat-split--reverse">
-          <div className="feat-visual feat-visual--center" data-reveal>
-            <QRPhoneShowcase />
-          </div>
-          <div className="feat-copy" data-reveal>
-            <span className="eyebrow">
-              <QrCode size={14} aria-hidden="true" />
-              02 · QR Menu &amp; Guest Ordering
-            </span>
-            <h2>Table &amp; counter QR codes with helper fallback.</h2>
-            <p className="feat-lead">
-              Generate printable QR tents in ready-made designs for each table plus one for the
-              counter. Guests browse, order, call staff, or ask to pay with zero app install or
-              login—while staff confirm every order before the kitchen sees it.
-            </p>
-            <div className="feat-rule-strip" aria-label="QR order routing rules">
-              <span>1. Browser menu (no app)</span>
-              <span aria-hidden="true">→</span>
-              <span>2. One helper + fallback</span>
-              <span aria-hidden="true">→</span>
-              <span>3. Staff confirm first</span>
-            </div>
-            <PointList items={qrPoints} />
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Kitchen Management */}
-      <section className="section section--alt feat-anchor" id="kitchen-management">
-        <div className="container">
-          <div data-reveal>
-            <SectionHeading
-              eyebrow="03 · Kitchen Management"
-              title="Keep cooks focused with colour-coded waiting times."
-              description="Track every confirmed ticket in one kitchen view, combine items still to cook, print KOTs, and notify helpers as soon as dishes are ready."
-              align="center"
-            />
-          </div>
-          <div className="feat-block" data-reveal>
-            <KitchenBoardShowcase />
-          </div>
-          <div className="feat-block-sm">
-            <PointGrid items={kitchenPoints} cols={3} />
-          </div>
-        </div>
-      </section>
-
-      {/* 4. GST Billing & Payments */}
-      <section className="section section--surface feat-anchor" id="billing-payments">
-        <div className="container feat-split">
-          <div className="feat-copy" data-reveal>
-            <span className="eyebrow">
-              <Receipt size={14} aria-hidden="true" />
-              04 · GST Billing &amp; Payments
-            </span>
-            <h2>GST bills with CGST and SGST, split payments, and printing.</h2>
-            <p className="feat-lead">
-              Print thermal or A4 bills, display a UPI QR code on the bill, record cash, UPI,
-              card, split, or part payments, and share bill PDFs on WhatsApp where configured.
-            </p>
-            <PointList items={billingPoints} />
-            <div className="feat-spec-table-wrap">
-              <table className="feat-spec-table">
-                <thead>
-                  <tr>
-                    <th>Output</th>
-                    <th>Supported Setup</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>80 mm &amp; 56/58 mm thermal</strong></td>
-                    <td>Bluetooth on Android; installed printers on Windows</td>
-                  </tr>
-                  <tr>
-                    <td><strong>A4 bill format</strong></td>
-                    <td>Standard office printers (Windows)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>WhatsApp PDF sharing</strong></td>
-                    <td>Sends from restaurant’s own number via linked Windows PC</td>
-                  </tr>
-                </tbody>
-              </table>
+          <div className="pm-timebar__track" aria-hidden="true">
+            <div ref={timeFillRef} className="pm-timebar__fill">
+              <span className="pm-timebar__dot" />
             </div>
           </div>
-          <div className="feat-visual" data-reveal>
-            <BillingReceiptShowcase />
-          </div>
         </div>
-      </section>
+      </div>
 
-      {/* 5. Khata, Customers & Loyalty */}
-      <section className="section feat-anchor" id="khata-loyalty">
-        <div className="container feat-split feat-split--reverse">
-          <div className="feat-visual" data-reveal>
-            <KhataLedgerPreview />
-          </div>
-          <div className="feat-copy" data-reveal>
-            <span className="eyebrow">
-              <BookOpen size={14} aria-hidden="true" />
-              05 · Khata, Customers &amp; Loyalty
-            </span>
-            <h2>Turn paper credit books and repeat visits into clear records.</h2>
-            <p className="feat-lead">
-              Keep credit customers, pending balances, special dates, coupons, happy hours, and
-              loyalty points connected to the same customer profile.
-            </p>
-            <PointList items={khataPoints} />
-          </div>
-        </div>
-      </section>
+      {/* 4 Shift Sections */}
+      <div ref={shiftsRef} className="pm-page">
+        {FEATURE_SHIFTS.map((group) => {
+          const Icon = group.icon;
+          return (
+            <section key={group.id} id={group.id} className="section pm-shift">
+              <div className="container">
+                <div className="pm-shift__head">
+                  <div className="pm-shift__title">
+                    <span className="pm-shift__time">
+                      <Icon size={14} aria-hidden="true" />
+                      {group.clock} &middot; {group.shift}
+                    </span>
+                    <h2>{group.heading}</h2>
+                  </div>
+                </div>
 
-      {/* 6. Menu Management */}
-      <section className="section section--alt feat-anchor" id="menu-management">
-        <div className="container feat-split">
-          <div className="feat-copy" data-reveal>
-            <span className="eyebrow">
-              <Camera size={14} aria-hidden="true" />
-              06 · Menu Management
-            </span>
-            <h2>Import your menu from a photo in Gujarati, Hindi, or English.</h2>
-            <p className="feat-lead">
-              Review every extracted item before saving, organize veg/non-veg/egg marks and tags,
-              and update prices in bulk—now or at a planned time—with undo.
-            </p>
-            <PointList items={menuPoints} />
-          </div>
-          <div className="feat-visual" data-reveal>
-            <MenuImportPreview />
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Inventory, Recipes & Purchases */}
-      <section className="section section--surface feat-anchor" id="stock-purchases">
-        <div className="container feat-split feat-split--reverse">
-          <div className="feat-visual" data-reveal>
-            <InventoryDeductionShowcase />
-          </div>
-          <div className="feat-copy" data-reveal>
-            <span className="eyebrow">
-              <Package size={14} aria-hidden="true" />
-              07 · Inventory, Recipes &amp; Purchases
-            </span>
-            <h2>Stock tied directly to recipes, suppliers, and purchases.</h2>
-            <p className="feat-lead">
-              Reduce stock by recipe with each sale, spot low-stock items early, capture supplier
-              purchases from bill photos, and track dues, returns, and purchase orders.
-            </p>
-            <PointList items={stockPoints} />
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Staff & Salary Management */}
-      <section className="section feat-anchor" id="staff-management">
-        <div className="container feat-split">
-          <div className="feat-copy" data-reveal>
-            <span className="eyebrow">
-              <Users size={14} aria-hidden="true" />
-              08 · Staff &amp; Salary Management
-            </span>
-            <h2>Attendance, shifts, advances, payslips, and daily tasks.</h2>
-            <p className="feat-lead">
-              Manage your kitchen and floor team from clock-in to salary day—including shift swaps,
-              time off, overtime, tasks, and owner/staff food entries.
-            </p>
-            <PointList items={staffPoints} />
-          </div>
-          <div className="feat-visual" data-reveal>
-            <StaffScheduleShowcase />
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Bulk Orders & Tiffin Management */}
-      <section className="section section--alt feat-anchor" id="bulk-tiffin">
-        <div className="container feat-split feat-split--reverse">
-          <div className="feat-visual" data-reveal>
-            <BulkTiffinPreview />
-          </div>
-          <div className="feat-copy" data-reveal>
-            <span className="eyebrow">
-              <CalendarDays size={14} aria-hidden="true" />
-              09 · Bulk Orders &amp; Tiffin Management
-            </span>
-            <h2>From event quotations to daily lunch and dinner lists.</h2>
-            <p className="feat-lead">
-              Run catering inquiries, advances, kitchen prep lists, and final event bills
-              alongside recurring tiffin customers, plans, and meal dispatch sheets.
-            </p>
-            <PointList items={bulkTiffinPoints} />
-          </div>
-        </div>
-      </section>
-
-      {/* 10. Reports & Business Control */}
-      <section className="section section--surface feat-anchor" id="reports-control">
-        <div className="container">
-          <div data-reveal>
-            <SectionHeading
-              eyebrow="10 · Reports &amp; Business Control"
-              title="19 business reports, blind stock count, and job permissions."
-              description="Export detailed reports to PDF or Excel, reconcile counted cash at day close, and restrict sales visibility by role with activity logs, two-step login, and encrypted device storage."
-              align="center"
-            />
-            <div className="feat-chip-row feat-chip-row--center" aria-label="Sample report categories">
-              <span className="feat-chip">Sales</span>
-              <span className="feat-chip">Best sellers</span>
-              <span className="feat-chip">Staff</span>
-              <span className="feat-chip">Cancellations</span>
-              <span className="feat-chip">Expenses</span>
-              <span className="feat-chip">Stock</span>
-              <span className="feat-chip">+13 more (PDF / Excel)</span>
-            </div>
-          </div>
-          <div className="feat-block" data-reveal>
-            <SalesReportsShowcase />
-          </div>
-          <div className="feat-block-sm">
-            <PointGrid items={controlPoints} cols={4} />
-          </div>
-        </div>
-      </section>
-
-      {/* 11. Multi-Branch Management */}
-      <section className="section feat-anchor" id="multi-branch">
-        <div className="container">
-          <div data-reveal>
-            <SectionHeading
-              eyebrow="11 · Multi-Branch Management"
-              title="Separate operations for each outlet. One login for the owner."
-              description="Switch between branches or review them together while keeping staff, stock, bills, and permissions cleanly separated by outlet."
-              align="center"
-            />
-          </div>
-          <div className="feat-block" data-reveal>
-            <MultiBranchHubShowcase />
-          </div>
-          <div className="feat-block-sm">
-            <PointGrid items={branchPoints} cols={3} />
-          </div>
-        </div>
-      </section>
-
-      {/* Honest Offline vs Online Reference Matrix */}
-      <section className="section section--alt feat-anchor offline-note-band" id="offline-vs-online">
-        <div className="container">
-          <div data-reveal>
-            <SectionHeading
-              eyebrow="Connectivity Reference"
-              title="What works offline vs what needs internet."
-              description="A clear split so your team knows exactly which workflows keep running without internet and which require connectivity."
-              align="center"
-            />
-          </div>
-          <div className="offline-matrix" data-reveal>
-            <div className="offline-matrix__col">
-              <div className="offline-matrix__head offline-matrix__head--offline">
-                <WifiOff size={16} aria-hidden="true" />
-                <h3>Works offline (daily work)</h3>
+                <div className="pm-grid">
+                  {group.cards.map((card) => (
+                    <article key={card.id} id={card.id} className="pm-card">
+                      <div className="pm-card__diag">{card.diagram}</div>
+                      <div className="pm-card__body">
+                        <h3>{card.title}</h3>
+                        <p className="pm-card__summary">{card.summary}</p>
+                        <hr className="pm-card__rule" />
+                        <ul className="pm-card__list">
+                          {card.bullets.map((b) => (
+                            <li key={b}>{b}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </div>
-              <ul>
-                <li><Check size={14} aria-hidden="true" /><span>Taking orders</span></li>
-                <li><Check size={14} aria-hidden="true" /><span>Creating &amp; printing bills</span></li>
-                <li><Check size={14} aria-hidden="true" /><span>Recording payments</span></li>
-                <li><Check size={14} aria-hidden="true" /><span>Khata ledger entries</span></li>
-              </ul>
-            </div>
-            <div className="offline-matrix__col">
-              <div className="offline-matrix__head offline-matrix__head--online">
-                <Wifi size={16} aria-hidden="true" />
-                <h3>Needs an internet connection</h3>
-              </div>
-              <ul>
-                <li><Check size={14} aria-hidden="true" /><span>Guest QR ordering</span></li>
-                <li><Check size={14} aria-hidden="true" /><span>Merging tables &amp; reservations</span></li>
-                <li><Check size={14} aria-hidden="true" /><span>Part payments</span></li>
-                <li><Check size={14} aria-hidden="true" /><span>Staff shifts &amp; day close</span></li>
-              </ul>
-            </div>
+            </section>
+          );
+        })}
+      </div>
+
+      {/* Compact Offline vs Online Reference */}
+      <section className="section ft-offline-band" id="offline-vs-online">
+        <div className="container">
+          <div className="ft-offline-head">
+            <span className="eyebrow">Internet Guide</span>
+            <h2>What works offline vs. what needs internet.</h2>
+          </div>
+
+          <div className="ft-conn-table-wrap">
+            <table className="ft-conn-table">
+              <thead>
+                <tr>
+                  <th scope="col" className="ft-conn-th--off">
+                    <span className="ft-conn-item">
+                      <WifiOff size={15} aria-hidden="true" />
+                      <span>Works without internet (daily work)</span>
+                    </span>
+                  </th>
+                  <th scope="col" className="ft-conn-th--on">
+                    <span className="ft-conn-item">
+                      <Wifi size={15} aria-hidden="true" />
+                      <span>Needs internet</span>
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span className="ft-conn-item"><Check size={14} aria-hidden="true" /><span>Taking orders</span></span></td>
+                  <td><span className="ft-conn-item"><Check size={14} aria-hidden="true" /><span>Guest QR ordering</span></span></td>
+                </tr>
+                <tr>
+                  <td><span className="ft-conn-item"><Check size={14} aria-hidden="true" /><span>Making &amp; printing bills</span></span></td>
+                  <td><span className="ft-conn-item"><Check size={14} aria-hidden="true" /><span>Joining tables &amp; table bookings</span></span></td>
+                </tr>
+                <tr>
+                  <td><span className="ft-conn-item"><Check size={14} aria-hidden="true" /><span>Taking payments</span></span></td>
+                  <td><span className="ft-conn-item"><Check size={14} aria-hidden="true" /><span>Part payments</span></span></td>
+                </tr>
+                <tr>
+                  <td><span className="ft-conn-item"><Check size={14} aria-hidden="true" /><span>Customer Khata entries</span></span></td>
+                  <td><span className="ft-conn-item"><Check size={14} aria-hidden="true" /><span>Staff shifts &amp; night close</span></span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      {/* Closing CTA */}
       <CTASection
-        eyebrow="Free Personalized Walkthrough"
+        eyebrow="Free Demo"
         title="See RestroRaj with your own menu."
-        description="Send us a photo of your menu and we will show you how it works—covering orders, KOT, GST bills, stock, staff, khata, and any module you want to inspect."
+        description="Send us a photo of your menu and we will show you how it works."
       />
     </div>
   );

@@ -16,6 +16,14 @@ import { MultiBranch } from './pages/MultiBranch';
 import { Terms } from './pages/Terms';
 import { Refunds } from './pages/Refunds';
 import { PendingReview } from './pages/PendingReview';
+import { PreviewOptionB } from './pages/PreviewOptionB';
+import { PreviewOptionAC } from './pages/PreviewOptionAC';
+import { PreviewHeroOptions } from './pages/PreviewHeroOptions';
+import { PreviewOfflineOptions } from './pages/PreviewOfflineOptions';
+import { PreviewTreeOptions } from './pages/PreviewTreeOptions';
+import { PreviewSetupOptions } from './pages/PreviewSetupOptions';
+import { PreviewMenuOptions } from './pages/PreviewMenuOptions';
+import { PreviewFeaturesStory } from './pages/PreviewFeaturesStory';
 import './styles/mobile-side-by-side.css';
 
 function ScrollToTop() {
@@ -66,6 +74,14 @@ export default function App() {
             <Route path="/download" element={<Download />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/refunds" element={<Refunds />} />
+            <Route path="/preview-option-b" element={<PreviewOptionB />} />
+            <Route path="/preview-option-ac" element={<PreviewOptionAC />} />
+            <Route path="/preview-hero-options" element={<PreviewHeroOptions />} />
+            <Route path="/preview-offline-options" element={<PreviewOfflineOptions />} />
+            <Route path="/preview-tree-options" element={<PreviewTreeOptions />} />
+            <Route path="/preview-setup-options" element={<PreviewSetupOptions />} />
+            <Route path="/preview-menu-options" element={<PreviewMenuOptions />} />
+            <Route path="/preview-features-story" element={<PreviewFeaturesStory />} />
             <Route path="*" element={<PendingReview title="Page Not Found" />} />
           </Routes>
         </main>

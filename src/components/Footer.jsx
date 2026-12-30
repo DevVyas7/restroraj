@@ -11,7 +11,7 @@ export function Footer() {
         <div className="site-footer__grid">
           <div className="site-footer__brand-col">
             <Link to="/" aria-label="RestroRaj home">
-              <BrandLogo variant="light" showTagline />
+              <BrandLogo variant="dark" showTagline />
             </Link>
             <p className="site-footer__tagline">
               Run your restaurant like a king. Orders, kitchen, GST bills, stock, staff and khata

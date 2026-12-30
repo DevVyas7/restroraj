@@ -31,9 +31,8 @@ export function BranchSwitcherPreview() {
       <div className="sc-topbar sc-topbar--dark">
         <span className="sc-topbar__label">
           <Building2 size={14} aria-hidden="true" />
-          One Login · Branch Switcher (Sample)
+          One Login · Branch Switcher
         </span>
-        <span className="sc-live-badge">Sample data</span>
       </div>
 
       <div className="mb-prev-body">

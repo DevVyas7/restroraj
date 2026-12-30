@@ -70,10 +70,10 @@
 }
 
 .fp-table--running { background-color: var(--color-pale-teal); border-color: var(--color-soft-teal); }
-.fp-table--ready { background-color: #E2F1EF; border-color: var(--color-primary); }
+.fp-table--ready { background-color: var(--color-pale-teal); border-color: var(--color-primary); }
 .fp-table--printed { background-color: var(--color-primary); border-color: var(--color-primary); }
 .fp-table--printed strong, .fp-table--printed span { color: var(--color-white); }
-.fp-table--help { background-color: #F4EFE3; border-color: #D7C89E; }
+.fp-table--help { background-color: var(--color-bg-alt); border-color: var(--color-preview-orange); }
 .fp-table--reserved { background-color: var(--color-bg-alt); border-style: dashed; }
 
 .fp-search-box {
@@ -278,7 +278,7 @@
   width: 10px;
   height: 10px;
   border-radius: 2px;
-  border: 1.5px solid #12752A;
+  border: 1.5px solid var(--color-preview-green);
   position: relative;
   flex-shrink: 0;
 }
@@ -288,15 +288,15 @@
   position: absolute;
   inset: 2px;
   border-radius: 50%;
-  background-color: #12752A;
+  background-color: var(--color-preview-green);
 }
 
 .diet-mark--egg {
-  border-color: #B5743C;
+  border-color: var(--color-preview-orange);
 }
 
 .diet-mark--egg::after {
-  background-color: #B5743C;
+  background-color: var(--color-preview-orange);
 }
 
 .menu-review-left strong {

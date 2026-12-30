@@ -1,39 +1,66 @@
-/* RestroRaj Design Tokens — Strict Brand System */
+/* RestroRaj Official Design Tokens — Exact marketing/README.md Section 3 Palette */
 
 :root {
-  /* Brand Teal Palette */
-  --color-primary: #0F5C5C;
-  --color-primary-hover: #157272;
-  --color-deep: #0B4A4A;
-  --color-darkest: #0A4343;
-  --color-mint: #9ADBD5;
-  --color-soft-teal: #5FB3AD;
-  --color-pale-teal: #D5E6E5;
+  /* Official DeepQuantica / RestroRaj Brand Palette */
+  --color-primary: #0F5C5C;        /* Teal (brand): main buttons, links, icons */
+  --color-primary-hover: #157272;  /* Teal, hover: button under pointer */
+  --color-deep: #0B4A4A;           /* Deep teal: hero, footer, dark sections */
+  --color-darkest: #0A4343;        /* Darkest teal: pressed button */
+  --color-mint: #9ADBD5;           /* Mint: highlights on dark teal; the crown */
+  --color-soft-teal: #5FB3AD;      /* Soft teal: decoration only, never text on light */
+  --color-pale-teal: #D5E6E5;      /* Pale teal: selected items, icon backgrounds */
 
   /* Neutrals & Surfaces */
-  --color-bg: #F1F4F4;
-  --color-surface: #FBFCFC;
-  --color-bg-alt: #E6EBEB;
-  --color-border: #CBD5D5;
-  --color-border-dark: #1E6D6D;
-  --color-border-subtle: #DBE2E2;
+  --color-bg: #F1F4F4;             /* Page background; text on teal */
+  --color-surface: #FBFCFC;        /* Card background */
+  --color-bg-alt: #E6EBEB;         /* Pale fill: alternate sections */
+  --color-border: #CBD5D5;         /* Border: card edges */
+  --color-border-dark: #0F5C5C;    /* Official brand teal border on dark teal surfaces */
+  --color-border-subtle: #CBD5D5;  /* Official border */
 
   /* Typography Colors */
-  --color-text: #101A1A;
-  --color-text-secondary: #4F5E5E;
-  --color-text-on-dark: #B9D3D2;
-  --color-white: #FFFFFF;
+  --color-text: #101A1A;           /* Main text: headings and body */
+  --color-text-secondary: #4F5E5E; /* Quiet text: captions, second lines */
+  --color-text-on-dark: #B9D3D2;   /* Quiet text on dark: second lines on deep teal */
+  --color-white: #F1F4F4;          /* Text on teal (--on-brand: #F1F4F4) */
 
-  /* Semantic Status (muted, harmonious with teal system) */
-  --color-status-ok-bg: #E2F1EF;
+  /* Rare Chart Accent (charts only) */
+  --color-sand: #B5743C;
+
+  /* Official Product-Preview Status Colours (only inside product previews) */
+  --color-preview-green: #12752A;
+  --color-preview-orange: #A84300;
+  --color-preview-red: #A51B1B;
+  --color-preview-blue: #005BAB;
+
+  /* Semantic Status Mappings (strictly exact README tokens) */
+  --color-status-ok-bg: #D5E6E5;
   --color-status-ok-text: #0F5C5C;
-  --color-status-warn-bg: #F4EFE3;
-  --color-status-warn-text: #6B5320;
+  --color-status-warn-bg: #E6EBEB;
+  --color-status-warn-text: #A84300;
   --color-status-muted-bg: #E6EBEB;
   --color-status-muted-text: #4F5E5E;
 
+  /* README Canonical Aliases */
+  --brand: #0F5C5C;
+  --brand-hover: #157272;
+  --brand-pressed: #0A4343;
+  --brand-deep: #0B4A4A;
+  --brand-pale: #D5E6E5;
+  --mint: #9ADBD5;
+  --soft-teal: #5FB3AD;
+  --page: #F1F4F4;
+  --card: #FBFCFC;
+  --fill: #E6EBEB;
+  --border: #CBD5D5;
+  --text: #101A1A;
+  --text-quiet: #4F5E5E;
+  --on-brand: #F1F4F4;
+  --on-brand-quiet: #B9D3D2;
+  --sand: #B5743C;
+
   /* Typography */
-  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -66,7 +93,7 @@
   --radius-lg: 16px;
   --radius-pill: 999px;
 
-  /* Minimal Shadows (strictly restrained) */
+  /* Minimal Shadows (using exact #101A1A and #0A4343 RGB) */
   --shadow-xs: 0 1px 2px rgba(16, 26, 26, 0.04);
   --shadow-sm: 0 2px 6px rgba(16, 26, 26, 0.05);
   --shadow-md: 0 6px 20px rgba(10, 67, 67, 0.08);

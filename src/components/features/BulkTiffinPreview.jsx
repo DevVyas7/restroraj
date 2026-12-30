@@ -51,7 +51,6 @@ export function BulkTiffinPreview() {
             Tiffin Lists
           </button>
         </div>
-        <span className="sc-tag">Sample data</span>
       </div>
 
       <div className="fp-body">

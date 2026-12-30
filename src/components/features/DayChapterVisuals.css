@@ -1,0 +1,721 @@
+/* ==========================================================================
+   Real-Object Self-Explanatory Visuals — Exact README Section 3 Palette
+   Flat Colour · Thin Borders · Zero Glows · Zero Gradients
+   ========================================================================== */
+
+.dcv {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 250px;
+  justify-content: space-between;
+}
+
+.dcv--blended {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  min-height: auto;
+}
+
+.dcv-blend-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes dcvScanBeam {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(152px); }
+}
+
+@keyframes dcvDashFlow {
+  to { stroke-dashoffset: -24; }
+}
+
+.dcv-scan-beam {
+  animation: dcvScanBeam 2.6s ease-in-out infinite;
+}
+
+.dcv-dash-flow {
+  animation: dcvDashFlow 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcv-scan-beam,
+  .dcv-dash-flow {
+    animation: none !important;
+  }
+}
+
+.dcv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dcv-pill {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-pale-teal);
+  color: var(--color-primary);
+  font-size: 0.64rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.05em;
+}
+
+.dcv-note-tag {
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.dcv-mini-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.dcv-mini-tabs button {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.dcv-mini-tabs button.is-on {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.dcv-action-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.74rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.dcv-action-btn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.dcv-step-arr {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  font-size: 1.1rem;
+}
+
+.dcv-foot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dcv-foot-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+/* 1. Menu booklet scene */
+.dcv-obj-scene {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dcv-obj-svg {
+  width: 84px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.dcv-cam-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background-color: var(--color-pale-teal);
+  color: var(--color-primary);
+  font-size: 0.66rem;
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+
+.dcv-menu-cards {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dcv-dish-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.dcv-dish-row strong {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-text);
+}
+
+.dcv-dish-row span {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--color-text-secondary);
+}
+
+.dcv-price {
+  margin-left: auto;
+  font-size: 0.88rem !important;
+  color: var(--color-primary) !important;
+}
+
+.dcv-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dcv-dot--green { background-color: var(--color-preview-green); }
+.dcv-dot--orange { background-color: var(--color-preview-orange); }
+
+/* 2. Jars */
+.dcv-jars-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  align-items: end;
+}
+
+.dcv-jar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.dcv-jar-svg {
+  width: 68px;
+  height: auto;
+}
+
+.dcv-jar-item strong {
+  font-size: 0.76rem;
+  color: var(--color-text);
+}
+
+.dcv-warn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--color-preview-orange) !important;
+}
+
+/* 3. Staff people + envelope */
+.dcv-staff-obj-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dcv-person-card {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.dcv-person-svg {
+  width: 54px;
+  height: 54px;
+}
+
+.dcv-person-card strong {
+  font-size: 0.8rem;
+  color: var(--color-text);
+}
+
+.dcv-ok-pill {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-pale-teal);
+  color: var(--color-preview-green);
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.dcv-salary-scene {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dcv-env-svg {
+  width: 74px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.dcv-pay-slip {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.78rem;
+}
+
+.dcv-pay-slip > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dcv-pay-total {
+  padding-top: 5px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-primary);
+  font-size: 0.88rem;
+}
+
+/* 4. Top-down tables */
+.dcv-search-hero {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-primary);
+  font-size: 0.76rem;
+  color: var(--color-text);
+}
+
+.dcv-search-hero svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.dcv-tables-floor {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.dcv-table-unit {
+  display: flex;
+  justify-content: center;
+}
+
+.dcv-table-svg {
+  width: 100%;
+  max-width: 76px;
+  height: auto;
+}
+
+/* 5. QR Standee + Phone */
+.dcv-qr-obj-scene {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dcv-stand-svg {
+  width: 74px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.dcv-phone-frame {
+  flex: 1;
+  padding: 8px 10px 10px;
+  border-radius: 14px;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-deep);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dcv-phone-notch {
+  width: 36px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-deep);
+  margin: 0 auto;
+}
+
+.dcv-qr-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.dcv-qr-pills button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 3px;
+  border-radius: 7px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.dcv-qr-pills button.is-on {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.dcv-phone-msg {
+  padding: 6px 8px;
+  border-radius: 7px;
+  background-color: var(--color-pale-teal);
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+/* 6. Kitchen ticket rail + serrated slips */
+.dcv-rail-wrap {
+  padding-top: 6px;
+}
+
+.dcv-metal-rail {
+  height: 8px;
+  border-radius: 4px;
+  background-color: var(--color-deep);
+}
+
+.dcv-slips-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 0 4px;
+  margin-top: -3px;
+}
+
+.dcv-kot-slip {
+  position: relative;
+  padding: 12px 6px 10px;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.dcv-clip {
+  position: absolute;
+  top: -4px;
+  width: 16px;
+  height: 7px;
+  border-radius: 2px;
+  background-color: var(--color-primary);
+}
+
+.dcv-kot-slip strong { font-size: 0.76rem; }
+.dcv-kot-slip small { font-size: 0.66rem; font-weight: var(--font-weight-bold); }
+.dcv-kot-slip span { font-size: 0.66rem; color: var(--color-text-secondary); }
+
+.dcv-kot-slip.is-ok { border-color: var(--color-preview-green); color: var(--color-preview-green); }
+.dcv-kot-slip.is-warn { border-color: var(--color-preview-orange); color: var(--color-preview-orange); }
+.dcv-kot-slip.is-late { border-color: var(--color-preview-red); color: var(--color-preview-red); }
+.dcv-kot-slip.is-done { background-color: var(--color-pale-teal); border-color: var(--color-preview-green); color: var(--color-preview-green); }
+
+/* 7. Receipt Printer */
+.dcv-printer-scene {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dcv-printer-svg {
+  width: 86px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.dcv-bill-details {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.76rem;
+}
+
+.dcv-bill-row,
+.dcv-bill-total {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dcv-bill-total {
+  padding-top: 5px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-primary);
+  font-size: 0.86rem;
+}
+
+.dcv-upi-tag {
+  margin-top: 2px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background-color: var(--color-pale-teal);
+  color: var(--color-primary);
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+/* 8. Khata Notebook */
+.dcv-khata-scene {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dcv-book-svg {
+  width: 74px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.dcv-khata-info {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dcv-khata-info small {
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+}
+
+.dcv-khata-info strong {
+  font-size: 1.35rem;
+  color: var(--color-primary);
+}
+
+.dcv-khata-info span {
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+}
+
+/* 9. Steel Dabba & Cloche */
+.dcv-tiffin-scene {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dcv-dabba-svg {
+  width: 78px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.dcv-tiffin-lists {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dcv-bt-mini {
+  padding: 9px 12px;
+  border-radius: 9px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 0.78rem;
+  color: var(--color-text);
+}
+
+.dcv-bt-mini.is-on {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* 10. Cash Drawer + Bars */
+.dcv-close-scene {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.dcv-cash-svg {
+  width: 86px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.dcv-rep-bars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  height: 76px;
+  align-items: end;
+}
+
+.dcv-rep-col {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.dcv-rep-track {
+  width: 100%;
+  max-width: 24px;
+  flex: 1;
+  background-color: var(--color-bg-alt);
+  border-radius: 5px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.dcv-rep-track i {
+  display: block;
+  width: 100%;
+  border-radius: 5px 5px 0 0;
+}
+
+.dcv-rep-track i.is-teal { background-color: var(--color-primary); }
+.dcv-rep-track i.is-sand { background-color: var(--color-sand); }
+
+.dcv-rep-col span {
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+/* 11. Shopfronts + Laptop */
+.dcv-shops-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dcv-shopfronts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dcv-shop-card {
+  padding: 8px;
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.dcv-shop-card.is-lit {
+  border-color: var(--color-primary);
+  background-color: var(--color-pale-teal);
+}
+
+.dcv-shop-svg {
+  width: 66px;
+  height: auto;
+}
+
+.dcv-shop-card strong {
+  font-size: 0.78rem;
+  color: var(--color-text);
+}
+
+.dcv-shop-card span {
+  font-size: 0.66rem;
+  color: var(--color-text-secondary);
+}
+
+.dcv-branch-owner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--color-deep);
+}
+
+.dcv-laptop-svg {
+  width: 38px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.dcv-branch-owner strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--color-white);
+}
+
+.dcv-branch-owner span {
+  font-size: 0.68rem;
+  color: var(--color-text-on-dark);
+}

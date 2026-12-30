@@ -1,92 +1,109 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
   MessageCircle,
-  WifiOff,
-  Check,
-  QrCode,
-  Receipt,
-  Package,
-  Users,
+  Utensils,
+  Coffee,
+  Zap,
+  PackageCheck,
+  Building2,
 } from 'lucide-react';
 import { Button } from '../components/Button';
-import { SectionHeading } from '../components/SectionHeading';
-import { FeatureCard } from '../components/FeatureCard';
-import { IndustryCard } from '../components/IndustryCard';
-import { FAQAccordion } from '../components/FAQAccordion';
 import { CTASection } from '../components/CTASection';
-import { HeroLivePOS } from '../components/showcases/HeroLivePOS';
-import { WorkflowJourney } from '../components/showcases/WorkflowJourney';
-import { OfflineSyncShowcase } from '../components/showcases/OfflineSyncShowcase';
-import { QRPhoneShowcase } from '../components/showcases/QRPhoneShowcase';
-import { KitchenBoardShowcase } from '../components/showcases/KitchenBoardShowcase';
-import { BillingReceiptShowcase } from '../components/showcases/BillingReceiptShowcase';
-import { InventoryDeductionShowcase } from '../components/showcases/InventoryDeductionShowcase';
-import { StaffScheduleShowcase } from '../components/showcases/StaffScheduleShowcase';
-import { SalesReportsShowcase } from '../components/showcases/SalesReportsShowcase';
-import { MultiBranchHubShowcase } from '../components/showcases/MultiBranchHubShowcase';
-import { mainFeatures } from '../data/features';
-import { industries } from '../data/industries';
-import { faqs } from '../data/faqs';
+import { HeroFilmCanvas } from '../components/film/HeroFilmCanvas';
+import { RestroScrollJourney } from '../components/film/RestroScrollJourney';
+import { OfflineVisualDemo } from '../components/film/OfflineVisualDemo';
+import { OneAppBento } from '../components/film/OneAppBento';
+import { useSiteScrollEffects } from '../hooks/useSiteScrollEffects';
 import './Home.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const heroWords = ['Run', 'your', 'restaurant', 'like', 'a', 'king.'];
+const businessTiles = [
+  { to: '/restaurants', icon: Utensils, name: 'Restaurants', tag: 'Tables · Slips' },
+  { to: '/cafes', icon: Coffee, name: 'Cafés', tag: 'Sizes · Points' },
+  { to: '/qsr', icon: Zap, name: 'QSR', tag: 'Tokens · Fast' },
+  { to: '/tiffin', icon: PackageCheck, name: 'Tiffin', tag: 'Lunch · Dinner' },
+  { to: '/multi-branch', icon: Building2, name: 'Multi-Branch', tag: 'One Login' },
+];
+
+const setupSteps = [
+  {
+    num: '01',
+    title: 'Share your business type & scale',
+    points: [
+      'Pick Restaurant, Café, QSR, Tiffin, or Multi-Branch',
+      'Share how many outlets you run',
+    ],
+  },
+  {
+    num: '02',
+    title: 'We create your business account',
+    points: [
+      'Menu items and tables set up for you',
+      'Staff roles ready from day one',
+    ],
+  },
+  {
+    num: '03',
+    title: 'Receive your app link & login keys',
+    points: [
+      'Get your app download link',
+      'Receive login keys for your devices',
+    ],
+  },
+  {
+    num: '04',
+    title: 'Start running your restaurant',
+    points: [
+      'Sign in once with your keys',
+      'Take orders, print slips & make GST bills',
+    ],
+  },
+];
 
 export function Home() {
   const pageRef = useRef(null);
+  useSiteScrollEffects(pageRef);
 
   useEffect(() => {
     document.title = 'RestroRaj | Restaurant billing software that works offline';
 
     const mm = gsap.matchMedia();
-
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        heroTl
-          .from('.hero__eyebrow', { y: 14, opacity: 0, duration: 0.45 })
-          .from('.hero-word', { y: 24, opacity: 0, duration: 0.52, stagger: 0.055 }, '-=0.22')
-          .from('.hero__desc', { y: 16, opacity: 0, duration: 0.45 }, '-=0.28')
-          .from('.hero__actions', { y: 14, opacity: 0, duration: 0.4 }, '-=0.28')
-          .from('.hero__highlights li', { y: 10, opacity: 0, duration: 0.35, stagger: 0.06 }, '-=0.24')
-          .from('.hero__visual', { y: 22, opacity: 0, duration: 0.65 }, '-=0.58');
-
-        gsap.utils.toArray('[data-reveal]').forEach((el) => {
-          gsap.from(el, {
-            y: 26,
-            opacity: 0,
-            duration: 0.62,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 86%',
-              once: true,
-            },
-          });
+        gsap.from('.v3-hero__top > *', {
+          y: 16,
+          opacity: 0,
+          duration: 0.48,
+          stagger: 0.06,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
         });
 
-        gsap.utils.toArray('[data-stagger]').forEach((group) => {
-          gsap.from(group.children, {
-            y: 22,
+        gsap.from('.v3-hero__stage', {
+          y: 22,
+          opacity: 0,
+          duration: 0.6,
+          delay: 0.14,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        });
+
+        gsap.utils.toArray('[data-v3-reveal]').forEach((el) => {
+          gsap.from(el, {
+            y: 20,
             opacity: 0,
-            duration: 0.52,
-            stagger: 0.08,
+            duration: 0.5,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: group,
-              start: 'top 86%',
-              once: true,
-            },
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
           });
         });
       }, pageRef);
-
       return () => ctx.revert();
     });
 
@@ -94,124 +111,70 @@ export function Home() {
   }, []);
 
   return (
-    <div ref={pageRef} className="home-page">
-      {/* 1. Hero — Value Proposition & Live POS Preview */}
-      <section className="hero section--dark">
-        <div className="container hero__grid">
-          <div className="hero__content">
-            <span className="hero__eyebrow">
-              <WifiOff size={14} aria-hidden="true" />
-              Offline-ready restaurant management &amp; billing
-            </span>
-            <h1 className="hero__title">
-              {heroWords.map((word, idx) => (
-                <span key={idx} className="hero-word-mask">
-                  <span className="hero-word">{word}</span>
-                </span>
-              ))}
-            </h1>
-            <p className="hero__desc">
-              Orders, kitchen, GST bills, stock, staff and khata in one app. It keeps billing even
-              when the internet stops.
-            </p>
-            <div className="hero__actions">
+    <div ref={pageRef} className="home-v3">
+      {/* 1. Hero — Watch RestroRaj Work Immediately */}
+      <section className="v3-hero section--dark">
+        <div className="container v3-hero__grid">
+          <div className="v3-hero__top">
+            <h1>Run your restaurant like a king.</h1>
+            <p>Orders, kitchen, bills, stock, staff &amp; khata, even without internet.</p>
+            <div className="v3-hero__actions">
               <Button to="/demo" variant="mint" size="lg">
-                Book a Free Demo
+                Book a free demo
                 <ArrowRight size={17} aria-hidden="true" />
               </Button>
-              <Button to="/demo#whatsapp" variant="outline-dark" size="lg">
+              <Button to="/demo#direct-contact" variant="outline-dark" size="lg">
                 <MessageCircle size={17} aria-hidden="true" />
                 Chat on WhatsApp
               </Button>
             </div>
-            <ul className="hero__highlights" aria-label="Core capabilities">
-              <li>
-                <Check size={15} aria-hidden="true" />
-                Works without internet
-              </li>
-              <li>
-                <Check size={15} aria-hidden="true" />
-                Built for counter &amp; kitchen
-              </li>
-              <li>
-                <Check size={15} aria-hidden="true" />
-                Multi-branch ready
-              </li>
-            </ul>
           </div>
 
-          <div className="hero__visual">
-            <HeroLivePOS />
+          <div className="v3-hero__stage">
+            <HeroFilmCanvas />
           </div>
         </div>
       </section>
 
-      {/* 2. How It Works — Sticky 4-Stage Order Journey */}
-      <section className="section section--surface" id="how-it-works">
-        <div className="container">
-          <div className="section-header-row" data-reveal>
-            <SectionHeading
-              eyebrow="How It Works"
-              title="From table order to closed bill in one calm flow."
-              description="Follow how a single order moves from customer entry through the kitchen to billing."
-            />
-            <Button to="/features#tables-orders" variant="secondary">
-              Explore order flow
-              <ArrowRight size={16} aria-hidden="true" />
-            </Button>
+      {/* 2. How It Works — Sticky Scrollytelling Real-Object Journey */}
+      <section className="section section--surface v3-band" id="how-it-works">
+        <div className="container" data-v3-reveal>
+          <div className="v3-head v3-head--center">
+            <h2>One order. Six real moments.</h2>
           </div>
-
-          <WorkflowJourney />
+          <RestroScrollJourney />
         </div>
       </section>
 
-      {/* 3. Offline Billing — Primary Product Differentiator */}
-      <section className="section" id="offline-billing">
-        <div className="container split-feature">
-          <div className="split-feature__content" data-reveal>
-            <span className="eyebrow">
-              <WifiOff size={14} aria-hidden="true" />
-              No Internet? Keep Billing.
-            </span>
-            <h2>When the Wi-Fi drops, your counter keeps moving.</h2>
-            <p className="split-feature__lead">
-              Take orders, print bills, and record payments offline. RestroRaj holds changes on your
-              device and syncs them once your connection returns.
+      {/* 3. Works Without Internet (Text Left, Visual Right) */}
+      <section className="section section--alt v3-band" id="offline-billing">
+        <div className="container v3-split" data-v3-reveal>
+          <div className="v3-split__text">
+            <h2>No internet? Keep billing.</h2>
+            <p>
+              Print GST bills and save every order on your counter even when Wi-Fi drops. Everything syncs when internet returns.
             </p>
-            <div className="split-feature__cta">
-              <Button to="/features#offline-vs-online" variant="secondary">
-                See what works offline
-                <ArrowRight size={16} aria-hidden="true" />
-              </Button>
-            </div>
           </div>
-
-          <div className="split-feature__visual" data-reveal>
-            <OfflineSyncShowcase />
+          <div className="v3-split__visual">
+            <OfflineVisualDemo />
           </div>
         </div>
       </section>
 
-      {/* 4. QR Ordering — Concise Intro + 6-Step Preview */}
-      <section className="section section--alt" id="qr-ordering">
-        <div className="container split-feature split-feature--reverse">
-          <div className="split-feature__visual split-feature__visual--center" data-reveal>
-            <QRPhoneShowcase />
+      {/* 4. Everything in One Place (Visual Left, Text Right) */}
+      <section className="section v3-band" id="features">
+        <div className="container v3-split v3-split--reverse" data-v3-reveal>
+          <div className="v3-split__visual">
+            <OneAppBento />
           </div>
-
-          <div className="split-feature__content" data-reveal>
-            <span className="eyebrow">
-              <QrCode size={14} aria-hidden="true" />
-              QR Ordering
-            </span>
-            <h2>Guests order from their phone. Staff confirm first.</h2>
-            <p className="split-feature__lead">
-              Table QR codes open your menu right in the browser—no app or login. Guests can order,
-              call staff, or ask for the bill while your team approves orders before the kitchen.
+          <div className="v3-split__text">
+            <h2>One app for everything.</h2>
+            <p>
+              Tables, kitchen slips, GST bills, stock, khata, staff, reports, and all your branches connected in one place.
             </p>
-            <div className="split-feature__cta">
-              <Button to="/features#qr-ordering" variant="secondary">
-                Learn more about QR ordering
+            <div className="v3-split__cta">
+              <Button to="/features" variant="secondary">
+                See all features
                 <ArrowRight size={16} aria-hidden="true" />
               </Button>
             </div>
@@ -219,212 +182,65 @@ export function Home() {
         </div>
       </section>
 
-      {/* 5. Kitchen Management — Concise Intro + KDS Board */}
-      <section className="section section--surface" id="kitchen-management">
-        <div className="container">
-          <div className="section-header-row" data-reveal>
-            <SectionHeading
-              eyebrow="Kitchen &amp; KOT"
-              title="Keep cooks moving without paper slips."
-              description="Confirmed orders appear on the kitchen screen or print as KOTs, so every dish moves cleanly from Waiting to Ready."
-            />
-            <Button to="/features#kitchen-management" variant="secondary">
-              Learn more
-              <ArrowRight size={16} aria-hidden="true" />
-            </Button>
+      {/* 5. Made for Different Businesses */}
+      <section className="section section--surface v3-band" id="who-its-for">
+        <div className="container" data-v3-reveal>
+          <div className="v3-head v3-head--center">
+            <h2>Made for how you serve.</h2>
           </div>
-
-          <div className="showcase-block" data-reveal>
-            <KitchenBoardShowcase />
-          </div>
-        </div>
-      </section>
-
-      {/* 6. GST Billing — Concise Intro + Receipt Preview */}
-      <section className="section" id="billing">
-        <div className="container split-feature">
-          <div className="split-feature__content" data-reveal>
-            <span className="eyebrow">
-              <Receipt size={14} aria-hidden="true" />
-              Billing &amp; Payments
-            </span>
-            <h2>Clear GST bills and quick counter checkout.</h2>
-            <p className="split-feature__lead">
-              Print bills with CGST and SGST breakdowns and record cash, UPI, card, split, or khata
-              entries without slowing down the rush.
-            </p>
-            <div className="split-feature__cta">
-              <Button to="/features#billing-payments" variant="secondary">
-                See billing &amp; printing details
-                <ArrowRight size={16} aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-
-          <div className="split-feature__visual" data-reveal>
-            <BillingReceiptShowcase />
+          <div className="v3-biz-grid" data-scroll-stagger>
+            {businessTiles.map((b) => {
+              const Icon = b.icon;
+              return (
+                <Link key={b.to} to={b.to} className="v3-biz-tile">
+                  <span className="v3-biz-icon" aria-hidden="true">
+                    <Icon size={22} />
+                  </span>
+                  <strong>{b.name}</strong>
+                  <span className="v3-biz-tag">{b.tag}</span>
+                  <span className="v3-biz-cta">
+                    Explore <ArrowRight size={13} aria-hidden="true" />
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 7. Inventory & Recipes — Concise Intro + Deduction Preview */}
-      <section className="section section--alt" id="inventory">
-        <div className="container split-feature split-feature--reverse">
-          <div className="split-feature__visual" data-reveal>
-            <InventoryDeductionShowcase />
+      {/* 6. Getting Started — 4 Linked Textual Setup Steps */}
+      <section className="section v3-band" id="setup-steps">
+        <div className="container" data-v3-reveal>
+          <div className="v3-head v3-head--center">
+            <h2>Start in 4 simple steps.</h2>
           </div>
 
-          <div className="split-feature__content" data-reveal>
-            <span className="eyebrow">
-              <Package size={14} aria-hidden="true" />
-              Stock &amp; Recipes
-            </span>
-            <h2>Spot shortages before dinner service starts.</h2>
-            <p className="split-feature__lead">
-              Link ingredient recipes to your dishes so stock moves down with every sale, and keep
-              supplier purchases in the same app.
-            </p>
-            <div className="split-feature__cta">
-              <Button to="/features#stock-purchases" variant="secondary">
-                Explore stock &amp; purchases
-                <ArrowRight size={16} aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Staff & Salary — Concise Intro + Shift Preview */}
-      <section className="section section--surface" id="staff">
-        <div className="container split-feature">
-          <div className="split-feature__content" data-reveal>
-            <span className="eyebrow">
-              <Users size={14} aria-hidden="true" />
-              Staff &amp; Salary
-            </span>
-            <h2>Your floor and kitchen team, tracked calmly.</h2>
-            <p className="split-feature__lead">
-              Replace scattered attendance notebooks with one place for shifts, attendance, advances,
-              and monthly salary records.
-            </p>
-            <div className="split-feature__cta">
-              <Button to="/features#staff-management" variant="secondary">
-                Explore staff features
-                <ArrowRight size={16} aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-
-          <div className="split-feature__visual" data-reveal>
-            <StaffScheduleShowcase />
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Sales Overview — Concise Intro + Reports Preview */}
-      <section className="section" id="sales-overview">
-        <div className="container">
-          <div className="section-header-row" data-reveal>
-            <SectionHeading
-              eyebrow="Reports"
-              title="Know where the money goes at closing time."
-              description="Review sales by cash, UPI, card, and khata in seconds—with 19 built-in reports ready when you need deeper answers."
-            />
-            <Button to="/features#reports-control" variant="secondary">
-              Explore all 19 reports
-              <ArrowRight size={16} aria-hidden="true" />
-            </Button>
-          </div>
-
-          <div className="showcase-block" data-reveal>
-            <SalesReportsShowcase />
-          </div>
-        </div>
-      </section>
-
-      {/* 10. Multi-Branch Management — Concise Intro + Hub Visual */}
-      <section className="section section--alt" id="multi-branch">
-        <div className="container">
-          <div className="section-header-row" data-reveal>
-            <SectionHeading
-              eyebrow="Multi-Branch"
-              title="Every branch, one login."
-              description="Switch between outlets or see them side by side while keeping each branch’s staff, stock, and bills neatly separated."
-            />
-            <Button to="/features#multi-branch" variant="secondary">
-              Learn more
-              <ArrowRight size={16} aria-hidden="true" />
-            </Button>
-          </div>
-
-          <div className="showcase-block" data-reveal>
-            <MultiBranchHubShowcase />
-          </div>
-        </div>
-      </section>
-
-      {/* 11. Core Platform Summary — 6 Quick Gateway Cards */}
-      <section className="section section--surface" id="features">
-        <div className="container">
-          <div className="section-header-row" data-reveal>
-            <SectionHeading
-              eyebrow="Core Platform"
-              title="Six connected areas. One restaurant app."
-              description="Plus khata, menu photo import, bulk event orders, and tiffin lists—explore the full list on the Features page."
-            />
-            <Button to="/features" variant="primary">
-              Explore all features
-              <ArrowRight size={16} aria-hidden="true" />
-            </Button>
-          </div>
-
-          <div className="features-grid" data-stagger>
-            {mainFeatures.map((feature) => (
-              <FeatureCard key={feature.id} {...feature} />
+          <div className="v3-setup-grid" data-scroll-stagger aria-label="4-step RestroRaj setup process">
+            {setupSteps.map((step) => (
+              <article key={step.num} className="v3-setup-item">
+                <span className="v3-setup-item__num">{step.num}</span>
+                <h3>{step.title}</h3>
+                <ul className="v3-setup-points">
+                  {step.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 12. Who It's For */}
-      <section className="section" id="who-its-for">
-        <div className="container">
-          <div data-reveal>
-            <SectionHeading
-              eyebrow="Who It's For"
-              title="Built for the way food businesses actually run."
-              description="Adapt RestroRaj to match a dining room, café counter, quick-service outlet, daily tiffin kitchen, or multi-branch group."
-            />
-          </div>
-
-          <div className="industries-grid" data-stagger>
-            {industries.map((item) => (
-              <IndustryCard key={item.id} {...item} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 13. FAQ */}
-      <section className="section section--surface" id="faq">
-        <div className="container">
-          <div data-reveal>
-            <SectionHeading
-              eyebrow="FAQ"
-              title="Common questions about RestroRaj."
-              description="Quick answers on offline billing, QR ordering, GST bills, hardware, and getting started."
-              align="center"
-            />
-          </div>
-
-          <div className="faq-wrapper" data-reveal>
-            <FAQAccordion items={faqs} />
-          </div>
-        </div>
-      </section>
-
-      {/* 14. Final CTA */}
-      <CTASection />
+      {/* 7. Final CTA */}
+      <CTASection
+        eyebrow="Free Demo"
+        title="See RestroRaj with your own menu."
+        description="Send a photo of your menu."
+        primaryLabel="Book a free demo"
+        primaryTo="/demo"
+        secondaryLabel="Chat on WhatsApp"
+        secondaryTo="/demo#direct-contact"
+      />
     </div>
   );
 }

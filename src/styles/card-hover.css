@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Site-Wide Card Hover & Image Visual Animations
+   Exact README Section 3 Palette · Flat Design · Zero Heavy Shadows/Glows
+   ========================================================================== */
+
+/* 1. Consistent Card Lift + Teal Border on Hover */
+.bento-v4-card,
+.bst-card,
+.v3-biz-tile,
+.dcv,
+.rsj-card,
+.ov-node,
+.pricing-overview-card,
+.platform-card,
+.demo-info-card {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.bento-v4-card:hover,
+.bst-card:hover,
+.v3-biz-tile:hover,
+.dcv:hover,
+.rsj-card:hover,
+.ov-node:hover,
+.pricing-overview-card:hover,
+.platform-card:hover,
+.demo-info-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+}
+
+/* Subtle header tint inside Dark-Stage Illustrated Cards */
+.bento-v4-art,
+.bst-card-art {
+  overflow: hidden;
+  transition: border-color 220ms ease;
+}
+
+.bento-v4-card:hover .bento-v4-art,
+.bst-card:hover .bst-card-art {
+  border-color: var(--color-mint);
+}
+
+/* 2. Image / SVG Zoom & Float when Hovering Any Card */
+.bento-v4-art svg,
+.bst-card-art svg,
+.dcv svg,
+.rsj-card .rsj-svg,
+.ov-node .ov-obj-svg {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center center;
+}
+
+.bento-v4-card:hover .bento-v4-art svg,
+.bst-card:hover .bst-card-art svg,
+.dcv:hover svg,
+.rsj-card:hover .rsj-svg,
+.ov-node:hover .ov-obj-svg {
+  transform: scale(1.06) translateY(-2px);
+}
+
+/* 3. Live SVG Motion Inside Hovered Card Images */
+@keyframes cardDashFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes cardElementPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes cardItemFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Dashed connectors flow smoothly while hovering card */
+.bento-v4-card:hover svg [stroke-dasharray],
+.bst-card:hover svg [stroke-dasharray],
+.dcv:hover svg [stroke-dasharray],
+.rsj-card:hover svg [stroke-dasharray] {
+  animation: cardDashFlow 0.9s linear infinite;
+}
+
+/* Status pills & badges gently pulse on hover */
+.bento-v4-card:hover svg circle[fill='#12752A'],
+.bento-v4-card:hover svg rect[fill='#12752A'],
+.bst-card:hover svg circle[fill='#12752A'],
+.bst-card:hover svg rect[fill='#12752A'],
+.bst-card:hover svg rect[fill='#A84300'],
+.bst-card:hover svg circle[fill='#A84300'],
+.dcv:hover svg circle[fill='#12752A'],
+.dcv:hover svg rect[fill='#12752A'] {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: cardElementPulse 1.2s ease-in-out infinite;
+}
+
+/* Bar-chart bars & jars subtly breathe on hover */
+.bento-v4-card:hover svg rect[fill='#B5743C'],
+.bst-card:hover svg rect[fill='#B5743C'],
+.dcv:hover .dcv-jar-svg,
+.dcv:hover .dcv-dish-row,
+.dcv:hover .dcv-person-card,
+.dcv:hover .dcv-kot-slip {
+  transition: transform 220ms ease;
+  animation: cardItemFloat 1.5s ease-in-out infinite;
+}
+
+/* 4. Icon Badges on Tile / Feature / Platform Cards */
+.v3-biz-icon,
+.platform-card__icon,
+.demo-info-card svg,
+.pricing-overview-card svg {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.v3-biz-tile:hover .v3-biz-icon,
+.platform-card:hover .platform-card__icon {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  transform: scale(1.08);
+}
+
+.demo-info-card:hover svg,
+.pricing-overview-card:hover svg {
+  transform: scale(1.1);
+}
+
+/* 5. Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .bento-v4-card,
+  .bst-card,
+  .v3-biz-tile,
+  .dcv,
+  .rsj-card,
+  .ov-node,
+  .pricing-overview-card,
+  .platform-card,
+  .demo-info-card,
+  .bento-v4-art svg,
+  .bst-card-art svg,
+  .dcv svg,
+  .rsj-card .rsj-svg,
+  .ov-node .ov-obj-svg,
+  .v3-biz-icon,
+  .platform-card__icon {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .bento-v4-card:hover *,
+  .bst-card:hover *,
+  .dcv:hover *,
+  .rsj-card:hover * {
+    animation: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,37 @@
+.rov-card {
+  max-width: 420px;
+  margin: var(--space-6) auto 0;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rov-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.rov-svg {
+  width: 82px;
+  height: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.rov-svg--wide {
+  width: 100%;
+  max-width: 240px;
+}
+
+.rov-arrow {
+  font-size: 1.3rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}

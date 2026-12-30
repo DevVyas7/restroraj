@@ -1,6 +1,6 @@
 /* ---------- Cafés Hero ---------- */
 .cafes-hero {
-  background-color: var(--color-darkest);
+  background-color: var(--color-deep);
   padding-top: var(--space-12);
   padding-bottom: var(--space-14);
   border-bottom: 1px solid var(--color-border-dark);
@@ -237,7 +237,7 @@
   width: 10px;
   height: 10px;
   border-radius: 2px;
-  border: 1.5px solid #12752A;
+  border: 1.5px solid var(--color-preview-green);
   position: relative;
   flex-shrink: 0;
 }
@@ -247,23 +247,23 @@
   position: absolute;
   inset: 2px;
   border-radius: 50%;
-  background-color: #12752A;
+  background-color: var(--color-preview-green);
 }
 
 .cafes-diet--nonveg {
-  border-color: #A51B1B;
+  border-color: var(--color-preview-red);
 }
 
 .cafes-diet--nonveg::after {
-  background-color: #A51B1B;
+  background-color: var(--color-preview-red);
 }
 
 .cafes-diet--egg {
-  border-color: #B5743C;
+  border-color: var(--color-preview-orange);
 }
 
 .cafes-diet--egg::after {
-  background-color: #B5743C;
+  background-color: var(--color-preview-orange);
 }
 
 .cafes-meta-footer {

@@ -192,7 +192,6 @@ export function HeroLivePOS() {
             <div className="hero-panel">
               <div className="sc-subhead">
                 <span>Table Status</span>
-                <span className="sc-tag">Sample data</span>
               </div>
               <div className="pos-tables">
                 {current.tables.map((t) => (

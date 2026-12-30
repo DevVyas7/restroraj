@@ -115,15 +115,16 @@
   gap: 12px;
   padding: 16px 18px;
   margin-bottom: var(--space-8);
-  background-color: var(--color-status-warn-bg);
-  border: 1px solid #DFD2AE;
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  color: var(--color-status-warn-text);
+  color: var(--color-text);
 }
 
 .privacy-draft-banner svg {
   flex-shrink: 0;
   margin-top: 2px;
+  color: var(--color-primary);
 }
 
 .privacy-draft-banner strong {
@@ -135,7 +136,7 @@
 .privacy-draft-banner p {
   font-size: 0.875rem;
   line-height: 1.55;
-  color: var(--color-status-warn-text);
+  color: var(--color-text-secondary);
 }
 
 .privacy-draft-banner a {

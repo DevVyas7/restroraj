@@ -4,7 +4,7 @@ import { Button } from '../components/Button';
 
 export function PendingReview({ title = 'Page Ready for Next Phase' }) {
   useEffect(() => {
-    document.title = `${title} — RestroRaj`;
+    document.title = `${title} | RestroRaj`;
   }, [title]);
 
   return (

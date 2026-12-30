@@ -240,7 +240,7 @@
 
 .table-tile--kot {
   background-color: var(--color-status-warn-bg);
-  border-color: #D7C89E;
+  border-color: var(--color-preview-orange);
 }
 
 .table-tile--bill {
@@ -278,7 +278,7 @@
 
 .dot--free { background-color: var(--color-bg); }
 .dot--busy { background-color: var(--color-pale-teal); border-color: var(--color-soft-teal); }
-.dot--kot { background-color: var(--color-status-warn-bg); border-color: #D7C89E; }
+.dot--kot { background-color: var(--color-status-warn-bg); border-color: var(--color-preview-orange); }
 .dot--bill { background-color: var(--color-primary); border-color: var(--color-primary); }
 
 .ticket-items {
@@ -614,7 +614,7 @@
 .veg-mark {
   width: 10px;
   height: 10px;
-  border: 1.5px solid #1C7C54;
+  border: 1.5px solid var(--color-preview-green);
   border-radius: 2px;
   display: inline-flex;
   align-items: center;
@@ -628,7 +628,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background-color: #1C7C54;
+  background-color: var(--color-preview-green);
 }
 
 .phone-item__info strong {

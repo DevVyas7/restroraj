@@ -48,7 +48,7 @@
 }
 
 .qsr-token-row--prep {
-  border-left: 3px solid #9A7B34;
+  border-left: 3px solid var(--color-preview-orange);
 }
 
 .qsr-token-row--ready {

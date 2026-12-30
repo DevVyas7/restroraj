@@ -85,16 +85,19 @@ export function Header() {
     }
   };
 
-  const themeClass = isDarkHeader ? 'site-header--dark' : 'site-header--light';
+  const themeClass = 'site-header--light';
+  const isTimelinePage =
+    location.pathname === '/features' ||
+    location.pathname === '/preview-features-story';
 
   return (
-    <header className={`site-header ${themeClass}`}>
+    <header className={`site-header ${themeClass}${isTimelinePage ? ' site-header--borderless' : ''}`}>
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
       <div className="container site-header__inner">
         <Link to="/" className="site-header__brand" aria-label="RestroRaj home">
-          <BrandLogo variant={isDarkHeader ? 'light' : 'dark'} />
+          <BrandLogo variant="dark" />
         </Link>
 
         <nav className="site-nav" aria-label="Primary navigation">
@@ -129,7 +132,7 @@ export function Header() {
         </nav>
 
         <div className="site-header__actions">
-          <Button to="/demo" variant={isDarkHeader ? 'mint' : 'primary'} size="sm">
+          <Button to="/demo" variant="primary" size="sm">
             Book a Free Demo
           </Button>
         </div>
@@ -146,13 +149,15 @@ export function Header() {
         </button>
       </div>
 
-      {/* Scroll-driven hairline progress indicator */}
-      <div className="site-header__progress-track" aria-hidden="true">
-        <div
-          className="site-header__progress-bar"
-          style={{ transform: `scaleX(${scrollProgress})` }}
-        />
-      </div>
+      {/* Scroll-driven hairline progress indicator (hidden on pages with a dedicated timeline bar) */}
+      {!isTimelinePage && (
+        <div className="site-header__progress-track" aria-hidden="true">
+          <div
+            className="site-header__progress-bar"
+            style={{ transform: `scaleX(${scrollProgress})` }}
+          />
+        </div>
+      )}
 
       {menuOpen && (
         <div id="mobile-navigation" className="mobile-drawer" role="dialog" aria-label="Mobile menu">
@@ -186,7 +191,7 @@ export function Header() {
               })}
             </ul>
             <div className="mobile-drawer__cta">
-              <Button to="/demo" variant={isDarkHeader ? 'mint' : 'primary'} size="lg" fullWidth>
+              <Button to="/demo" variant="primary" size="lg" fullWidth>
                 Book a Free Demo
               </Button>
             </div>

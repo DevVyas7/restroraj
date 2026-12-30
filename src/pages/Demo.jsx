@@ -54,7 +54,7 @@ export function Demo() {
   const [notConfiguredNotice, setNotConfiguredNotice] = useState(false);
 
   useEffect(() => {
-    document.title = 'Book a Free Demo — RestroRaj | Contact & Demo Enquiry';
+    document.title = 'Book a Free Demo | RestroRaj: Contact & Demo Enquiry';
     const metaDesc = document.querySelector('meta[name="description"]');
     const previousDesc = metaDesc?.getAttribute('content') || '';
     if (metaDesc) {
@@ -313,7 +313,7 @@ export function Demo() {
                 <div className="demo-notice" role="status" aria-live="polite">
                   <AlertCircle size={18} aria-hidden="true" />
                   <div>
-                    <strong>Form validation passed — no enquiry was sent.</strong>
+                    <strong>Form validation passed: no enquiry was sent.</strong>
                     <p>
                       A live lead destination (<code>[EMAIL OR SHEET]</code>) has not been
                       connected yet. Lead collection stays inactive until the destination and
@@ -355,7 +355,7 @@ export function Demo() {
                   </span>
                   <div>
                     <strong>WhatsApp</strong>
-                    <span>[WhatsApp Number — wa.me/91[NUMBER]]</span>
+                    <span>[WhatsApp Number: wa.me/91[NUMBER]]</span>
                   </div>
                 </li>
                 <li>
