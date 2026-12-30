@@ -72,22 +72,43 @@ export function RestroScrollJourney() {
       return () => ctx.revert();
     });
 
-    mm.add('(max-width: 859px) and (prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        const items = gsap.utils.toArray('.rsj-step', root);
-        items.forEach((el, idx) => {
-          ScrollTrigger.create({
-            trigger: el,
-            start: 'top 36%',
-            end: 'bottom 36%',
-            invalidateOnRefresh: true,
-            onEnter: () => setActive(idx),
-            onEnterBack: () => setActive(idx),
-            onLeaveBack: idx === 0 ? () => setActive(0) : undefined,
-          });
-        });
-      }, root);
-      return () => ctx.revert();
+    mm.add('(max-width: 859px)', () => {
+      const stickyCol = root.querySelector('.rsj-sticky-col');
+      const items = Array.from(root.querySelectorAll('.rsj-step'));
+      if (!items.length) return undefined;
+
+      let rafId = null;
+      const syncMobileStep = () => {
+        rafId = null;
+        const stickyBottom = stickyCol
+          ? stickyCol.getBoundingClientRect().bottom
+          : window.innerHeight * 0.35;
+
+        let nextIdx = items.length - 1;
+        for (let i = 0; i < items.length; i += 1) {
+          const r = items[i].getBoundingClientRect();
+          if (r.top + r.height * 0.45 >= stickyBottom) {
+            nextIdx = i;
+            break;
+          }
+        }
+        setActive(nextIdx);
+      };
+
+      const onScroll = () => {
+        if (rafId == null) {
+          rafId = window.requestAnimationFrame(syncMobileStep);
+        }
+      };
+
+      syncMobileStep();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      return () => {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        if (rafId != null) window.cancelAnimationFrame(rafId);
+      };
     });
 
     return () => mm.revert();
