@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import { Button } from '../components/Button';
 import { CTASection } from '../components/CTASection';
+import { FAQAccordion } from '../components/FAQAccordion';
+import { homeFaqs } from '../data/faqs';
 import { HeroFilmCanvas } from '../components/film/HeroFilmCanvas';
 import { HeroTablesVisual } from '../components/home/HeroTablesVisual';
 import { MenuPhotoVisual } from '../components/home/MenuPhotoVisual';
@@ -249,7 +251,17 @@ export function Home() {
         </div>
       </section>
 
-      {/* 11. Final CTA */}
+      {/* 11. Questions owners ask */}
+      <section className="section v3-band" id="faq" aria-labelledby="home-faq-heading">
+        <div className="container">
+          <div className="v3-head v3-head--center">
+            <h2 id="home-faq-heading">Questions owners ask</h2>
+          </div>
+          <FAQAccordion items={homeFaqs} />
+        </div>
+      </section>
+
+      {/* 12. Final CTA */}
       <CTASection
         eyebrow="Free Demo"
         title="See RestroRaj with your own menu."

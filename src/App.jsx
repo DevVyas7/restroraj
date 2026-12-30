@@ -19,6 +19,9 @@ import { PreviewMenuOptions } from './pages/PreviewMenuOptions';
 import { PreviewFeaturesStory } from './pages/PreviewFeaturesStory';
 import { PreviewBusinessOptions } from './pages/PreviewBusinessOptions';
 import { PreviewHybridDesigns } from './pages/PreviewHybridDesigns';
+import { PreviewWhoItsFor } from './pages/PreviewWhoItsFor';
+import { PreviewWhoItsForV2 } from './pages/PreviewWhoItsForV2';
+import { StandaloneWhoItsForDemo } from './pages/StandaloneWhoItsForDemo';
 import './styles/mobile-side-by-side.css';
 
 function ScrollToTop() {
@@ -52,36 +55,49 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="app-shell">
-        <Header />
-        <main id="main-content">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/features" element={<Features />} />
-            <Route path="/demo" element={<Demo />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="/restaurants" element={<Navigate to="/businesses?type=restaurants" replace />} />
-            <Route path="/cafes" element={<Navigate to="/businesses?type=cafes" replace />} />
-            <Route path="/qsr" element={<Navigate to="/businesses?type=qsr" replace />} />
-            <Route path="/tiffin" element={<Navigate to="/businesses?type=tiffin" replace />} />
-            <Route path="/multi-branch" element={<Navigate to="/businesses?type=multi-branch" replace />} />
-            <Route path="/pricing" element={<Pricing />} />
-            <Route path="/businesses" element={<Businesses />} />
-            <Route path="/preview-option-b" element={<PreviewOptionB />} />
-            <Route path="/preview-option-ac" element={<PreviewOptionAC />} />
-            <Route path="/preview-hero-options" element={<PreviewHeroOptions />} />
-            <Route path="/preview-offline-options" element={<PreviewOfflineOptions />} />
-            <Route path="/preview-tree-options" element={<PreviewTreeOptions />} />
-            <Route path="/preview-setup-options" element={<PreviewSetupOptions />} />
-            <Route path="/preview-menu-options" element={<PreviewMenuOptions />} />
-            <Route path="/preview-features-story" element={<PreviewFeaturesStory />} />
-            <Route path="/preview-business-options" element={<PreviewBusinessOptions />} />
-            <Route path="/preview-hybrid-designs" element={<PreviewHybridDesigns />} />
-            <Route path="*" element={<PendingReview title="Page Not Found" />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
+      <AppShell />
     </BrowserRouter>
+  );
+}
+
+function AppShell() {
+  const { pathname } = useLocation();
+  if (pathname === '/demo-who-its-for') {
+    return <StandaloneWhoItsForDemo />;
+  }
+
+  return (
+    <div className="app-shell">
+      <Header />
+      <main id="main-content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/features" element={<Features />} />
+          <Route path="/demo" element={<Demo />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/restaurants" element={<Navigate to="/businesses?type=restaurants" replace />} />
+          <Route path="/cafes" element={<Navigate to="/businesses?type=cafes" replace />} />
+          <Route path="/qsr" element={<Navigate to="/businesses?type=qsr" replace />} />
+          <Route path="/tiffin" element={<Navigate to="/businesses?type=tiffin" replace />} />
+          <Route path="/multi-branch" element={<Navigate to="/businesses?type=multi-branch" replace />} />
+          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/businesses" element={<Businesses />} />
+          <Route path="/preview-option-b" element={<PreviewOptionB />} />
+          <Route path="/preview-option-ac" element={<PreviewOptionAC />} />
+          <Route path="/preview-hero-options" element={<PreviewHeroOptions />} />
+          <Route path="/preview-offline-options" element={<PreviewOfflineOptions />} />
+          <Route path="/preview-tree-options" element={<PreviewTreeOptions />} />
+          <Route path="/preview-setup-options" element={<PreviewSetupOptions />} />
+          <Route path="/preview-menu-options" element={<PreviewMenuOptions />} />
+          <Route path="/preview-features-story" element={<PreviewFeaturesStory />} />
+          <Route path="/preview-business-options" element={<PreviewBusinessOptions />} />
+          <Route path="/preview-hybrid-designs" element={<PreviewHybridDesigns />} />
+          <Route path="/preview-who-its-for" element={<PreviewWhoItsFor />} />
+          <Route path="/preview-who-its-for-v2" element={<PreviewWhoItsForV2 />} />
+          <Route path="*" element={<PendingReview title="Page Not Found" />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
   );
 }

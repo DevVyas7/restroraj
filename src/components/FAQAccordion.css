@@ -26,9 +26,13 @@
   gap: 16px;
   padding: 20px 24px;
   text-align: left;
+  border-radius: var(--radius-card);
 }
 
 .faq-item__question {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
   font-size: 1rem;
   font-weight: var(--font-weight-semibold);
   color: var(--color-text);
@@ -61,4 +65,15 @@
   font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--color-text-secondary);
+}
+
+@media (max-width: 480px) {
+  .faq-item__trigger {
+    padding: 16px 18px;
+    gap: 12px;
+  }
+
+  .faq-item__panel {
+    padding: 0 18px 18px 18px;
+  }
 }

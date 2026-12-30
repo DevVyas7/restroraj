@@ -37,3 +37,40 @@ export const faqs = [
       'Book a free demo and the team will walk you through RestroRaj using your own menu structure so you can see how tables, kitchen, billing, stock, and khata fit your workflow.',
   },
 ];
+
+export const homeFaqs = [
+  {
+    id: 'home-offline',
+    question: 'Does it work without internet?',
+    answer:
+      'Yes, for daily work: orders, bills, printing, payments and khata. Some things need the internet, such as guest QR orders, merging tables, reservations, part payments, staff shifts and day close.',
+  },
+  {
+    id: 'home-guest-app',
+    question: 'Do guests need an app to order?',
+    answer: "No. They scan the QR code and the menu opens in the phone's browser.",
+  },
+  {
+    id: 'home-printers',
+    question: 'Which printers work?',
+    answer:
+      '80 mm and 56/58 mm thermal printers: Bluetooth on Android, any installed printer on Windows.',
+  },
+  {
+    id: 'home-branches',
+    question: 'Can I run more than one branch?',
+    answer:
+      'Yes. Each branch is separate, and the owner can see them all together. The number depends on the plan.',
+  },
+  {
+    id: 'home-staff-sales',
+    question: 'Can staff see my sales?',
+    answer: 'Only if their job allows it. Helpers take orders without seeing prices.',
+  },
+  {
+    id: 'home-start',
+    question: 'How do I start?',
+    answer:
+      'Book a demo. We create your account and give you an activation key. There is no public sign-up.',
+  },
+];

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Camera, Check, ArrowRight } from 'lucide-react';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import './Step2Visuals.css';
 
 const LANGUAGE_MENUS = {
@@ -33,6 +34,10 @@ const LANGUAGE_MENUS = {
 };
 
 export function MenuPhotoVisual() {
+  const figureRef = useRef(null);
+  const reducedMotion = usePrefersReducedMotion();
+  const [inView, setInView] = useState(true);
+  const [userPicked, setUserPicked] = useState(false);
   const [lang, setLang] = useState('en');
   const [saved, setSaved] = useState(false);
 
@@ -40,8 +45,36 @@ export function MenuPhotoVisual() {
   const langKeys = Object.keys(LANGUAGE_MENUS);
   const langIdx = Math.max(0, langKeys.indexOf(lang));
 
+  useEffect(() => {
+    const el = figureRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const obs = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.15 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || !inView || userPicked) return undefined;
+    const timer = window.setInterval(() => {
+      setLang((prev) => {
+        const nextIdx = (langKeys.indexOf(prev) + 1) % langKeys.length;
+        return langKeys[nextIdx];
+      });
+    }, 2600);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion, inView, userPicked]);
+
+  const handleSelectLang = (code) => {
+    setUserPicked(true);
+    setLang(code);
+  };
+
   return (
     <figure
+      ref={figureRef}
       className="s2-figure"
       aria-label="Drawn printed paper menu turning into a clean digital item list in English, Hindi, or Gujarati with a Check and save button"
     >
@@ -65,7 +98,7 @@ export function MenuPhotoVisual() {
                 role="tab"
                 aria-selected={lang === code}
                 className={`s2-lang-btn ${lang === code ? 'is-active' : ''}`}
-                onClick={() => setLang(code)}
+                onClick={() => handleSelectLang(code)}
               >
                 {obj.label}
               </button>
