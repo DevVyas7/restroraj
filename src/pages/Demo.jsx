@@ -4,9 +4,7 @@ import gsap from 'gsap';
 import {
   ArrowRight,
   MessageCircle,
-  Phone,
   Mail,
-  MapPin,
   AlertCircle,
   KeyRound,
 } from 'lucide-react';
@@ -333,22 +331,13 @@ export function Demo() {
           <aside className="demo-side" id="direct-contact">
             <div className="demo-contact-card">
               <span className="eyebrow">Direct Contact</span>
-              <h2>Phone &amp; WhatsApp</h2>
+              <h2>WhatsApp &amp; Email</h2>
               <p className="demo-contact-card__desc">
                 Confirmed contact details from DeepQuantica will replace the placeholders below
                 before launch.
               </p>
 
               <ul className="demo-contact-list">
-                <li>
-                  <span className="demo-contact-icon" aria-hidden="true">
-                    <Phone size={17} />
-                  </span>
-                  <div>
-                    <strong>Phone Number</strong>
-                    <span>[Phone Number]</span>
-                  </div>
-                </li>
                 <li>
                   <span className="demo-contact-icon" aria-hidden="true">
                     <MessageCircle size={17} />
@@ -365,15 +354,6 @@ export function Demo() {
                   <div>
                     <strong>Email Address</strong>
                     <span>[Email Address]</span>
-                  </div>
-                </li>
-                <li>
-                  <span className="demo-contact-icon" aria-hidden="true">
-                    <MapPin size={17} />
-                  </span>
-                  <div>
-                    <strong>Office Address</strong>
-                    <span>[Office Address]</span>
                   </div>
                 </li>
               </ul>

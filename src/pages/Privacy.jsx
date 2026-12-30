@@ -92,8 +92,7 @@ const sections = [
     body: [
       'Company: DeepQuantica (RestroRaj)',
       'Privacy Contact Email: [PRIVACY CONTACT EMAIL]',
-      'Phone / WhatsApp: [PHONE / WHATSAPP NUMBER]',
-      'Office Address: [OFFICE ADDRESS]',
+      'WhatsApp: [WHATSAPP NUMBER]',
       'Website Domain: [DOMAIN]',
     ],
   },

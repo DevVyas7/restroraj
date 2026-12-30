@@ -23,7 +23,6 @@ export function Header() {
     location.pathname === '/features' ||
     location.pathname === '/demo' ||
     location.pathname === '/pricing' ||
-    location.pathname === '/download' ||
     location.pathname === '/restaurants' ||
     location.pathname === '/cafes' ||
     location.pathname === '/qsr' ||

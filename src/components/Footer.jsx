@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MessageCircle, MapPin } from 'lucide-react';
+import { Mail, MessageCircle } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import './Footer.css';
 
@@ -27,9 +27,6 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/pricing">Pricing</Link>
-              </li>
-              <li>
-                <Link to="/download">Download</Link>
               </li>
               <li>
                 <Link to="/demo">Book a Free Demo</Link>
@@ -69,10 +66,6 @@ export function Footer() {
                 <Mail size={15} aria-hidden="true" />
                 <span>[Email Address Placeholder]</span>
               </li>
-              <li>
-                <MapPin size={15} aria-hidden="true" />
-                <span>[Office Address Placeholder]</span>
-              </li>
             </ul>
           </div>
         </div>
@@ -82,12 +75,6 @@ export function Footer() {
           <ul className="site-footer__legal">
             <li>
               <Link to="/privacy">Privacy Policy</Link>
-            </li>
-            <li>
-              <Link to="/terms">Terms of Service</Link>
-            </li>
-            <li>
-              <Link to="/refunds">Refund Policy</Link>
             </li>
           </ul>
         </div>
