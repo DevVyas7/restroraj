@@ -75,7 +75,7 @@ const sections = [
     id: 'third-party-services',
     title: '10. Third-Party Services',
     body: [
-      'The website currently references Google Fonts (for the Geist typeface) and plans to link to WhatsApp (https://wa.me/91[NUMBER]) once an official number is provided.',
+      'The website currently references Google Fonts (for the Geist typeface) and links to WhatsApp (https://wa.me/918669999901).',
       '[CONFIRM THIRD-PARTY SERVICES] — Owner/legal must verify and list all hosting, font, form-processing, messaging, and spam-protection services used in production.',
     ],
   },
@@ -91,8 +91,8 @@ const sections = [
     title: '12. Contact Information',
     body: [
       'Company: DeepQuantica (RestroRaj)',
-      'Privacy Contact Email: [PRIVACY CONTACT EMAIL]',
-      'WhatsApp: [WHATSAPP NUMBER]',
+      'Privacy Contact Email: contact@deepquantica.com',
+      'WhatsApp: +91 86699 99901',
       'Website Domain: [DOMAIN]',
     ],
   },

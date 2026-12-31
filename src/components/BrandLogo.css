@@ -1,26 +1,68 @@
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.025em;
   line-height: 1;
 }
 
-.brand-logo__img {
+.brand-logo__mark-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.brand-logo__mark-img {
   display: block;
-  height: 60px;
+  height: 40px;
   width: auto;
   object-fit: contain;
 }
 
-.site-header--scrolled .brand-logo__img {
-  height: 50px;
+.site-header--scrolled .brand-logo__mark-img {
+  height: 34px;
 }
 
-.brand-logo--light .brand-logo__img {
+.brand-logo--light .brand-logo__mark-wrap {
   background-color: var(--color-bg);
-  padding: 8px 14px;
-  border-radius: 12px;
-  height: 76px;
+  padding: 5px 8px;
+  border-radius: 9px;
+}
+
+.brand-logo--light .brand-logo__mark-img {
+  height: 34px;
+}
+
+.brand-logo__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-logo--dark .brand-logo__text {
+  transform: translateY(3px);
+}
+
+.brand-logo__name {
+  font-size: 1.42rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.site-header--scrolled .brand-logo__name {
+  font-size: 1.26rem;
+}
+
+.brand-logo--light .brand-logo__name {
+  color: var(--color-white);
+}
+
+.brand-logo--dark .brand-logo__name {
+  color: #0f5c58;
 }
 
 .brand-logo__sub {

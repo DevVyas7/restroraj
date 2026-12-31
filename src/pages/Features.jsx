@@ -21,7 +21,7 @@ const FEATURE_SHIFTS = [
   {
     id: 'morning-setup',
     clock: '7:00 AM',
-    shift: '01 · Morning Setup',
+    shift: 'Morning Setup',
     icon: Sun,
     heading: 'Before the doors open.',
     cards: [
@@ -154,7 +154,7 @@ const FEATURE_SHIFTS = [
   {
     id: 'rush-hour',
     clock: '1:00 PM',
-    shift: '02 · Busy Hours',
+    shift: 'Busy Hours',
     icon: Flame,
     heading: 'When every table fills up.',
     cards: [
@@ -279,7 +279,7 @@ const FEATURE_SHIFTS = [
   {
     id: 'billing-regulars',
     clock: '7:00 PM',
-    shift: '03 · Bills & Regulars',
+    shift: 'Bills & Regulars',
     icon: Receipt,
     heading: 'At the counter & with regulars.',
     cards: [
@@ -385,7 +385,7 @@ const FEATURE_SHIFTS = [
   {
     id: 'closing-time',
     clock: '11:00 PM',
-    shift: '04 · Closing Time',
+    shift: 'Closing Time',
     icon: Moon,
     heading: 'Before locking up for the night.',
     cards: [
@@ -626,7 +626,7 @@ export function Features() {
                   >
                     <Icon size={13} aria-hidden="true" />
                     <strong>{sh.clock}</strong>
-                    <span>{sh.shift.split('·')[1].trim()}</span>
+                    <span>{sh.shift}</span>
                   </a>
                 );
               })}

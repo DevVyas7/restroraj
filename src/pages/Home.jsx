@@ -84,7 +84,7 @@ export function Home() {
       <section className="v3-hero section--dark">
         <div className="container">
           <div className="v3-hero__grid">
-            <div className="v3-hero__top">
+            <div className="v3-hero__top" data-scroll-fade>
               <span className="eyebrow">Restaurant billing software</span>
               <h1>Run your restaurant like a king.</h1>
               <p>Take orders, send slips to the kitchen, print bills, and track stock, staff and khata, even when the internet is off.</p>
@@ -99,7 +99,7 @@ export function Home() {
               </div>
             </div>
 
-            <div className="v3-hero__stage">
+            <div className="v3-hero__stage" data-scroll-visual>
               <HeroFilmCanvas />
             </div>
           </div>
@@ -109,10 +109,10 @@ export function Home() {
       {/* 2. Printed menu to app */}
       <section className="section section--alt v3-band" id="menu-photo">
         <div className="container v3-split v3-split--reverse" data-v3-reveal>
-          <div className="v3-split__visual">
+          <div className="v3-split__visual" data-scroll-visual>
             <MenuPhotoVisual />
           </div>
-          <div className="v3-split__text">
+          <div className="v3-split__text" data-scroll-fade>
             <h2>Printed menu to app</h2>
             <p>Snap a photo of your printed menu in Gujarati, Hindi or English. Check the items once and save.</p>
           </div>
@@ -122,17 +122,19 @@ export function Home() {
       {/* 3. Your helper gets the order on their phone */}
       <section className="section v3-band" id="tables-screen">
         <div className="container">
-          <div className="v3-head">
+          <div className="v3-head" data-scroll-fade>
             <h2>Your helper gets the order on their phone</h2>
           </div>
-          <HeroTablesVisual />
+          <div data-scroll-visual>
+            <HeroTablesVisual />
+          </div>
         </div>
       </section>
 
       {/* 4. What happens after a guest orders */}
       <section className="section section--alt v3-band" id="how-it-works">
         <div className="container">
-          <div className="v3-head">
+          <div className="v3-head" data-scroll-fade>
             <h2>What happens after a guest orders</h2>
           </div>
           <RestroScrollJourney />
@@ -142,7 +144,7 @@ export function Home() {
       {/* 5. No internet? Keep billing. (Deep Teal Section) */}
       <section className="section v3-band v3-band--deep" id="offline-billing">
         <div className="container v3-split">
-          <div className="v3-split__text">
+          <div className="v3-split__text" data-scroll-fade>
             <h2>No internet? Keep billing.</h2>
             <p>
               Wi-Fi goes down? Keep taking orders and printing bills at the counter. Your data is
@@ -150,7 +152,7 @@ export function Home() {
               the cloud.
             </p>
           </div>
-          <div className="v3-split__visual">
+          <div className="v3-split__visual" data-scroll-visual>
             <OfflineVisualDemo />
           </div>
         </div>
@@ -159,10 +161,10 @@ export function Home() {
       {/* 6. See who hasn't paid yet */}
       <section className="section v3-band" id="khata-ledger">
         <div className="container v3-split v3-split--reverse">
-          <div className="v3-split__visual">
+          <div className="v3-split__visual" data-scroll-visual>
             <KhataVisual />
           </div>
-          <div className="v3-split__text">
+          <div className="v3-split__text" data-scroll-fade>
             <h2>See who hasn&apos;t paid yet</h2>
             <p>See every pending customer balance, how many days it&apos;s overdue, and send a WhatsApp reminder.</p>
           </div>
@@ -172,13 +174,13 @@ export function Home() {
       {/* 7. Check your cash before you go home */}
       <section className="section section--alt v3-band" id="money-summary">
         <div className="container v3-split">
-          <div className="v3-split__text">
+          <div className="v3-split__text" data-scroll-fade>
             <h2>Check your cash before you go home</h2>
             <p>
               See today&apos;s Cash, UPI, Card and Khata totals. Count your drawer and closing stock to spot any shortage right away.
             </p>
           </div>
-          <div className="v3-split__visual">
+          <div className="v3-split__visual" data-scroll-visual>
             <DaySummaryVisual />
           </div>
         </div>
@@ -187,10 +189,10 @@ export function Home() {
       {/* 8. One app for everything */}
       <section className="section v3-band" id="features">
         <div className="container v3-split v3-split--reverse">
-          <div className="v3-split__visual">
+          <div className="v3-split__visual" data-scroll-visual>
             <OneAppBento />
           </div>
-          <div className="v3-split__text">
+          <div className="v3-split__text" data-scroll-fade>
             <h2>One app for everything.</h2>
             <p>
               Tables, kitchen slips, bills, stock, khata, staff and all your branches in one place.
@@ -207,10 +209,10 @@ export function Home() {
       {/* 9. What kind of place do you run? (Deep Teal Section — unboxed list) */}
       <section className="section v3-band v3-band--deep" id="who-its-for">
         <div className="container">
-          <div className="v3-head">
+          <div className="v3-head" data-scroll-fade>
             <h2>What kind of place do you run?</h2>
           </div>
-          <div className="v3-biz-list">
+          <div className="v3-biz-list" data-scroll-stagger>
             {businessTiles.map((b) => {
               const Icon = b.icon;
               return (
@@ -233,11 +235,16 @@ export function Home() {
       {/* 10. Getting Started — 4 Linked Textual Setup Steps */}
       <section className="section section--alt v3-band" id="setup-steps">
         <div className="container">
-          <div className="v3-head">
+          <div className="v3-head" data-scroll-fade>
             <h2>Start in 4 simple steps.</h2>
           </div>
 
-          <div className="v3-setup-grid" aria-label="4-step RestroRaj setup process">
+          <div
+            className="v3-setup-grid"
+            aria-label="4-step RestroRaj setup process"
+            data-scroll-stagger
+          >
+            <span className="v3-setup-line" data-scroll-line aria-hidden="true" />
             {setupSteps.map((step) => (
               <article key={step.num} className="v3-setup-item">
                 <span className="v3-setup-item__num">{step.num}</span>
@@ -256,7 +263,7 @@ export function Home() {
       {/* 11. Questions owners ask */}
       <section className="section v3-band" id="faq" aria-labelledby="home-faq-heading">
         <div className="container">
-          <div className="v3-head v3-head--center">
+          <div className="v3-head v3-head--center" data-scroll-fade>
             <h2 id="home-faq-heading">Questions owners ask</h2>
           </div>
           <FAQAccordion items={homeFaqs} />

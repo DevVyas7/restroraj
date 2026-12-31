@@ -392,15 +392,21 @@
     gap: 28px;
   }
 
-  .v3-setup-grid::before {
-    content: '';
+  .v3-setup-line {
     position: absolute;
     top: 23px;
     left: 25px;
     right: calc(25% - 46px);
     height: 2px;
     background-color: var(--color-primary);
+    transform-origin: left center;
     z-index: 0;
+  }
+}
+
+@media (max-width: 959px) {
+  .v3-setup-line {
+    display: none;
   }
 }
 

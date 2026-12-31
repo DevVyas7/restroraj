@@ -32,13 +32,19 @@ export function Pricing() {
               restaurant.
             </p>
             <div className="pricing-simple__actions">
-              <Button to="/demo#direct-contact" variant="primary" size="lg">
+              <Button
+                href="https://wa.me/918669999901"
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="primary"
+                size="lg"
+              >
                 <MessageCircle size={18} aria-hidden="true" />
                 Chat on WhatsApp
               </Button>
-              <Button to="/demo#direct-contact" variant="secondary" size="lg">
+              <Button href="mailto:contact@deepquantica.com" variant="secondary" size="lg">
                 <Mail size={18} aria-hidden="true" />
-                Contact by Email
+                contact@deepquantica.com
               </Button>
             </div>
           </div>

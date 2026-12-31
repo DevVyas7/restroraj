@@ -494,6 +494,11 @@
   background-color: #e6f2f1;
 }
 
+.swif-floor-tile--merged {
+  grid-column: span 2;
+  border-width: 1.5px;
+}
+
 .swif-floor-tile__top {
   display: flex;
   align-items: baseline;

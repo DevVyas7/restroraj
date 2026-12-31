@@ -330,8 +330,7 @@ export function Demo() {
               <span className="eyebrow">Direct Contact</span>
               <h2>WhatsApp &amp; Email</h2>
               <p className="demo-contact-card__desc">
-                Confirmed contact details from DeepQuantica will replace the placeholders below
-                before launch.
+                Reach out to the DeepQuantica team directly for a live demo or pricing details.
               </p>
 
               <ul className="demo-contact-list">
@@ -341,7 +340,13 @@ export function Demo() {
                   </span>
                   <div>
                     <strong>WhatsApp</strong>
-                    <span>[WhatsApp Number: wa.me/91[NUMBER]]</span>
+                    <a
+                      href="https://wa.me/918669999901"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      +91 86699 99901
+                    </a>
                   </div>
                 </li>
                 <li>
@@ -350,15 +355,22 @@ export function Demo() {
                   </span>
                   <div>
                     <strong>Email Address</strong>
-                    <span>[Email Address]</span>
+                    <a href="mailto:contact@deepquantica.com">contact@deepquantica.com</a>
                   </div>
                 </li>
               </ul>
 
-              <button type="button" className="demo-wa-disabled" disabled aria-disabled="true">
+              <Button
+                href="https://wa.me/918669999901"
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="primary"
+                size="lg"
+                fullWidth
+              >
                 <MessageCircle size={17} aria-hidden="true" />
-                Chat on WhatsApp ([NUMBER] pending)
-              </button>
+                Chat on WhatsApp
+              </Button>
             </div>
 
             <div className="demo-info-card">

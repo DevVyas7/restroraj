@@ -32,7 +32,7 @@ export function FAQAccordion({ items = [] }) {
   };
 
   return (
-    <div className="faq-list">
+    <div className="faq-list" data-scroll-stagger>
       {items.map((item, index) => {
         const isOpen = openId === item.id;
         const triggerId = `faq-trigger-${item.id}`;

@@ -66,6 +66,18 @@ export function Footer() {
               <li>
                 <Link to="/features">View all features</Link>
               </li>
+              <li>
+                <a
+                  href="https://wa.me/918669999901"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp: +91 86699 99901
+                </a>
+              </li>
+              <li>
+                <a href="mailto:contact@deepquantica.com">contact@deepquantica.com</a>
+              </li>
             </ul>
           </div>
         </div>

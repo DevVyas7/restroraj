@@ -49,10 +49,23 @@ const SHARED_CORE = [
 ];
 
 const QSR_MENU = [
+  { name: 'Aloo Tikki Chaat', code: 'at', price: '₹90' },
+  { name: 'Butter Naan Combo', code: 'bn', price: '₹180' },
+  { name: 'Chole Bhature', code: 'cb', price: '₹140' },
+  { name: 'Cold Coffee', code: 'cc', price: '₹120' },
+  { name: 'Dal Tadka Bowl', code: 'dt', price: '₹150' },
+  { name: 'Gulab Jamun (2 pcs)', code: 'gj', price: '₹70' },
+  { name: 'Hakka Noodles', code: 'hn', price: '₹170' },
+  { name: 'Idli Sambar', code: 'is', price: '₹90' },
+  { name: 'Jeera Rice Bowl', code: 'jr', price: '₹130' },
+  { name: 'Kachori Plate', code: 'kp', price: '₹60' },
+  { name: 'Masala Dosa', code: 'md', price: '₹130' },
+  { name: 'Masala Chai', code: 'mc', price: '₹40' },
   { name: 'Paneer Tikka Roll', code: 'pt', price: '₹160' },
   { name: 'Pav Bhaji', code: 'pb', price: '₹130' },
-  { name: 'Dal Tadka Bowl', code: 'dt', price: '₹150' },
-  { name: 'Butter Naan Combo', code: 'bn', price: '₹180' },
+  { name: 'Rajma Chawal', code: 'rc', price: '₹150' },
+  { name: 'Samosa (2 pcs)', code: 'sm', price: '₹50' },
+  { name: 'Veg Biryani', code: 'vb', price: '₹190' },
 ];
 
 const INITIAL_BRANCHES = {
@@ -98,16 +111,17 @@ function RestaurantsPreview() {
   const [splitMode, setSplitMode] = useState('upi-cash');
 
   const statusCycle = ['Free', 'Dining', 'Ready', 'Needs Help'];
-  const guestCounts = {
-    T1: '2 seats',
-    T2: '4 seats',
-    T3: '4 seats',
-    T4: '6 seats',
-    T5: '2 seats',
-    T6: '4 seats',
+  const seatCounts = {
+    T1: 2,
+    T2: 4,
+    T3: 4,
+    T4: 6,
+    T5: 2,
+    T6: 4,
   };
 
   const handleTableClick = (id) => {
+    if (merged) return;
     setSelectedTable(id);
     setTableStatuses((prev) => {
       const current = prev[id] || 'Free';
@@ -124,6 +138,9 @@ function RestaurantsPreview() {
   };
 
   const partnerTable = selectedTable === 'T6' ? 'T5' : `T${Number(selectedTable.slice(1)) + 1}`;
+  const mergePair =
+    selectedTable === 'T6' ? ['T5', 'T6'] : [selectedTable, partnerTable];
+  const mergedSeats = seatCounts[mergePair[0]] + seatCounts[mergePair[1]];
   const billTotal = qrConfirmed ? 1200 : 440;
   const splitLabel =
     splitMode === 'upi-cash'
@@ -148,8 +165,31 @@ function RestaurantsPreview() {
           </div>
           <div className="swif-floor-grid">
             {['T1', 'T2', 'T3', 'T4', 'T5', 'T6'].map((id) => {
-              const isMergedPartner = merged && (id === selectedTable || id === partnerTable);
-              const status = isMergedPartner ? 'Merged' : tableStatuses[id];
+              if (merged && id === mergePair[1]) {
+                return null;
+              }
+              if (merged && id === mergePair[0]) {
+                return (
+                  <button
+                    key={`${mergePair[0]}-${mergePair[1]}`}
+                    type="button"
+                    className="swif-floor-tile swif-floor-tile--merged is-active-tile"
+                    onClick={() => setMerged(false)}
+                  >
+                    <div className="swif-floor-tile__top">
+                      <strong className="tabular-nums">
+                        {mergePair[0]} + {mergePair[1]}
+                      </strong>
+                      <span>{mergedSeats} seats</span>
+                    </div>
+                    <div className="swif-status-line">
+                      <span className="swif-dot swif-dot--teal" aria-hidden="true" />
+                      <span>Merged · Tap to split</span>
+                    </div>
+                  </button>
+                );
+              }
+              const status = tableStatuses[id];
               return (
                 <button
                   key={id}
@@ -159,7 +199,7 @@ function RestaurantsPreview() {
                 >
                   <div className="swif-floor-tile__top">
                     <strong className="tabular-nums">{id}</strong>
-                    <span>{guestCounts[id]}</span>
+                    <span>{seatCounts[id]} seats</span>
                   </div>
                   <div className="swif-status-line">
                     <span className={`swif-dot ${getDotClass(status)}`} aria-hidden="true" />
@@ -423,7 +463,7 @@ function QsrPreview() {
               />
             </div>
             <div className="swif-addon-list">
-              {matches.slice(0, 2).map((m) => (
+              {matches.slice(0, 3).map((m) => (
                 <div key={m.name} className="swif-ticket-row">
                   <span>
                     {m.name} · <strong className="tabular-nums">{m.price}</strong>
