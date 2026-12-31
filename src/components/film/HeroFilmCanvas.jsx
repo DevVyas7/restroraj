@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   BookOpen,
   Building2,
-  Crown,
   FileSpreadsheet,
   PackageCheck,
   QrCode,
@@ -162,7 +161,7 @@ export function HeroFilmCanvas() {
 
             <div className="lb-total-row">
               <span className="lb-row-icon lb-row-icon--total" aria-hidden="true">
-                <Crown size={16} strokeWidth={2} />
+                <img src="/logo/restroraj-mark.png" alt="" className="lb-total-logo" />
               </span>
               <span className="lb-total-text">TOTAL · Apps you need: 1</span>
             </div>

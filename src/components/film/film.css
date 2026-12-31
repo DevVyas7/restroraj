@@ -1915,11 +1915,19 @@
 }
 
 .lb-row-icon--total {
-  width: 24px;
+  width: 28px;
   height: 24px;
+  padding: 2px;
   border-radius: 6px;
-  background-color: #0F5C5C;
-  color: #F1F4F4;
+  background-color: #F1F4F4;
+  border: 1px solid #CBD5D5;
+}
+
+.lb-total-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .lb-total-text {
@@ -2121,22 +2129,149 @@
   font-size: 0.72rem;
 }
 
-.oac-arrow {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  display: inline-flex;
+.oac-transition {
+  display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto;
 }
 
-@media (max-width: 639px) {
-  .oac-arrow {
-    transform: rotate(90deg);
+.oac-funnel {
+  display: block;
+  overflow: visible;
+}
+
+.oac-funnel--desktop {
+  display: none;
+  width: 78px;
+  height: 180px;
+}
+
+.oac-funnel--mobile {
+  width: 180px;
+  height: 52px;
+}
+
+@media (min-width: 640px) {
+  .oac-funnel--desktop {
+    display: block;
   }
+
+  .oac-funnel--mobile {
+    display: none;
+  }
+}
+
+.oac-funnel__base {
+  stroke: #CBD5D5;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.oac-funnel__base--out {
+  stroke: #9CC0BE;
+  stroke-width: 2.5;
+}
+
+.oac-funnel__flow {
+  stroke: var(--color-primary);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-dasharray: 10 18;
+  animation: oacStreamFlow 1.5s linear infinite;
+}
+
+.oac-funnel__flow--2 {
+  animation-delay: -0.5s;
+}
+
+.oac-funnel__flow--3 {
+  animation-delay: -1s;
+}
+
+.oac-funnel__flow--out {
+  stroke: var(--color-primary);
+  stroke-width: 2.75;
+  stroke-dasharray: 12 14;
+  animation: oacStreamFlow 1.1s linear infinite;
+}
+
+.oac-funnel__halo {
+  fill: rgba(15, 92, 92, 0.14);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: oacNodeBreath 2.2s ease-in-out infinite;
+}
+
+.oac-funnel__core {
+  fill: var(--color-primary);
+  stroke: var(--color-white);
+  stroke-width: 2;
+}
+
+.oac-funnel__tip {
+  fill: var(--color-primary);
+}
+
+@keyframes oacStreamFlow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes oacNodeBreath {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oac-funnel__flow,
+  .oac-funnel__flow--out,
+  .oac-funnel__halo {
+    animation: none;
+  }
+
+  .oac-funnel__flow,
+  .oac-funnel__flow--out {
+    stroke-dasharray: none;
+    opacity: 0.65;
+  }
+}
+
+.oac-new-desk {
+  background-color: rgba(15, 92, 92, 0.045);
+  border: 1.5px solid rgba(15, 92, 92, 0.28);
+  border-radius: var(--radius-card);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 10px 26px rgba(15, 92, 92, 0.08);
+}
+
+.oac-label--new {
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.oac-label--new::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(15, 92, 92, 0.16);
 }
 
 .oac-new-app {
@@ -2144,6 +2279,7 @@
   border: 1.5px solid var(--color-primary);
   border-radius: var(--radius-card);
   overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 92, 92, 0.08);
 }
 
 .oac-new-app__bar {

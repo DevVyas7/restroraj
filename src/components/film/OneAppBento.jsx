@@ -10,7 +10,6 @@ import {
   Building2,
   Calculator,
   FileText,
-  ArrowRight,
 } from 'lucide-react';
 import './film.css';
 
@@ -67,27 +66,76 @@ export function OneAppBento() {
           </div>
         </div>
 
-        <div className="oac-arrow" aria-hidden="true">
-          <ArrowRight size={18} />
+        <div className="oac-transition" aria-hidden="true">
+          {/* Desktop horizontal 3-into-1 funnel */}
+          <svg
+            className="oac-funnel oac-funnel--desktop"
+            viewBox="0 0 88 180"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {/* Base static tracks */}
+            <path d="M 0 32 C 36 32, 34 90, 54 90" className="oac-funnel__base" />
+            <path d="M 0 90 L 54 90" className="oac-funnel__base" />
+            <path d="M 0 148 C 36 148, 34 90, 54 90" className="oac-funnel__base" />
+            <path d="M 54 90 L 88 90" className="oac-funnel__base oac-funnel__base--out" />
+
+            {/* Flowing animated streams */}
+            <path d="M 0 32 C 36 32, 34 90, 54 90" className="oac-funnel__flow oac-funnel__flow--1" />
+            <path d="M 0 90 L 54 90" className="oac-funnel__flow oac-funnel__flow--2" />
+            <path d="M 0 148 C 36 148, 34 90, 54 90" className="oac-funnel__flow oac-funnel__flow--3" />
+            <path d="M 54 90 L 88 90" className="oac-funnel__flow oac-funnel__flow--out" />
+
+            {/* Merge node */}
+            <circle cx="54" cy="90" r="11" className="oac-funnel__halo" />
+            <circle cx="54" cy="90" r="6" className="oac-funnel__core" />
+            <circle cx="84" cy="90" r="3" className="oac-funnel__tip" />
+          </svg>
+
+          {/* Mobile vertical 3-into-1 funnel */}
+          <svg
+            className="oac-funnel oac-funnel--mobile"
+            viewBox="0 0 180 56"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M 32 0 C 32 22, 90 20, 90 34" className="oac-funnel__base" />
+            <path d="M 90 0 L 90 34" className="oac-funnel__base" />
+            <path d="M 148 0 C 148 22, 90 20, 90 34" className="oac-funnel__base" />
+            <path d="M 90 34 L 90 56" className="oac-funnel__base oac-funnel__base--out" />
+
+            <path d="M 32 0 C 32 22, 90 20, 90 34" className="oac-funnel__flow oac-funnel__flow--1" />
+            <path d="M 90 0 L 90 34" className="oac-funnel__flow oac-funnel__flow--2" />
+            <path d="M 148 0 C 148 22, 90 20, 90 34" className="oac-funnel__flow oac-funnel__flow--3" />
+            <path d="M 90 34 L 90 56" className="oac-funnel__flow oac-funnel__flow--out" />
+
+            <circle cx="90" cy="34" r="10" className="oac-funnel__halo" />
+            <circle cx="90" cy="34" r="5.5" className="oac-funnel__core" />
+            <circle cx="90" cy="53" r="3" className="oac-funnel__tip" />
+          </svg>
         </div>
 
-        <div className="oac-new-app">
-          <div className="oac-new-app__bar">
-            <strong>RestroRaj</strong>
-            <span>One app</span>
-          </div>
-          <div className="oac-new-app__grid">
-            {APP_FEATURES.map(({ id, name, highlight, Icon }) => (
-              <div key={id} className="oac-new-app__item">
-                <span className="oac-new-app__icon" aria-hidden="true">
-                  <Icon size={14} />
-                </span>
-                <div>
-                  <strong>{name}</strong>
-                  <span>{highlight}</span>
+        <div className="oac-new-desk">
+          <span className="oac-label oac-label--new">The new way with RestroRaj</span>
+
+          <div className="oac-new-app">
+            <div className="oac-new-app__bar">
+              <strong>RestroRaj</strong>
+              <span>One app</span>
+            </div>
+            <div className="oac-new-app__grid">
+              {APP_FEATURES.map(({ id, name, highlight, Icon }) => (
+                <div key={id} className="oac-new-app__item">
+                  <span className="oac-new-app__icon" aria-hidden="true">
+                    <Icon size={14} />
+                  </span>
+                  <div>
+                    <strong>{name}</strong>
+                    <span>{highlight}</span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
