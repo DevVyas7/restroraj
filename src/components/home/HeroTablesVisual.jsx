@@ -29,6 +29,27 @@ const SIDEBAR_TABS = [
 
 const HELPERS = ['Helper 1', 'Helper 2', 'Helper 3'];
 
+const LIVE_ORDER_FLOW = [
+  {
+    id: 'T4',
+    tableName: 'Table 4',
+    kot: 'KOT #18',
+    items: ['2 × Paneer Tikka', '4 × Butter Naan'],
+  },
+  {
+    id: 'T2',
+    tableName: 'Table 2',
+    kot: 'KOT #19',
+    items: ['1 × Dal Makhani', '2 × Roti'],
+  },
+  {
+    id: 'T6',
+    tableName: 'Table 6',
+    kot: 'KOT #20',
+    items: ['1 × Cold Coffee', '1 × Veg Sandwich'],
+  },
+];
+
 const INITIAL_TABLES = [
   { id: 'T1', state: 'free', label: 'Free', helper: 'Open', items: 'No active order' },
   { id: 'T2', state: 'running', label: 'Running', helper: 'Helper 2', items: '1 × Dal Makhani, 2 × Roti' },
@@ -36,12 +57,6 @@ const INITIAL_TABLES = [
   { id: 'T4', isTarget: true, items: '2 × Paneer Tikka, 4 × Butter Naan' },
   { id: 'T5', state: 'bill', label: 'Bill printed', helper: 'Helper 2', items: '1 × Veg Biryani, 1 × Raita' },
   { id: 'T6', state: 'help', label: 'Help called', helper: 'Helper 3', items: '1 × Cold Coffee' },
-  { id: 'T7', state: 'reserved', label: 'Reserved', helper: '8:30 PM', items: '4 guests booked' },
-  { id: 'T8', state: 'running', label: 'Running', helper: 'Helper 3', items: '2 × Chole Bhature' },
-  { id: 'T9', state: 'free', label: 'Free', helper: 'Open', items: 'No active order' },
-  { id: 'T10', state: 'ready', label: 'Food ready', helper: 'Helper 2', items: '1 × Paneer Butter Masala' },
-  { id: 'T11', state: 'bill', label: 'Bill printed', helper: 'Helper 1', items: '3 × Masala Chai, 2 × Samosa' },
-  { id: 'T12', state: 'free', label: 'Free', helper: 'Open', items: 'No active order' },
 ];
 
 const SEVEN_DAY_SALES = [
@@ -57,13 +72,13 @@ const SEVEN_DAY_SALES = [
 const KITCHEN_ORDERS = [
   { id: 'T4', items: '2 × Paneer Tikka, 4 × Butter Naan', wait: '3 min', tone: 'green' },
   { id: 'T2', items: '1 × Dal Makhani, 2 × Roti', wait: '11 min', tone: 'orange' },
-  { id: 'T8', items: '2 × Chole Bhature', wait: '18 min', tone: 'red' },
+  { id: 'T5', items: '1 × Veg Biryani, 1 × Raita', wait: '15 min', tone: 'red' },
 ];
 
 const STILL_TO_COOK = [
   { item: 'Butter Naan', qty: '4' },
   { item: 'Paneer Tikka', qty: '2' },
-  { item: 'Chole Bhature', qty: '2' },
+  { item: 'Veg Biryani', qty: '1' },
   { item: 'Dal Makhani', qty: '1' },
 ];
 
@@ -86,7 +101,7 @@ const REPORT_LIST = [
 const STAFF_LIST = [
   { name: 'Helper 1', role: 'Dining · Table 4', attendance: 'Present', shift: '10:00 AM – 7:00 PM' },
   { name: 'Helper 2', role: 'Dining · Table 2, 5', attendance: 'Present', shift: '11:00 AM – 8:00 PM' },
-  { name: 'Helper 3', role: 'Dining · Table 6, 8', attendance: 'Present', shift: '1:00 PM – 10:00 PM' },
+  { name: 'Helper 3', role: 'Dining · Table 6', attendance: 'Present', shift: '1:00 PM – 10:00 PM' },
 ];
 
 const KHATA_CUSTOMERS = [
@@ -172,12 +187,49 @@ export function HeroTablesVisual() {
   const [inView, setInView] = useState(true);
 
   const [activeTab, setActiveTab] = useState('tables');
-  const [selectedTableId, setSelectedTableId] = useState('T4');
-  const [assignedHelper, setAssignedHelper] = useState('Helper 1');
+  const [selectedTableIds, setSelectedTableIds] = useState(['T4']);
+  const [multiSelect, setMultiSelect] = useState(false);
+  const [tableHelpers, setTableHelpers] = useState(() =>
+    INITIAL_TABLES.reduce((acc, t) => {
+      acc[t.id] = t.isTarget ? 'Helper 1' : t.helper;
+      return acc;
+    }, {})
+  );
+
+  const [activeOrderIdx, setActiveOrderIdx] = useState(0);
+  const [completedQueue, setCompletedQueue] = useState([
+    { id: 'T5', summary: '1 × Veg Biryani, 1 × Raita', badge: '15m', tone: 'orange' },
+  ]);
+
+  const activeOrder = LIVE_ORDER_FLOW[activeOrderIdx];
+  const assignedHelper =
+    tableHelpers[activeOrder.id] && tableHelpers[activeOrder.id] !== 'Open'
+      ? tableHelpers[activeOrder.id]
+      : 'Helper 1';
 
   const [phase, setPhase] = useState(() => (reducedMotion ? 'accepted' : 'incoming'));
   const [userStoppedLoop, setUserStoppedLoop] = useState(false);
   const [kitchenReady, setKitchenReady] = useState(false);
+
+  const advanceToNextOrder = () => {
+    const finished = LIVE_ORDER_FLOW[activeOrderIdx];
+    const nextIdx = (activeOrderIdx + 1) % LIVE_ORDER_FLOW.length;
+    setCompletedQueue((prev) => {
+      const filtered = prev.filter((row) => row.id !== finished.id && row.id !== LIVE_ORDER_FLOW[nextIdx].id);
+      return [
+        {
+          id: finished.id,
+          summary: finished.items.join(', '),
+          badge: 'Ready',
+          tone: 'green',
+        },
+        ...filtered,
+      ].slice(0, 2);
+    });
+    setActiveOrderIdx(nextIdx);
+    setKitchenReady(false);
+    setPhase('incoming');
+  };
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -197,27 +249,76 @@ export function HeroTablesVisual() {
     }
     if (!inView || userStoppedLoop) return undefined;
 
+    if (phase === 'accepted' && kitchenReady) {
+      const nextTimer = window.setTimeout(() => {
+        advanceToNextOrder();
+      }, 1700);
+      return () => window.clearTimeout(nextTimer);
+    }
+
     const delay =
-      phase === 'incoming' ? 750 : phase === 'waiting' ? 4000 : 2400;
+      phase === 'incoming' ? 750 : phase === 'waiting' ? 2800 : 2000;
 
     const timer = window.setTimeout(() => {
-      setPhase((prev) => {
-        if (prev === 'incoming') return 'waiting';
-        if (prev === 'waiting') return 'accepted';
-        setKitchenReady(false);
-        return 'incoming';
-      });
+      if (phase === 'incoming') {
+        setPhase('waiting');
+      } else if (phase === 'waiting') {
+        setPhase('accepted');
+      } else if (phase === 'accepted' && !kitchenReady) {
+        setKitchenReady(true);
+      }
     }, delay);
 
     return () => window.clearTimeout(timer);
-  }, [phase, inView, userStoppedLoop, reducedMotion]);
+  }, [phase, kitchenReady, activeOrderIdx, inView, userStoppedLoop, reducedMotion]);
+
+  useEffect(() => {
+    if (reducedMotion || !userStoppedLoop || !kitchenReady || phase !== 'accepted') {
+      return undefined;
+    }
+    const timer = window.setTimeout(() => {
+      advanceToNextOrder();
+    }, 1600);
+    return () => window.clearTimeout(timer);
+  }, [userStoppedLoop, kitchenReady, phase, activeOrderIdx, reducedMotion]);
+
+  const handleTableClick = (id) => {
+    if (multiSelect) {
+      setSelectedTableIds((prev) => {
+        if (prev.includes(id)) {
+          return prev.length > 1 ? prev.filter((item) => item !== id) : prev;
+        }
+        return [...prev, id];
+      });
+    } else {
+      setSelectedTableIds([id]);
+    }
+  };
+
+  const handleToggleMultiSelect = () => {
+    setMultiSelect((prev) => {
+      const next = !prev;
+      if (!next && selectedTableIds.length > 1) {
+        setSelectedTableIds([selectedTableIds[selectedTableIds.length - 1]]);
+      }
+      return next;
+    });
+  };
 
   const handleAssignHelper = (helperName) => {
-    setAssignedHelper(helperName);
-    setSelectedTableId('T4');
-    setUserStoppedLoop(true);
-    setKitchenReady(false);
-    setPhase('waiting');
+    setTableHelpers((prev) => {
+      const next = { ...prev };
+      selectedTableIds.forEach((id) => {
+        next[id] = helperName;
+      });
+      return next;
+    });
+
+    if (selectedTableIds.includes(activeOrder.id)) {
+      setUserStoppedLoop(true);
+      setKitchenReady(false);
+      setPhase('waiting');
+    }
   };
 
   const handleAcceptOrder = () => {
@@ -231,7 +332,7 @@ export function HeroTablesVisual() {
     setUserStoppedLoop(true);
   };
 
-  const t4State =
+  const activeOrderState =
     kitchenReady
       ? 'ready'
       : phase === 'accepted'
@@ -239,7 +340,7 @@ export function HeroTablesVisual() {
         : phase === 'waiting'
           ? 'waiting'
           : 'incoming';
-  const t4Label =
+  const activeOrderLabel =
     kitchenReady
       ? 'Food ready'
       : phase === 'accepted'
@@ -248,18 +349,28 @@ export function HeroTablesVisual() {
           ? `Waiting for ${assignedHelper}`
           : 'New order';
 
+  const primarySelectedId = selectedTableIds[0] || activeOrder.id;
   const selectedTable =
-    INITIAL_TABLES.find((t) => t.id === selectedTableId) || INITIAL_TABLES[3];
-  const selectedStatusLabel = selectedTable.isTarget ? t4Label : selectedTable.label;
-  const selectedHelperName = selectedTable.isTarget
-    ? assignedHelper
-    : selectedTable.helper;
+    INITIAL_TABLES.find((t) => t.id === primarySelectedId) || INITIAL_TABLES[3];
+  const isSelectedActiveOrder = selectedTable.id === activeOrder.id;
+  const selectedStatusLabel = isSelectedActiveOrder
+    ? activeOrderLabel
+    : completedQueue.some((q) => q.id === selectedTable.id)
+      ? 'Food ready'
+      : selectedTable.label;
+  const selectedHelperName = tableHelpers[selectedTable.id] || selectedTable.helper;
+  const isMultiSelected = selectedTableIds.length > 1;
+  const commonSelectedHelper = selectedTableIds.every(
+    (id) => tableHelpers[id] === tableHelpers[primarySelectedId]
+  )
+    ? tableHelpers[primarySelectedId]
+    : null;
 
   return (
     <div
       ref={wrapRef}
       className="htv-figure"
-      aria-label="RestroRaj workspace dashboard with sidebar tabs, 12-table floor, and Helper 1 phone order acceptance"
+      aria-label="RestroRaj workspace dashboard with sidebar tabs, 6 table floor, and Helper 1 phone order acceptance"
     >
       <div className="htv-stage">
         {/* LEFT: Full Desktop Workspace Window */}
@@ -328,8 +439,8 @@ export function HeroTablesVisual() {
 
                     <div className="htv-kpi-card">
                       <span className="htv-kpi-label">Tables</span>
-                      <strong className="htv-kpi-val tabular-nums">12</strong>
-                      <span className="htv-kpi-sub">8 active · 3 free · 1 reserved</span>
+                      <strong className="htv-kpi-val tabular-nums">6</strong>
+                      <span className="htv-kpi-sub">4 active · 1 free · 1 bill</span>
                     </div>
                   </div>
 
@@ -349,25 +460,45 @@ export function HeroTablesVisual() {
                   <div className="htv-pane-head htv-pane-head--row">
                     <div>
                       <h3>Tables</h3>
-                      <p>12-table floor overview</p>
+                      <p>6 table floor overview</p>
                     </div>
-                    <span className="htv-hint-pill">Try it: assign a helper</span>
+                    <div className="htv-pane-actions">
+                      <button
+                        type="button"
+                        className={`htv-multi-btn${multiSelect ? ' is-active' : ''}`}
+                        onClick={handleToggleMultiSelect}
+                        aria-pressed={multiSelect}
+                      >
+                        {multiSelect ? 'Selecting multiple' : 'Select multiple'}
+                      </button>
+                      <span className="htv-hint-pill">Try it: assign a helper</span>
+                    </div>
                   </div>
 
                   <div className="htv-grid">
                     {INITIAL_TABLES.map((t) => {
-                      const stateKey = t.isTarget ? t4State : t.state;
-                      const statusLabel = t.isTarget ? t4Label : t.label;
-                      const helperText = t.isTarget ? assignedHelper : t.helper;
-                      const isSelected = selectedTableId === t.id;
+                      const isLiveSpotlight = t.id === activeOrder.id;
+                      const isCompletedInQueue = completedQueue.some((q) => q.id === t.id && q.badge === 'Ready');
+                      const stateKey = isLiveSpotlight
+                        ? activeOrderState
+                        : isCompletedInQueue
+                          ? 'ready'
+                          : t.state || 'running';
+                      const statusLabel = isLiveSpotlight
+                        ? activeOrderLabel
+                        : isCompletedInQueue
+                          ? 'Food ready'
+                          : t.label || 'Running';
+                      const helperText = tableHelpers[t.id] || t.helper;
+                      const isSelected = selectedTableIds.includes(t.id);
 
                       return (
                         <button
                           key={t.id}
                           type="button"
-                          onClick={() => setSelectedTableId(t.id)}
+                          onClick={() => handleTableClick(t.id)}
                           className={`htv-tile htv-tile--${stateKey}${
-                            t.isTarget ? ' is-spotlight' : ''
+                            isLiveSpotlight ? ' is-spotlight' : ''
                           }${isSelected ? ' is-selected' : ''}`}
                         >
                           <div className="htv-tile__top">
@@ -385,11 +516,23 @@ export function HeroTablesVisual() {
 
                   <div className="htv-detail-bar">
                     <div className="htv-detail-info">
-                      <strong>{selectedTable.id === 'T4' ? 'Table 4' : selectedTable.id}</strong>
-                      <span>{selectedTable.items}</span>
-                      <span className="htv-detail-status">
-                        {selectedStatusLabel} · {selectedHelperName}
-                      </span>
+                      {isMultiSelected ? (
+                        <>
+                          <strong>{selectedTableIds.length} tables selected</strong>
+                          <span>{selectedTableIds.join(', ')}</span>
+                          <span className="htv-detail-status">
+                            Assign one helper to all selected
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <strong>{selectedTable.id === 'T4' ? 'Table 4' : selectedTable.id}</strong>
+                          <span>{selectedTable.items}</span>
+                          <span className="htv-detail-status">
+                            {selectedStatusLabel} · {selectedHelperName}
+                          </span>
+                        </>
+                      )}
                     </div>
 
                     <div className="htv-assign-group">
@@ -400,9 +543,7 @@ export function HeroTablesVisual() {
                             key={h}
                             type="button"
                             className={`htv-assign-btn${
-                              assignedHelper === h && selectedTableId === 'T4'
-                                ? ' is-active'
-                                : ''
+                              commonSelectedHelper === h ? ' is-active' : ''
                             }`}
                             onClick={() => handleAssignHelper(h)}
                           >
@@ -526,15 +667,26 @@ export function HeroTablesVisual() {
                   </div>
 
                   <div className="htv-list-card">
-                    {STAFF_LIST.map((s) => (
-                      <div key={s.name} className="htv-list-row">
-                        <div>
-                          <strong>{s.name}</strong>
-                          <span className="htv-list-sub">{s.role} · {s.shift}</span>
+                    {STAFF_LIST.map((s) => {
+                      const assignedTables = INITIAL_TABLES.filter(
+                        (t) => tableHelpers[t.id] === s.name
+                      ).map((t) => t.id);
+                      const roleText =
+                        assignedTables.length > 0
+                          ? `Dining · ${assignedTables.join(', ')}`
+                          : 'Standby';
+                      return (
+                        <div key={s.name} className="htv-list-row">
+                          <div>
+                            <strong>{s.name}</strong>
+                            <span className="htv-list-sub">
+                              {roleText} · {s.shift}
+                            </span>
+                          </div>
+                          <span className="htv-status-tag is-ok">{s.attendance}</span>
                         </div>
-                        <span className="htv-status-tag is-ok">{s.attendance}</span>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -593,10 +745,11 @@ export function HeroTablesVisual() {
               </div>
 
               <div className="htv-phone__order">
-                <div className="htv-phone__table">Table 4</div>
+                <div className="htv-phone__table">{activeOrder.tableName}</div>
                 <ul className="htv-phone__items">
-                  <li>2 × Paneer Tikka</li>
-                  <li>4 × Butter Naan</li>
+                  {activeOrder.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
                 </ul>
               </div>
 
@@ -634,41 +787,45 @@ export function HeroTablesVisual() {
                   aria-live="polite"
                 >
                   <div className="htv-kitchen-ticket__top">
-                    <strong>Table 4 · KOT #18</strong>
+                    <strong>
+                      {activeOrder.tableName} · {activeOrder.kot}
+                    </strong>
                     <span className="htv-kitchen-ticket__badge">
                       {kitchenReady ? 'Food ready' : 'Order received'}
                     </span>
                   </div>
-                  <p className="htv-kitchen-ticket__items">
-                    2 × Paneer Tikka, 4 × Butter Naan
-                  </p>
+                  <p className="htv-kitchen-ticket__items">{activeOrder.items.join(', ')}</p>
                   <div className="htv-kitchen-ticket__foot">
                     <span>From {assignedHelper}</span>
                     <button
                       type="button"
                       className="htv-kitchen-ready-btn"
-                      onClick={handleMarkKitchenReady}
+                      onClick={kitchenReady ? advanceToNextOrder : handleMarkKitchenReady}
                     >
-                      {kitchenReady ? 'Cooking' : 'Mark ready'}
+                      {kitchenReady ? 'Next order' : 'Mark ready'}
                     </button>
                   </div>
                 </div>
               ) : (
                 <div className="htv-kitchen-waiting" role="status" aria-live="polite">
                   <Clock size={14} aria-hidden="true" />
-                  <span>Waiting for {assignedHelper} to accept Table 4…</span>
+                  <span>
+                    Waiting for {assignedHelper} to accept {activeOrder.tableName}…
+                  </span>
                 </div>
               )}
 
               <div className="htv-kitchen-queue">
-                <div className="htv-kitchen-queue__row">
-                  <span>T2 · 1 × Dal Makhani, 2 × Roti</span>
-                  <span className="htv-wait-pill htv-wait-pill--orange">11m</span>
-                </div>
-                <div className="htv-kitchen-queue__row">
-                  <span>T8 · 2 × Chole Bhature</span>
-                  <span className="htv-wait-pill htv-wait-pill--red">18m</span>
-                </div>
+                {completedQueue.map((row) => (
+                  <div key={row.id} className="htv-kitchen-queue__row">
+                    <span>
+                      {row.id} · {row.summary}
+                    </span>
+                    <span className={`htv-wait-pill htv-wait-pill--${row.tone}`}>
+                      {row.badge}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
