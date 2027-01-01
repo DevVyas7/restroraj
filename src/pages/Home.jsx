@@ -148,7 +148,8 @@ export function Home() {
             <h2>No internet? Keep billing.</h2>
             <p>
               Wi-Fi goes down? Keep taking orders and printing bills at the counter. Your data is
-              saved on the device and syncs automatically when the internet is back.
+              stored locally for up to 5 hours. Connect to Wi-Fi once within 5 hours to sync it to
+              the cloud.
             </p>
           </div>
           <div className="v3-split__visual" data-scroll-visual>
