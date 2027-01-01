@@ -211,7 +211,6 @@ function OptionATiles() {
           <span className="poa-tile__sub">One owner login</span>
         </div>
       </div>
-      <figcaption className="poa-caption">Illustration with sample data</figcaption>
     </figure>
   );
 }
@@ -255,7 +254,6 @@ function OptionBTabbed() {
           </ul>
         </div>
       </div>
-      <figcaption className="poa-caption">Illustration with sample data</figcaption>
     </figure>
   );
 }
@@ -377,7 +375,6 @@ function OptionDMenuChecklist() {
           ))}
         </div>
       </div>
-      <figcaption className="poa-caption">Illustration with sample data</figcaption>
     </figure>
   );
 }

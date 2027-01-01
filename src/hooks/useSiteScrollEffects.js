@@ -111,8 +111,11 @@ export function useSiteScrollEffects(scopeRef, { mode = 'full' } = {}) {
           });
         });
 
-        // 5. Numbered steps connecting line: draws via scaleX as user scrolls
+        // 5. Numbered steps connecting line: draws via scaleX as user scrolls and lights up step circles
         gsap.utils.toArray('[data-scroll-line]', root).forEach((line) => {
+          const container = line.parentElement || line;
+          const stepCircles = Array.from(container.querySelectorAll('[data-scroll-step]'));
+
           gsap.fromTo(
             line,
             { scaleX: 0 },
@@ -120,10 +123,18 @@ export function useSiteScrollEffects(scopeRef, { mode = 'full' } = {}) {
               scaleX: 1,
               ease: 'none',
               scrollTrigger: {
-                trigger: line.parentElement || line,
+                trigger: container,
                 start: 'top 85%',
                 end: 'top 45%',
                 scrub: 0.3,
+                onUpdate: (self) => {
+                  if (!stepCircles.length) return;
+                  const count = stepCircles.length;
+                  stepCircles.forEach((circle, idx) => {
+                    const threshold = count > 1 ? (idx / (count - 1)) * 0.92 : 0.05;
+                    circle.classList.toggle('is-lit', self.progress >= Math.max(0.04, threshold));
+                  });
+                },
               },
             }
           );

@@ -2017,13 +2017,14 @@
 }
 
 .oac-old-desk {
-  background-color: var(--color-bg-alt);
-  border: 1px dashed var(--color-border);
+  background-color: #FFFFFF;
+  border: 1px solid #B8C8C8;
   border-radius: var(--radius-card);
   padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  box-shadow: 0 10px 26px rgba(11, 74, 74, 0.10);
 }
 
 .oac-label {
@@ -2248,14 +2249,14 @@
 }
 
 .oac-new-desk {
-  background-color: rgba(15, 92, 92, 0.045);
-  border: 1.5px solid rgba(15, 92, 92, 0.28);
+  background-color: #FFFFFF;
+  border: 1px solid #B8C8C8;
   border-radius: var(--radius-card);
   padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  box-shadow: 0 10px 26px rgba(15, 92, 92, 0.08);
+  box-shadow: 0 12px 30px rgba(11, 74, 74, 0.12);
 }
 
 .oac-label--new {

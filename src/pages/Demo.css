@@ -1,9 +1,10 @@
 /* ---------- Simple Demo Hero ---------- */
 .demo-hero {
-  background-color: #ffffff;
-  padding-top: var(--space-12);
-  padding-bottom: var(--space-12);
-  border-bottom: 1px solid var(--color-border-subtle);
+  background-color: var(--color-deep);
+  color: var(--color-white);
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-border-dark);
 }
 
 .demo-hero__inner {
@@ -14,22 +15,43 @@
   max-width: 720px;
 }
 
-.demo-hero__inner h1 {
-  color: var(--color-text);
+.demo-hero__inner .eyebrow {
+  color: var(--color-mint);
+  border-bottom: 2px solid var(--color-sand);
+  padding-bottom: 3px;
 }
 
-.demo-hero__desc {
+.demo-hero__inner h1 {
+  color: var(--color-white);
+}
+
+.demo-hero__inner h1::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background-color: var(--color-sand);
+}
+
+.demo-hero .demo-hero__desc {
   font-size: 1.0625rem;
   line-height: 1.65;
-  color: var(--color-text-secondary);
+  color: #E2EEEE;
   max-width: 600px;
 }
 
 /* ---------- Main Contact & Enquiry Section ---------- */
 .demo-main {
+  background-color: var(--color-bg);
   scroll-margin-top: calc(var(--header-height) + 16px);
   padding-top: var(--space-12);
   padding-bottom: var(--space-16);
+}
+
+#whatsapp {
+  scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
 @media (min-width: 768px) {
@@ -54,9 +76,10 @@
 }
 
 .demo-form-card {
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   padding: var(--space-6);
 }
 

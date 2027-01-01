@@ -11,12 +11,12 @@
   --color-pale-teal: #D5E6E5;      /* Pale teal: selected items, icon backgrounds */
 
   /* Neutrals & Surfaces */
-  --color-bg: #F1F4F4;             /* Page background; text on teal */
-  --color-surface: #FBFCFC;        /* Card background */
-  --color-bg-alt: #E6EBEB;         /* Pale fill: alternate sections */
-  --color-border: #CBD5D5;         /* Border: card edges */
+  --color-bg: #F7F9F9;             /* Page background */
+  --color-surface: #FFFFFF;        /* Card background */
+  --color-bg-alt: #F7F9F9;         /* Light section background */
+  --color-border: #B8C8C8;         /* Border: card edges */
   --color-border-dark: #0F5C5C;    /* Official brand teal border on dark teal surfaces */
-  --color-border-subtle: #CBD5D5;  /* Official border */
+  --color-border-subtle: #CBD5D5;  /* Subtle section divider */
 
   /* Typography Colors */
   --color-text: #101A1A;           /* Main text: headings and body */
@@ -49,10 +49,10 @@
   --brand-pale: #D5E6E5;
   --mint: #9ADBD5;
   --soft-teal: #5FB3AD;
-  --page: #F1F4F4;
-  --card: #FBFCFC;
-  --fill: #E6EBEB;
-  --border: #CBD5D5;
+  --page: #F7F9F9;
+  --card: #FFFFFF;
+  --fill: #F7F9F9;
+  --border: #B8C8C8;
   --text: #101A1A;
   --text-quiet: #4F5E5E;
   --on-brand: #F1F4F4;
@@ -65,6 +65,13 @@
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
+
+  /* Shared Responsive Type Scale (56/36 hero, 36/28 section, 20 card, 17/16 body, 14 caption) */
+  --text-hero: clamp(2.25rem, calc(1.75rem + 2.222vw), 3.5rem);
+  --text-section: clamp(1.75rem, calc(1.5rem + 1.111vw), 2.25rem);
+  --text-card: 1.25rem;
+  --text-body: clamp(1rem, calc(0.975rem + 0.111vw), 1.0625rem);
+  --text-caption: 0.875rem;
 
   /* Layout */
   --container-max: 1200px;
@@ -93,10 +100,12 @@
   --radius-lg: 16px;
   --radius-pill: 999px;
 
-  /* Minimal Shadows (using exact #101A1A and #0A4343 RGB) */
+  /* Shadows */
   --shadow-xs: 0 1px 2px rgba(16, 26, 26, 0.04);
   --shadow-sm: 0 2px 6px rgba(16, 26, 26, 0.05);
   --shadow-md: 0 6px 20px rgba(10, 67, 67, 0.08);
+  --shadow-card: 0 12px 30px rgba(11, 74, 74, 0.10);
+  --shadow-deep-card: 0 14px 36px rgba(5, 36, 36, 0.24);
 
   /* Transitions */
   --transition-fast: 150ms ease;

@@ -16,9 +16,10 @@ html {
 
 body {
   font-family: var(--font-sans);
+  font-size: var(--text-body);
   font-weight: var(--font-weight-regular);
   color: var(--color-text);
-  background-color: #F1F4F4;
+  background-color: var(--color-bg);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -73,20 +74,20 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(2.15rem, 4.5vw, 3.5rem);
+  font-size: var(--text-hero);
   font-weight: var(--font-weight-bold);
   letter-spacing: -0.03em;
   line-height: 1.08;
 }
 
 h2 {
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-size: var(--text-section);
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
 
 h3 {
-  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  font-size: var(--text-card);
   letter-spacing: -0.015em;
   line-height: 1.3;
 }
@@ -118,22 +119,66 @@ p {
 }
 
 .section--surface,
-.section--bg {
-  background-color: #F1F4F4;
-  border-top: 1px solid var(--color-border-subtle);
-  border-bottom: 1px solid var(--color-border-subtle);
-}
-
-.section--alt {
-  background-color: #E6EBEB;
-  border-top: 1px solid var(--color-border-subtle);
-  border-bottom: 1px solid var(--color-border-subtle);
-}
-
+.section--bg,
+.section--alt,
 .section--dark {
-  background-color: #F1F4F4;
+  background-color: var(--color-bg);
   color: var(--color-text);
+  border-top: 1px solid var(--color-border-subtle);
   border-bottom: 1px solid var(--color-border-subtle);
+}
+
+/* Shared Deep Teal Section */
+.section--deep {
+  background-color: var(--color-deep);
+  color: var(--color-white);
+  border-top: 1px solid var(--color-border-dark);
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+.section--deep h1,
+.section--deep h2,
+.section--deep h3,
+.section--deep h4 {
+  color: var(--color-white);
+}
+
+.section--deep p {
+  color: var(--color-pale-teal);
+}
+
+.section--deep .btn--primary,
+.section--deep .btn--mint {
+  background-color: #FFFFFF;
+  color: var(--color-deep);
+  border-color: #FFFFFF;
+}
+
+.section--deep .btn--primary:hover,
+.section--deep .btn--mint:hover {
+  background-color: var(--color-pale-teal);
+  color: var(--color-deep);
+  border-color: var(--color-pale-teal);
+}
+
+/* Shared Visual Panel & Surface Card */
+.visual-panel {
+  background-color: var(--color-pale-teal);
+  border-radius: 20px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .visual-panel {
+    padding: 20px;
+  }
+}
+
+.surface-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
 }
 
 .section--dark h1,

@@ -83,7 +83,7 @@ export function Footer() {
         </div>
 
         <div className="site-footer__bottom">
-          <p className="site-footer__copy">© 2026 DeepQuantica. All rights reserved.</p>
+          <p className="site-footer__copy">© 2027 DeepQuantica. All rights reserved.</p>
           <ul className="site-footer__legal">
             <li>
               <Link to="/privacy">Privacy Policy</Link>

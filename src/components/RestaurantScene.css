@@ -1,0 +1,56 @@
+.rscene-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #cfe0df;
+  padding: 18px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 310px;
+  justify-content: space-between;
+}
+
+.rscene-stage {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rscene-svg {
+  width: 100%;
+  height: auto;
+  max-height: 245px;
+  display: block;
+}
+
+.rscene-caption {
+  margin: 0;
+  text-align: center;
+  font-size: 0.96875rem;
+  font-weight: 700;
+  color: #142222;
+  line-height: 1.35;
+}
+
+@media (max-width: 599px) {
+  .rscene-card {
+    padding: 10px 8px 10px;
+    min-height: 266px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+
+  .rscene-svg {
+    max-height: none;
+  }
+
+  .rscene-caption {
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    min-height: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

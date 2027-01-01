@@ -53,7 +53,6 @@ function DemoKitchenBoard() {
           ))}
         </div>
       </div>
-      <figcaption className="bd-caption">Illustration with sample data</figcaption>
     </figure>
   );
 }
@@ -141,7 +140,6 @@ function DemoDaySummary() {
           </div>
         </div>
       </div>
-      <figcaption className="bd-caption">Illustration with sample data</figcaption>
     </figure>
   );
 }
@@ -190,7 +188,6 @@ export function StandaloneBriefDemo() {
               </p>
             </div>
             <HeroTablesVisual />
-            <p className="bd-caption bd-caption--dark">Illustration with sample data</p>
           </div>
         </section>
 
@@ -216,7 +213,6 @@ export function StandaloneBriefDemo() {
             </div>
             <div>
               <MenuPhotoVisual />
-              <p className="bd-caption">Illustration with sample data</p>
             </div>
           </div>
         </section>
@@ -246,7 +242,6 @@ export function StandaloneBriefDemo() {
             </div>
             <div>
               <KhataVisual />
-              <p className="bd-caption">Illustration with sample data</p>
             </div>
           </div>
         </section>

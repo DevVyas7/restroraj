@@ -109,7 +109,7 @@ export function Home() {
       {/* 2. Printed menu to app */}
       <section className="section section--alt v3-band" id="menu-photo">
         <div className="container v3-split v3-split--reverse" data-v3-reveal>
-          <div className="v3-split__visual" data-scroll-visual>
+          <div className="v3-split__visual v3-visual-panel" data-scroll-visual>
             <MenuPhotoVisual />
           </div>
           <div className="v3-split__text" data-scroll-fade>
@@ -120,7 +120,7 @@ export function Home() {
       </section>
 
       {/* 3. Your helper gets the order on their phone */}
-      <section className="section v3-band" id="tables-screen">
+      <section className="section v3-band v3-band--deep" id="tables-screen">
         <div className="container">
           <div className="v3-head" data-scroll-fade>
             <h2>Your helper gets the order on their phone</h2>
@@ -148,8 +148,7 @@ export function Home() {
             <h2>No internet? Keep billing.</h2>
             <p>
               Wi-Fi goes down? Keep taking orders and printing bills at the counter. Your data is
-              stored locally for up to 5 hours. Connect to Wi-Fi once within 5 hours to sync it to
-              the cloud.
+              saved on the device and syncs automatically when the internet is back.
             </p>
           </div>
           <div className="v3-split__visual" data-scroll-visual>
@@ -161,18 +160,18 @@ export function Home() {
       {/* 6. See who hasn't paid yet */}
       <section className="section v3-band" id="khata-ledger">
         <div className="container v3-split v3-split--reverse">
-          <div className="v3-split__visual" data-scroll-visual>
+          <div className="v3-split__visual v3-visual-panel" data-scroll-visual>
             <KhataVisual />
           </div>
           <div className="v3-split__text" data-scroll-fade>
             <h2>See who hasn&apos;t paid yet</h2>
-            <p>See every pending customer balance, how many days it&apos;s overdue, and send a WhatsApp reminder.</p>
+            <p>See every pending customer balance, how many days it&apos;s overdue, and send a reminder.</p>
           </div>
         </div>
       </section>
 
       {/* 7. Check your cash before you go home */}
-      <section className="section section--alt v3-band" id="money-summary">
+      <section className="section v3-band" id="money-summary">
         <div className="container v3-split">
           <div className="v3-split__text" data-scroll-fade>
             <h2>Check your cash before you go home</h2>
@@ -180,7 +179,7 @@ export function Home() {
               See today&apos;s Cash, UPI, Card and Khata totals. Count your drawer and closing stock to spot any shortage right away.
             </p>
           </div>
-          <div className="v3-split__visual" data-scroll-visual>
+          <div className="v3-split__visual v3-visual-panel" data-scroll-visual>
             <DaySummaryVisual />
           </div>
         </div>
@@ -189,7 +188,7 @@ export function Home() {
       {/* 8. One app for everything */}
       <section className="section v3-band" id="features">
         <div className="container v3-split v3-split--reverse">
-          <div className="v3-split__visual" data-scroll-visual>
+          <div className="v3-split__visual v3-visual-panel" data-scroll-visual>
             <OneAppBento />
           </div>
           <div className="v3-split__text" data-scroll-fade>
@@ -245,9 +244,11 @@ export function Home() {
             data-scroll-stagger
           >
             <span className="v3-setup-line" data-scroll-line aria-hidden="true" />
-            {setupSteps.map((step) => (
+            {setupSteps.map((step, idx) => (
               <article key={step.num} className="v3-setup-item">
-                <span className="v3-setup-item__num">{step.num}</span>
+                <span className="v3-setup-item__num" data-scroll-step={idx}>
+                  {step.num}
+                </span>
                 <h3>{step.title}</h3>
                 <ul className="v3-setup-points">
                   {step.points.map((pt) => (

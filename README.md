@@ -65,10 +65,10 @@ npm run preview
 ## Important Notes
 
 - **Sample / illustrative data:** Interactive UI previews across the site use hardcoded sample data for demonstration only and are not connected to a live backend or payment gateway.
-- **Demo form submission:** No live lead destination (`[EMAIL OR SHEET]`) is configured yet. Valid submissions display an honest notice confirming no enquiry was sent.
+- **Pending:** Demo form delivery (`[EMAIL OR SHEET]` destination is not connected yet; valid submissions show an honest notice that no enquiry was sent) and final owner/legal approval of the Privacy Policy (`/privacy`).
 - **Pending owner-provided items:** Official logo SVGs and social card (`public/logo/`), domain name, phone/WhatsApp number, email, office address, confirmed plans and pricing, trial length, published platform download links, real product screenshots, and owner/legal approval of the Privacy Policy, Terms & Conditions, and Refund Policy drafts.
 - **Product restrictions:** Avoid claiming GST compliance/e-invoicing/return filing, Swiggy/Zomato integrations, payment gateway integrations, unconfirmed prices, ratings, testimonials, or download links.
 
 ## License / Ownership
 
-© 2026 DeepQuantica. All rights reserved.
+© 2027 DeepQuantica. All rights reserved.

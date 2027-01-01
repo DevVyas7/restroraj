@@ -28,7 +28,7 @@ const JOURNEY_STEPS = [
     key: 'bill',
     num: 4,
     title: 'Bill is generated',
-    desc: 'Prints the GST bill with CGST and SGST, and opens the cash drawer.',
+    desc: 'Prints the GST bill with CGST and SGST, and records Cash, UPI or Card.',
   },
   {
     key: 'stock',
@@ -39,8 +39,8 @@ const JOURNEY_STEPS = [
   {
     key: 'income',
     num: 6,
-    title: 'Added to income sheet',
-    desc: "Paid bill adds to today's income sheet and updates your daily total.",
+    title: "Added to today's sales",
+    desc: "Paid bill adds to today's sales and updates your daily total.",
   },
 ];
 
@@ -324,7 +324,7 @@ export function RestroScrollJourney() {
 
             {currentKey === 'bill' && (
               <div className="rsj-scene">
-                <svg viewBox="0 0 360 250" className="rsj-svg" aria-label="Counter register printing GST Bill for ₹840 with sliding cash drawer">
+                <svg viewBox="0 0 360 250" className="rsj-svg" aria-label="Counter register printing GST Bill for ₹840 and recording Cash, UPI or Card">
                   <defs>
                     <clipPath id="rsj-bill-clip">
                       <rect x="200" y="14" width="90" height="100" />
@@ -362,7 +362,7 @@ export function RestroScrollJourney() {
                     <circle cx="256" cy="192" r="4" fill="#0A4343" />
                   </g>
                 </svg>
-                <p className="rsj-cap rsj-cap--light">GST bill prints &amp; cash drawer records Cash, UPI, or Card</p>
+                <p className="rsj-cap rsj-cap--light">GST bill prints &amp; records Cash, UPI or Card</p>
               </div>
             )}
 
@@ -428,7 +428,7 @@ export function RestroScrollJourney() {
 
             {currentKey === 'income' && (
               <div className="rsj-scene">
-                <svg viewBox="0 0 360 250" className="rsj-svg" aria-label="Daily Income Sheet register book adding ₹840 from Table 4">
+                <svg viewBox="0 0 360 250" className="rsj-svg" aria-label="Today's sales register book adding ₹840 from Table 4">
                   <rect x="44" y="18" width="272" height="214" rx="10" fill="#0F5C5C" stroke="#9ADBD5" strokeWidth="2" />
                   <rect x="58" y="26" width="248" height="198" rx="6" fill="#FBFCFC" />
                   {[42, 68, 94, 120, 146, 172, 198].map((y) => (
@@ -436,7 +436,7 @@ export function RestroScrollJourney() {
                   ))}
 
                   <rect x="68" y="34" width="228" height="28" rx="4" fill="#D5E6E5" />
-                  <text x="78" y="52" fontSize="11" fontWeight="700" fill="#0F5C5C">TODAY&apos;S INCOME SHEET</text>
+                  <text x="78" y="52" fontSize="11" fontWeight="700" fill="#0F5C5C">TODAY&apos;S SALES</text>
                   <text x="288" y="52" textAnchor="end" fontSize="10" fontWeight="700" fill="#0F5C5C">CASH + UPI</text>
 
                   <line x1="68" y1="86" x2="296" y2="86" stroke="#E6EBEB" strokeWidth="1.2" />
@@ -458,7 +458,7 @@ export function RestroScrollJourney() {
                   <text x="80" y="200" fontSize="10" fill="#9ADBD5">Cash + UPI + Card</text>
                   <text x="284" y="196" textAnchor="end" fontSize="17" fontWeight="700" fill="#FBFCFC">₹12,400</text>
                 </svg>
-                <p className="rsj-cap rsj-cap--light">₹840 is added to today&apos;s income sheet automatically</p>
+                <p className="rsj-cap rsj-cap--light">₹840 is added to today&apos;s sales automatically</p>
               </div>
             )}
           </div>

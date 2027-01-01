@@ -1,0 +1,257 @@
+.fstreet-section {
+  background-color: #0b4a4a;
+  color: #ffffff;
+  padding: 56px 0 60px;
+  scroll-margin-top: 76px;
+}
+
+.fstreet-head {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 32px;
+}
+
+.fstreet-head h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.fstreet-head p {
+  margin: 0;
+  font-size: 1rem;
+  color: #d5e6e5;
+  line-height: 1.5;
+}
+
+.fstreet-block {
+  position: relative;
+}
+
+.fstreet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fstreet-slot--fifth {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 960px) {
+  .fstreet-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    align-items: end;
+  }
+
+  .fstreet-slot--fifth {
+    grid-column: auto;
+  }
+}
+
+.fstreet-shop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px 10px 12px;
+  border-radius: 16px 16px 6px 6px;
+  border: 1.5px solid #1f6868;
+  background-color: #0e5454;
+  color: #ffffff;
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0.84;
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease,
+    background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fstreet-shop:hover,
+.fstreet-shop:focus-visible,
+.fstreet-shop.is-selected {
+  opacity: 1;
+  transform: translateY(-4px);
+  border-color: #b5743c;
+  background-color: #115e5e;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  outline: none;
+}
+
+.fstreet-selected-pill {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: #fdf2e6;
+  color: #7c4719;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.fstreet-art {
+  width: 100%;
+  max-width: 165px;
+  margin: 0 auto 8px;
+}
+
+.fstreet-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Default dim shop colours */
+.fs-wall {
+  fill: #e6f2f1;
+  stroke: #093c3c;
+  stroke-width: 2;
+}
+
+.fs-sign {
+  fill: #093c3c;
+}
+
+.fs-board-text {
+  fill: #9adbd5;
+}
+
+.fs-awning-dark {
+  fill: #0f5c5c;
+}
+
+.fs-awning-light {
+  fill: #9adbd5;
+}
+
+.fs-accent-fill {
+  fill: #9adbd5;
+  stroke: #093c3c;
+  stroke-width: 1.5;
+}
+
+.fs-window {
+  fill: #1b6565;
+  stroke: #093c3c;
+  stroke-width: 1.8;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.fs-lamp-cord,
+.fs-interior {
+  stroke: #093c3c;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.fs-lamp-bulb {
+  fill: #478a8a;
+  transition: fill 0.25s ease;
+}
+
+.fs-door {
+  fill: #093c3c;
+}
+
+.fs-door-split {
+  stroke: #9adbd5;
+  stroke-width: 1.2;
+}
+
+.fs-wheel {
+  fill: #ffffff;
+  stroke: #093c3c;
+  stroke-width: 2.2;
+}
+
+/* Hover / focus / selected switches on warm sand lights */
+.fstreet-shop:hover .fs-window,
+.fstreet-shop:focus-visible .fs-window,
+.fstreet-shop.is-selected .fs-window {
+  fill: #fdf2e6;
+  stroke: #b5743c;
+}
+
+.fstreet-shop:hover .fs-lamp-bulb,
+.fstreet-shop:focus-visible .fs-lamp-bulb,
+.fstreet-shop.is-selected .fs-lamp-bulb {
+  fill: #f59e0b;
+}
+
+.fstreet-shop:hover .fs-board-text,
+.fstreet-shop:focus-visible .fs-board-text,
+.fstreet-shop.is-selected .fs-board-text {
+  fill: #fdf2e6;
+}
+
+.fstreet-board {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(213, 230, 229, 0.2);
+}
+
+.fstreet-board strong {
+  font-size: 0.96875rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.fstreet-board span {
+  font-size: 0.8125rem;
+  color: #d5e6e5;
+  line-height: 1.35;
+}
+
+.fstreet-pavement {
+  height: 10px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background-color: #073333;
+  border-top: 2px solid #1f6868;
+}
+
+@media (max-width: 599px) {
+  .fstreet-section {
+    padding: 36px 0 40px;
+  }
+
+  .fstreet-head {
+    margin-bottom: 20px;
+  }
+
+  .fstreet-shop {
+    padding: 10px 8px 10px;
+  }
+
+  .fstreet-art {
+    max-width: 130px;
+  }
+
+  .fstreet-board strong {
+    font-size: 0.9375rem;
+  }
+
+  .fstreet-board span {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fstreet-shop,
+  .fs-window,
+  .fs-lamp-bulb {
+    transition: none;
+  }
+}

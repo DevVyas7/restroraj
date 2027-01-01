@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import gsap from 'gsap';
 import {
   MessageCircle,
@@ -10,11 +10,22 @@ import {
 import { Button } from '../components/Button';
 import './Demo.css';
 
+const BUSINESS_TYPE_MAP = {
+  restaurant: 'Restaurant',
+  restaurants: 'Restaurant',
+  cafe: 'Café',
+  cafes: 'Café',
+  qsr: 'QSR / Food Court',
+  tiffin: 'Tiffin & Catering',
+  'multi-branch': 'Multi-Branch',
+};
+
 const initialForm = {
   fullName: '',
   restaurantName: '',
   phone: '',
   city: '',
+  businessType: 'Restaurant',
   branches: '1',
   message: '',
   consent: false,
@@ -45,10 +56,27 @@ function validateForm(values) {
 }
 
 export function Demo() {
+  const [searchParams] = useSearchParams();
   const pageRef = useRef(null);
-  const [form, setForm] = useState(initialForm);
+  const typeParam = (searchParams.get('type') || '').toLowerCase();
+  const prefilledType = BUSINESS_TYPE_MAP[typeParam] || 'Restaurant';
+  const [form, setForm] = useState(() => ({
+    ...initialForm,
+    businessType: prefilledType,
+    branches: typeParam === 'multi-branch' ? '2-5' : initialForm.branches,
+  }));
   const [errors, setErrors] = useState({});
   const [notConfiguredNotice, setNotConfiguredNotice] = useState(false);
+
+  useEffect(() => {
+    if (BUSINESS_TYPE_MAP[typeParam]) {
+      setForm((prev) => ({
+        ...prev,
+        businessType: BUSINESS_TYPE_MAP[typeParam],
+        branches: typeParam === 'multi-branch' && prev.branches === '1' ? '2-5' : prev.branches,
+      }));
+    }
+  }, [typeParam]);
 
   useEffect(() => {
     document.title = 'Book a Free Demo | RestroRaj: Contact & Demo Enquiry';
@@ -257,19 +285,37 @@ export function Demo() {
                 </div>
               </div>
 
-              <div className="demo-field">
-                <label htmlFor="demo-branches">Number of Branches</label>
-                <select
-                  id="demo-branches"
-                  name="branches"
-                  value={form.branches}
-                  onChange={handleChange}
-                >
-                  <option value="1">1 branch</option>
-                  <option value="2-5">2 to 5 branches</option>
-                  <option value="6-10">6 to 10 branches</option>
-                  <option value="10+">More than 10 branches</option>
-                </select>
+              <div className="demo-form__row">
+                <div className="demo-field">
+                  <label htmlFor="demo-businessType">Business Type</label>
+                  <select
+                    id="demo-businessType"
+                    name="businessType"
+                    value={form.businessType}
+                    onChange={handleChange}
+                  >
+                    <option value="Restaurant">Restaurant</option>
+                    <option value="Café">Café</option>
+                    <option value="QSR / Food Court">QSR / Food Court</option>
+                    <option value="Tiffin & Catering">Tiffin &amp; Catering</option>
+                    <option value="Multi-Branch">Multi-Branch</option>
+                  </select>
+                </div>
+
+                <div className="demo-field">
+                  <label htmlFor="demo-branches">Number of Branches</label>
+                  <select
+                    id="demo-branches"
+                    name="branches"
+                    value={form.branches}
+                    onChange={handleChange}
+                  >
+                    <option value="1">1 branch</option>
+                    <option value="2-5">2 to 5 branches</option>
+                    <option value="6-10">6 to 10 branches</option>
+                    <option value="10+">More than 10 branches</option>
+                  </select>
+                </div>
               </div>
 
               <div className="demo-field">
@@ -326,7 +372,7 @@ export function Demo() {
           </div>
 
           <aside className="demo-side" id="direct-contact">
-            <div className="demo-contact-card">
+            <div className="demo-contact-card" id="whatsapp">
               <span className="eyebrow">Direct Contact</span>
               <h2>WhatsApp &amp; Email</h2>
               <p className="demo-contact-card__desc">
