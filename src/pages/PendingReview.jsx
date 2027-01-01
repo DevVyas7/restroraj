@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { Button } from '../components/Button';
+import { Button } from '../components/shared/Button';
 
 export function PendingReview({ title = 'Page Ready for Next Phase' }) {
   useEffect(() => {

@@ -10,9 +10,9 @@ import {
   PackageCheck,
   Building2,
 } from 'lucide-react';
-import { Button } from '../components/Button';
-import { CTASection } from '../components/CTASection';
-import { FAQAccordion } from '../components/FAQAccordion';
+import { Button } from '../components/shared/Button';
+import { CTASection } from '../components/shared/CTASection';
+import { FAQAccordion } from '../components/shared/FAQAccordion';
 import { homeFaqs } from '../data/faqs';
 import { HeroFilmCanvas } from '../components/film/HeroFilmCanvas';
 import { HeroTablesVisual } from '../components/home/HeroTablesVisual';

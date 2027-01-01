@@ -37,15 +37,15 @@ import {
   BarChart3,
   RotateCcw,
 } from 'lucide-react';
-import { BrandLogo } from '../components/BrandLogo';
-import { CTASection } from '../components/CTASection';
-import { Button } from '../components/Button';
-import { RestaurantScene } from '../components/RestaurantScene';
-import { CafeScene } from '../components/CafeScene';
-import { QsrScene } from '../components/QsrScene';
-import { TiffinScene } from '../components/TiffinScene';
-import { MultiBranchScene } from '../components/MultiBranchScene';
-import { FoodStreet } from '../components/FoodStreet';
+import { BrandLogo } from '../components/shared/BrandLogo';
+import { CTASection } from '../components/shared/CTASection';
+import { Button } from '../components/shared/Button';
+import { RestaurantScene } from '../components/businesses/RestaurantScene';
+import { CafeScene } from '../components/businesses/CafeScene';
+import { QsrScene } from '../components/businesses/QsrScene';
+import { TiffinScene } from '../components/businesses/TiffinScene';
+import { MultiBranchScene } from '../components/businesses/MultiBranchScene';
+import { FoodStreet } from '../components/businesses/FoodStreet';
 import './Features.css';
 import './Businesses.css';
 

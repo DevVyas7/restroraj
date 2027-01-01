@@ -7,7 +7,7 @@ import {
   AlertCircle,
   KeyRound,
 } from 'lucide-react';
-import { Button } from '../components/Button';
+import { Button } from '../components/shared/Button';
 import './Demo.css';
 
 const BUSINESS_TYPE_MAP = {

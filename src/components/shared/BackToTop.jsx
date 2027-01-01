@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import './BackToTop.css';
 
 const SCROLL_THRESHOLD = 480;

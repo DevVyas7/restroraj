@@ -11,8 +11,8 @@ import {
   WifiOff,
   Wifi,
 } from 'lucide-react';
-import { Button } from '../components/Button';
-import { CTASection } from '../components/CTASection';
+import { Button } from '../components/shared/Button';
+import { CTASection } from '../components/shared/CTASection';
 import './Features.css';
 
 gsap.registerPlugin(ScrollTrigger);

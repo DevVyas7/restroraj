@@ -35,7 +35,10 @@ Desktop.ini
 
 # Local caches & temporary files
 .cache/
+.vite/
 *.local
+*.tmp
+*.bak
 
 # Internal marketing brief (kept locally only)
 marketing/

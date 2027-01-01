@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useIsPhone } from '../hooks/useIsPhone';
+import { useIsPhone } from '../../hooks/useIsPhone';
 import './RestaurantScene.css';
 
 const CAPTIONS = [
